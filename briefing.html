@@ -47,7 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top"><div class="in">
  <img src="img/logo-branca.svg" alt="Facilite">
  <h1>Vamos começar a cuidar do seu imóvel</h1>
- <p>Este briefing reúne tudo que precisamos para assumir a administração: seus dados para o contrato, como é o imóvel, seus preços, sua equipe e os acessos às plataformas. Com ele pronto, montamos o seu site e o seu painel.</p>
+ <p>Este briefing reúne tudo que precisamos para assumir a administração: seus dados para o contrato, como é o imóvel, seus preços, sua equipe e os acessos às plataformas. Ao final você já cria o seu login do painel.</p>
  <div class="meta"><span>Cerca de 20 minutos</span><span>Salva sozinho neste aparelho</span><span>Senhas guardadas com criptografia</span></div>
 </div></header>
 
@@ -337,6 +337,10 @@ const STEPS=[
  {t:'Últimos detalhes',f:[
   {k:'como_conheceu',l:'Como conheceu a Facilite',t:'select',o:['Indicação','Instagram','Google','Já conhecia o Nature House','Outro']},
   {k:'obs_final',l:'Algo que não perguntamos e é importante',t:'textarea',full:1}]},
+ {t:'Seu acesso ao painel',note:'Com este e-mail e esta senha você entra no painel da Facilite e acompanha as reservas, a agenda e o financeiro do seu imóvel.',f:[
+  {k:'login_email',l:'E-mail de acesso',t:'email',r:1,pw:1,full:1,ph:'voce@email.com'},
+  {k:'login_senha',l:'Crie uma senha',t:'password',r:1,pw:1,h:'Mínimo de 10 caracteres',em:'A senha precisa ter pelo menos 10 caracteres'},
+  {k:'login_senha2',l:'Repita a senha',t:'password',r:1,pw:1,em:'As senhas não são iguais'}]},
  {t:'Autorização',f:[
   {k:'aceite_dados',l:'',t:'checks',r:1,full:1,o:['Declaro que as informações são verdadeiras e que tenho direito de administrar este imóvel e estas contas.']},
   {k:'aceite_lgpd',l:'',t:'checks',r:1,full:1,o:['Autorizo a Facilite a usar estes dados e acessos somente para administrar o imóvel e preparar o contrato, conforme a Lei Geral de Proteção de Dados.']},
@@ -369,9 +373,9 @@ function field(f){
   const arr=Array.isArray(v)?v:[];const ty=f.t==='radio'?'radio':'checkbox';
   return `<div class="f${f.full?' full':''}" data-wrap="${f.k}" role="group" aria-label="${esc(f.l||f.o[0])}">${f.l?`<span class="lb">${esc(f.l)}${req}</span>`:''}${help}<div class="opts">${f.o.map((o,i)=>`<label><input type="${ty}" name="${f.k}" value="${esc(o)}" data-k="${f.k}" data-multi="${ty==='checkbox'?1:0}"${(ty==='radio'?v===o:arr.includes(o))?' checked':''}>${esc(o)}</label>`).join('')}</div><span class="em">Responda para continuar</span></div>`}
  else if(f.t==='money')inner=`<div class="money"><input type="text" inputmode="decimal" id="${id}" data-k="${f.k}" value="${esc(v)}"${ph}></div>`;
- else if(f.t==='password')inner=`<div class="pw"><input type="password" id="${id}" data-k="${f.k}" value="${esc(v)}" autocomplete="off"><button type="button" data-eye="${id}">Mostrar</button></div>`;
+ else if(f.t==='password')inner=`<div class="pw"><input type="password" id="${id}" data-k="${f.k}" value="${esc(v)}" autocomplete="${f.pw?'new-password':'off'}"><button type="button" data-eye="${id}">Mostrar</button></div>`;
  else{const ty=f.t==='number'?'text':f.t;const im=f.t==='number'?' inputmode="numeric"':f.mask==='cpf'||f.mask==='cnpj'||f.mask==='cep'?' inputmode="numeric"':'';inner=`<input type="${ty}" id="${id}" data-k="${f.k}" value="${esc(v)}"${ph}${im}${f.mask?` data-mask="${f.mask}"`:''}${f.s?' autocomplete="off"':''}>`}
- return `<div class="f${f.full?' full':''}" data-wrap="${f.k}">${lab}${help}${inner}<span class="em">${f.mask==='cpf'?'Confira o CPF':f.t==='email'?'Confira o e-mail':'Preencha para continuar'}</span></div>`;
+ return `<div class="f${f.full?' full':''}" data-wrap="${f.k}">${lab}${help}${inner}<span class="em">${f.em||(f.mask==='cpf'?'Confira o CPF':f.t==='email'?'Confira o e-mail':'Preencha para continuar')}</span></div>`;
 }
 function prices(){
  const T=D.tabela||{};
@@ -385,6 +389,7 @@ function render(){
  if(sent){return done()}
  $('.bar').style.display='';$('.foot').style.display='';
  const S=STEPS[cur];
+ if(S.id==='aceite'&&!D.login_email&&D.email)D.login_email=D.email;
  $('#main').innerHTML=`<section class="step on"><div class="sh"><small>Etapa ${cur+1} de ${STEPS.length}</small><h2>${esc(S.h)}</h2><p>${esc(S.p)}</p></div>${S.cards.map(c=>{if(c.show&&!c.show(D))return '';const fs=c.f.map(field).join('');return `<div class="card">${c.t?`<h3>${esc(c.t)}</h3>`:''}${c.note?`<div class="note${c.t?' sand':''}" style="margin-bottom:${c.f.length?'14px':'0'}">${c.note}</div>`:''}${fs?`<div class="grid">${fs}</div>`:''}</div>`}).join('')}</section>`;
  $('#steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===cur?'on':i<cur||filled(i)?'done':''}"${i===cur?' aria-current="step"':''}>${esc(s.n)}</button>`).join('');
  $('#progI').style.width=((cur+1)/STEPS.length*100)+'%';
@@ -403,11 +408,11 @@ const MASK={cpf:v=>{v=dig(v).slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2')
  cep:v=>{v=dig(v).slice(0,8);return v.replace(/(\d{5})(\d)/,'$1-$2')},
  tel:v=>{v=dig(v).slice(0,11);return v.length>10?v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3'):v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3').replace(/[-\s(]+$/,'')}};
 function cpfOk(c){c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;let s=0;for(let i=0;i<9;i++)s+=+c[i]*(10-i);let d=(s*10)%11%10;if(d!==+c[9])return false;s=0;for(let i=0;i<10;i++)s+=+c[i]*(11-i);return (s*10)%11%10===+c[10]}
-function bad(f){const v=D[f.k];if(f.r&&!has(v))return true;if(!has(v))return false;if(f.mask==='cpf')return !cpfOk(v);if(f.t==='email')return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);if(f.mask==='tel')return dig(v).length<10;return false}
+function bad(f){const v=D[f.k];if(f.r&&!has(v))return true;if(!has(v))return false;if(f.mask==='cpf')return !cpfOk(v);if(f.t==='email')return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);if(f.mask==='tel')return dig(v).length<10;if(f.k==='login_senha')return String(v).length<10;if(f.k==='login_senha2')return v!==D.login_senha;return false}
 function check(i){let first=null;for(const c of STEPS[i].cards){if(c.show&&!c.show(D))continue;for(const f of c.f){if(!vis(f))continue;const w=document.querySelector(`[data-wrap="${f.k}"]`);const b=bad(f);if(w)w.classList.toggle('err',b);if(b&&!first)first=w}}if(first){first.scrollIntoView({block:'center',behavior:'smooth'});const inp=first.querySelector('input,select,textarea');if(inp)inp.focus({preventScroll:true})}return !first}
 
 let tSave;
-function save(){clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({d:D,c:cur,sent}));$('#saved').textContent='Rascunho salvo neste aparelho às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#saved').textContent=''}},400)}
+function save(){clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({d:D,c:cur,sent},(k,x)=>k==='login_senha'||k==='login_senha2'?undefined:x));$('#saved').textContent='Rascunho salvo neste aparelho às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#saved').textContent=''}},400)}
 
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.mask)t.value=MASK[t.dataset.mask](t.value);
@@ -437,7 +442,7 @@ function build(){
  const pub=[],sec=[],rawP={},rawS={};
  for(const S of STEPS){for(const c of S.cards){if(c.show&&!c.show(D))continue;
   const cp=[],cs=[];
-  for(const f of c.f){if(!vis(f))continue;
+  for(const f of c.f){if(!vis(f)||f.pw)continue;
    if(f.t==='prices'){const T=D.tabela||{};const rows=PERIODOS.filter(([k])=>T[k]&&Object.values(T[k]).some(has)).map(([k,n])=>{const r=T[k];return {rotulo:n,valor:[has(r.ideal)?'ideal R$ '+r.ideal:'',has(r.min)?'mínimo R$ '+r.min:'',has(r.noites)?'mín. '+r.noites+' noite(s)':''].filter(Boolean).join(' · ')}});cp.push(...rows);rawP.tabela=T;continue}
    if(f.t==='repeat'){const L=(D.outros||[]).filter(r=>has(r.plataforma)||has(r.login));L.forEach(r=>cs.push({rotulo:r.plataforma||'Acesso',valor:[r.login&&'login: '+r.login,r.senha&&'senha: '+r.senha].filter(Boolean).join(' · ')}));if(L.length)rawS.outros=L;continue}
    const v=D[f.k];if(!has(v))continue;
@@ -447,7 +452,7 @@ function build(){
   if(cp.length)pub.push({etapa:S.n,titulo:tt,campos:cp});
   if(cs.length)sec.push({etapa:S.n,titulo:tt,campos:cs});
  }}
- return {token:TOKEN,ref:REF||null,resumo:{nome:D.nome||'',empreendimento:D.empreendimento||'',cidade:[D.cidade_imovel,D.uf_imovel].filter(Boolean).join('/'),whatsapp:D.whatsapp||'',email:D.email||''},dados:{secoes:pub,raw:rawP},acessos:{secoes:sec,raw:rawS}};
+ return {token:TOKEN,ref:REF||null,conta:{email:D.login_email||'',senha:D.login_senha||''},resumo:{nome:D.nome||'',empreendimento:D.empreendimento||'',cidade:[D.cidade_imovel,D.uf_imovel].filter(Boolean).join('/'),whatsapp:D.whatsapp||'',email:D.email||''},dados:{secoes:pub,raw:rawP},acessos:{secoes:sec,raw:rawS}};
 }
 async function send(){
  for(let i=0;i<STEPS.length;i++){const ok=STEPS[i].cards.every(c=>(c.show&&!c.show(D))||c.f.every(f=>!vis(f)||!bad(f)));if(!ok){cur=i;render();setTimeout(()=>check(i),50);toast('Falta responder algo na etapa "'+STEPS[i].n+'"');return}}
@@ -456,14 +461,14 @@ async function send(){
   const r=await fetch(API+'/api/public/briefing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(build())});
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||'Não foi possível enviar agora.');
-  sent={id:j.id,at:new Date().toISOString()};
+  sent={id:j.id,at:new Date().toISOString(),login:j.login||D.login_email};D.login_senha=D.login_senha2='';
   try{localStorage.setItem(KEY,JSON.stringify({d:{nome:D.nome,empreendimento:D.empreendimento},c:0,sent}))}catch(e){}
   render();scrollTo(0,0);
  }catch(e){toast(e.message+' Seu rascunho continua salvo; tente de novo em instantes.');b.disabled=false;b.textContent='Enviar briefing'}
 }
 function done(){
  clearTimeout(tSave);$('.bar').style.display='none';$('.foot').style.display='none';$('#saved').textContent='';
- $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
+ $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p><p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Quando o seu painel estiver configurado, a Facilite te manda o endereço para entrar.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
  try{localStorage.removeItem(KEY)}catch(e){}
 }
 function blocked(t,m){$('.bar').style.display='none';$('.foot').style.display='none';$('#main').innerHTML=`<section class="done"><div class="ok" style="background:var(--sand)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>${esc(t)}</h2><p>${esc(m)}</p></section>`}
