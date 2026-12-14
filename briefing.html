@@ -150,7 +150,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 
 <script>
 {
-const API=/naturehousegandarela\.com\.br$|workers\.dev$|^localhost|^127\./.test(location.hostname)?'':'https://adm.naturehousegandarela.com.br';
+// Sistema da Facilite: endereço principal e o antigo como reserva, enquanto o novo propaga
+const SAME=/painel\.facilitetemporada\.com\.br$|naturehousegandarela\.com\.br$|workers\.dev$|^localhost|^127\./.test(location.hostname);
+const APIS=SAME?['']:['https://painel.facilitetemporada.com.br','https://adm.naturehousegandarela.com.br'];
+async function apiFetch(path,opt){let last;for(const b of APIS){try{return await fetch(b+path,opt)}catch(e){last=e}}throw last}
 const KEY0='facilite-briefing-v1';let KEY=KEY0;
 const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const PJ=d=>d.tipo_pessoa==='Pessoa jurídica (CNPJ)';
@@ -458,7 +461,7 @@ async function send(){
  for(let i=0;i<STEPS.length;i++){const ok=STEPS[i].cards.every(c=>(c.show&&!c.show(D))||c.f.every(f=>!vis(f)||!bad(f)));if(!ok){cur=i;render();setTimeout(()=>check(i),50);toast('Falta responder algo na etapa "'+STEPS[i].n+'"');return}}
  const b=$('#next');b.disabled=true;b.textContent='Enviando…';
  try{
-  const r=await fetch(API+'/api/public/briefing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(build())});
+  const r=await apiFetch('/api/public/briefing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(build())});
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||'Não foi possível enviar agora.');
   sent={id:j.id,at:new Date().toISOString(),login:j.login||D.login_email};D.login_senha=D.login_senha2='';
@@ -468,14 +471,14 @@ async function send(){
 }
 function done(){
  clearTimeout(tSave);$('.bar').style.display='none';$('.foot').style.display='none';$('#saved').textContent='';
- $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p><p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Quando o seu painel estiver configurado, a Facilite te manda o endereço para entrar.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
+ $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p><p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Assim que a Facilite configurar o seu imóvel, é só entrar em <b>painel.facilitetemporada.com.br</b>.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
  try{localStorage.removeItem(KEY)}catch(e){}
 }
 function blocked(t,m){$('.bar').style.display='none';$('.foot').style.display='none';$('#main').innerHTML=`<section class="done"><div class="ok" style="background:var(--sand)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>${esc(t)}</h2><p>${esc(m)}</p></section>`}
 async function start(){
  if(!TOKEN)return blocked('Este briefing é exclusivo','Use o link que a Facilite enviou para você no WhatsApp.');
  $('#main').innerHTML='<p style="color:var(--mute)">Abrindo o seu briefing…</p>';$('.foot').style.display='none';
- try{const r=await fetch(API+'/api/public/briefing?c='+encodeURIComponent(TOKEN),{cache:'no-store'});const j=await r.json().catch(()=>({}));
+ try{const r=await apiFetch('/api/public/briefing?c='+encodeURIComponent(TOKEN),{cache:'no-store'});const j=await r.json().catch(()=>({}));
   if(!r.ok)return blocked(j.titulo||'Link indisponível',j.error||'Fale com a Facilite pelo WhatsApp para receber um novo link.');
   REF=j.cliente||'';KEY=KEY0+':'+TOKEN;loadDraft();
  }catch(e){return blocked('Sem conexão','Confira a internet e abra o link de novo. O que você já preencheu continua salvo neste aparelho.')}
