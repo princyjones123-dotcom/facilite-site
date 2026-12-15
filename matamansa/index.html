@@ -475,6 +475,51 @@ details.nights li{display:flex;justify-content:space-between;padding:4px 0;color
 .pd .x{position:absolute;top:10px;right:12px;width:44px;height:44px;font-size:28px;font-weight:200;color:var(--cinza)}
 @media(min-width:600px){.pd{place-items:center}.pd .bx{border-radius:24px}}
 </style>
+<style>
+#bk{position:fixed;inset:0;z-index:66;display:grid;place-items:end center;background:rgba(17,22,14,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;overflow-y:auto;padding-top:40px}
+#bk.on{opacity:1;visibility:visible}
+.bk-box{position:relative;width:min(100%,560px);background:var(--papel);color:var(--tinta);border-radius:24px 24px 0 0;padding:28px 20px calc(24px + env(safe-area-inset-bottom));text-align:left}
+.bk-box h3{font-size:28px;color:var(--musgo);margin-bottom:12px}
+.bk-k{font-size:13.5px;color:var(--madeira);margin-bottom:6px}
+.bk-x{position:absolute;top:10px;right:12px;width:44px;height:44px;font-size:28px;font-weight:200;color:var(--cinza)}
+.bk-lead{color:var(--cinza);margin-bottom:14px}
+.bk-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.bk-sum>div{background:var(--areia);border-radius:14px;padding:10px 12px}
+.bk-sum small{display:block;font-size:12.5px;color:var(--cinza)}.bk-sum span{font-size:13px;color:var(--cinza)}
+.bk-money{grid-column:1/-1}.bk-money p{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14.5px}
+.bk-money p span{color:var(--cinza)}.bk-money .tt{border-top:1px solid rgba(123,79,43,.18);margin-top:4px;padding-top:8px;font-weight:600}.bk-money .tt span{color:var(--tinta)}
+.bk-money .hl{background:rgba(201,138,75,.16);border-radius:10px;padding:8px 10px;margin-top:6px;font-weight:600}.bk-money .hl span{color:var(--madeira)}
+#bkF label{display:block;font-size:13.5px;color:var(--cinza);margin-top:12px}
+#bkF input:not([type=radio]):not([type=checkbox]){display:block;width:100%;margin-top:4px;min-height:48px;border-radius:12px;border:1px solid rgba(123,79,43,.3);background:#fff;padding:0 12px;font:16px var(--sans);color:var(--tinta)}
+#bkF input:focus{outline:2px solid var(--mel);border-color:transparent}
+.bk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-cprow{display:flex;gap:8px;margin-top:4px}.bk-cprow input{margin-top:0!important}.bk-cprow button{flex:none;padding:0 16px;border-radius:12px;border:1px solid var(--madeira);color:var(--madeira);font-weight:600}
+.bk-cpmsg{font-size:13.5px;min-height:18px;margin-top:4px}.bk-cpmsg.ok{color:#2f7a4f}.bk-cpmsg.err{color:#a3402c}
+.bk-pay{border:0;margin-top:16px}.bk-pay legend,.bk-signh{font-family:var(--serif);font-size:20px;color:var(--musgo);margin-bottom:8px}
+.bk-seg{display:flex;gap:6px;background:var(--areia);border-radius:999px;padding:4px;margin-bottom:10px}
+.bk-seg button{flex:1;min-height:44px;border-radius:999px;font-weight:600;color:var(--cinza)}.bk-seg button[aria-checked=true]{background:var(--musgo);color:#fff}
+.bk-rad{display:flex!important;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(123,79,43,.18);border-radius:14px;padding:12px;margin-top:8px!important;color:var(--cinza)}
+.bk-rad b{color:var(--tinta)}.bk-rad input{margin-top:4px;accent-color:var(--madeira)}
+.bk-outro{margin-top:8px!important}
+.bk-parc{width:100%;font-size:14px;border-collapse:collapse;margin-top:8px}.bk-parc td{padding:6px 4px;border-bottom:1px solid rgba(123,79,43,.12)}
+.bk-sign{margin-top:18px;padding-top:14px;border-top:1px solid rgba(123,79,43,.15)}
+.bk-read{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--madeira);color:var(--madeira);font-weight:600;margin-top:8px}
+.bk-ctbox{max-height:46vh;overflow:auto;margin-top:10px;background:#fff;border:1px solid rgba(123,79,43,.2);border-radius:14px;padding:16px;font-size:14px;line-height:1.55}
+.bk-ctbox h1{font:600 17px var(--sans);margin:6px 0}.bk-ctbox h2{font:600 14px var(--sans);margin:14px 0 4px;color:var(--musgo)}.bk-ctbox p{margin:6px 0}.bk-ctbox .k{color:var(--madeira);font-size:12px}
+.bk-hint{font-size:13.5px;color:var(--madeira);margin-top:8px}
+.bk-ok{display:flex!important;gap:10px;align-items:flex-start;color:var(--tinta)!important}.bk-ok input{margin-top:4px;accent-color:var(--madeira)}
+.bk-err{min-height:20px;color:#a3402c;font-size:14px;margin:12px 0}.bk-err a{color:var(--madeira);text-decoration:underline}
+.bk-box .btn{width:100%;margin-top:6px}.bk-box .btn:disabled{opacity:.7}.bk-box .btn i{font-style:normal}
+.bk-box .btn-wa{width:100%;margin-top:10px}
+.bk-note{font-size:13px;color:var(--cinza);margin-top:10px}.bk-note a{color:var(--madeira);text-decoration:underline}
+.bk-qr{width:min(240px,70vw);margin:6px auto 12px;border-radius:12px;background:#fff;padding:8px}
+.bk-cc{display:block;font-size:13.5px;color:var(--cinza)}.bk-cc textarea{display:block;width:100%;margin-top:4px;border-radius:12px;border:1px solid rgba(123,79,43,.3);padding:10px;font:13px ui-monospace,monospace;resize:none}
+.bk-copy{width:100%;min-height:48px;border-radius:999px;background:var(--musgo);color:#fff;font-weight:600;margin-top:10px}
+.bk-wait{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:var(--cinza);margin-top:14px}
+.bk-wait i{width:10px;height:10px;border-radius:50%;background:var(--mel);animation:pulse2 1.2s ease-in-out infinite}@keyframes pulse2{50%{opacity:.25}}
+.bk-done{text-align:center}.bk-check{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#2f7a4f;color:#fff;font-size:32px}
+@media(min-width:600px){#bk{place-items:center;padding:30px 0}.bk-box{border-radius:24px;padding:30px}}
+</style>
 <div class="pd" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pdT"><div class="bx">
  <button class="x" data-x aria-label="Fechar">×</button>
  <h3 id="pdT">Quase lá</h3><div class="sum" id="pdRes"></div>
@@ -658,7 +703,8 @@ const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","202
  put("2026-12-15","2027-03-01",400,true); put("2027-07-01","2027-08-01",450,true);
  for(const f of Object.keys(feriados)) for(const d of [add(f,-1),f]){ const w=wdOf(d); if(w!==5&&w!==6&&!emPk(d)&&!(pd[d]>400)) pd[d]=400; }
  put("2026-12-24","2026-12-26",500,false); put("2027-03-25","2027-03-28",500,false);
- return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:150,hospInclusos:3,hospExtra:200,hospedes:5,checkin:"11h",checkout:"12h"}; })();
+ return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:150,hospInclusos:3,hospExtra:200,hospedes:5,checkin:"11h",checkout:"12h",sinal:150,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
+let PAYON=false; /* pagamento pelo site (Pix e cartão na conta do Mercado Pago da casa) */
 const hol=s=>!!R.feriados[s]||(R.vespera&&!!R.feriados[add(s,1)]);
 const pkDe=s=>(R.pacotesData||[]).find(p=>s>=p.de&&s<p.ate);
 /* mesmo cálculo do painel: pacote de sexta a domingo, feriado, preço por data, pacote fechado e desconto por noites; depois limpeza e hóspede extra */
@@ -702,7 +748,7 @@ function qt(){ $("#qIn").textContent=cin?nice(cin):"—"; $("#qOut").textContent
  q.innerHTML=`<ul class="lines"><li><span>${x.n} ${x.n>1?"noites":"noite"}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>Desconto de ${x.dpct}%</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${xg} ${xg>1?"hóspedes extras":"hóspede extra"}</span><span>${brl(x.ext)}</span></li>`:""}${x.limp?`<li><span>Taxa de limpeza</span><span>${brl(x.limp)}</span></li>`:""}<li class="tot"><span>Total</span><span>${brl(x.total)}</span></li></ul>
  <details class="nights"><summary>Ver o valor noite a noite</summary><ol>${x.L.map(l=>`<li><span>${nice(l.s)} · ${esc(l.tag)}</span><span>${brl(l.v)}</span></li>`).join("")}</ol></details>`;
  if(r){ hi.textContent=r; bb.dataset.ok=""; return; }
- Q=x; hi.textContent=ONLINE?"Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp.":"Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.";
+ Q=x; hi.textContent=PAYON?`Datas livres. Garanta com o sinal de ${brl(Math.min(R.sinal,x.total))} no Pix ou pague no cartão.`:ONLINE?"Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp.":"Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.";
  bb.dataset.ok="1"; }
 const toast=m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),3400); };
 /* pedido: nome e WhatsApp; vai para o painel (contato novo no funil) e abre a conversa já com os dados */
@@ -710,7 +756,7 @@ const pd=$("#pedido"), pf=$("#pdForm"), telMask=v=>{const d=v.replace(/\D/g,"").
 const waMsg=()=>wa(`Quero reservar.\nEntrada: ${nice(cin)} (${br(cin)})\nSaída: ${nice(cout)} (${br(cout)})\nNoites: ${Q.n}\nHóspedes: ${guests}\nValor no site: ${brl(Q.total)}${$("#pdNome").value.trim()?`\nNome: ${$("#pdNome").value.trim()}`:""}`);
 const openPd=()=>{ $("#pdRes").innerHTML=`<b>${nice(cin)} a ${nice(cout)}</b><span>${Q.n} ${Q.n>1?"noites":"noite"} · ${guests} ${guests>1?"hóspedes":"hóspede"} · ${brl(Q.total)}</span>`; $("#pdErr").textContent=""; pd.classList.add("on"); document.documentElement.style.overflow="hidden"; setTimeout(()=>$("#pdNome").focus(),60); };
 const closePd=()=>{ pd.classList.remove("on"); document.documentElement.style.overflow=""; };
-$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:"Escolha primeiro as datas de entrada e saída no calendário."); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } openPd(); });
+$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(curB&&curB.pending&&Date.now()<curB.expires_at){ bk.classList.add("on"); document.documentElement.style.overflow="hidden"; return; } if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:"Escolha primeiro as datas de entrada e saída no calendário."); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } if(PAYON) openData(); else openPd(); });
 pd.addEventListener("click",e=>{ if(e.target===pd||e.target.closest("[data-x]")) closePd(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&pd.classList.contains("on")) closePd(); });
 $("#pdTel").addEventListener("input",e=>e.target.value=telMask(e.target.value));
@@ -719,15 +765,165 @@ $("#pdGo").addEventListener("click",e=>{ const nome=$("#pdNome").value.trim(), t
  e.currentTarget.href=waMsg();
  try{ fetch(`${ADMIN}/api/public/${SLUG}/pedido`,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nome,whatsapp:tel,hospedes:guests,check_in:cin,check_out:cout})}).catch(()=>{}); }catch(err){}
  setTimeout(()=>{ closePd(); toast("Pedido enviado. Continue a conversa no WhatsApp para confirmar."); },400); });
+
+/* ---- Reserva com pagamento: dados, contrato assinado e Pix (ou cartão) na conta do Mercado Pago da casa ---- */
+const bk=document.createElement("div"); bk.id="bk"; bk.setAttribute("role","dialog"); bk.setAttribute("aria-modal","true"); bk.setAttribute("aria-label","Reserva"); document.body.appendChild(bk);
+let poll=null, timer=null, curB=null;
+function closeBook(){ bk.classList.remove("on"); document.documentElement.style.overflow=""; if(!(curB&&curB.pending)){ clearInterval(poll); clearInterval(timer); poll=timer=null; } }
+bk.addEventListener("click",e=>{ if(e.target===bk||e.target.closest("[data-x]")) closeBook(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&bk.classList.contains("on")) closeBook(); });
+const cpfMask=v=>v.replace(/\D/g,"").slice(0,11).replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+const brl2=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}, PARC=null, CUPOM=null;
+const descCupom=q=>CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?Math.min(q.est-q.desc,CUPOM.desconto):0;
+const totalAll=q=>q.total-descCupom(q);
+const cardVal=v=>Math.ceil(v/(1-(R.cartaoTaxaPct||4.98)/100));
+function payNow(q){ const all=totalAll(q), sinal=Math.min(R.sinal,all);
+ if(PAY.tipo==="cartao"){ if(PAY.card==="sinal"&&sinal<all) return {agora:sinal,cartao:cardVal(sinal),rest:all-sinal,cardSinal:true}; return {agora:all,cartao:cardVal(all),rest:0}; }
+ if(PAY.pix==="total") return {agora:all,rest:0};
+ if(PAY.pix==="outro"){ const v=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(v>0){ const ag=Math.max(sinal,Math.min(all,Math.round(v))); return {agora:ag,rest:all-ag}; } }
+ return {agora:sinal,rest:all-sinal}; }
+function summary(q){ const pn=payNow(q), all=totalAll(q), xg=guests-(R.hospInclusos||99);
+ return `<div class="bk-sum"><div><small>Entrada</small><b>${nice(cin)}</b><span>a partir das ${esc(R.checkin)}</span></div><div><small>Saída</small><b>${nice(cout)}</b><span>até as ${esc(R.checkout)}</span></div>
+ <div class="bk-money"><p><span>${q.n} ${q.n>1?"noites":"noite"} · ${guests} ${guests>1?"hóspedes":"hóspede"}</span><b>${brl(q.est)}</b></p>${q.desc?`<p><span>Desconto de ${q.dpct}%</span><b>− ${brl(q.desc)}</b></p>`:""}${q.ext?`<p><span>${xg} ${xg>1?"hóspedes extras":"hóspede extra"}</span><b>${brl(q.ext)}</b></p>`:""}${q.limp?`<p><span>Taxa de limpeza</span><b>${brl(q.limp)}</b></p>`:""}${descCupom(q)?`<p><span>Cupom ${esc(CUPOM.code)}</span><b>− ${brl2(descCupom(q))}</b></p>`:""}<p class="tt"><span>Total</span><b>${brl2(all)}</b></p>
+ ${PAY.tipo==="cartao"?`<p class="hl"><span>${pn.cardSinal?"Sinal agora no cartão (com a taxa)":"No cartão (com a taxa)"}</span><b>${brl(pn.cartao)}</b></p>`:`<p class="hl"><span>${pn.rest>0?"Agora no Pix":"Total agora no Pix"}</span><b>${brl(pn.agora)}</b></p>`}${pn.rest>0?`<p><span>Restante, até o check-in</span><b>${brl(pn.rest)}</b></p>`:""}</div></div>`; }
+async function loadParc(all){ const box=$("#parc"); if(!box) return; if(PARC&&PARC.base===all){ drawParc(); return; } box.innerHTML='<p class="bk-note">Calculando as parcelas…</p>';
+ try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/parcelas?valor=${Math.round(all*100)}`); const j=await r.json(); if(!r.ok) throw 0; PARC={base:all,...j}; }catch(e){ PARC={base:all,cartao:Math.round(cardVal(all)*100),parcelas:[]}; } drawParc(); }
+function drawParc(){ const box=$("#parc"); if(!box||!PARC) return; const ps=PARC.parcelas||[];
+ box.innerHTML=ps.length?`<table class="bk-parc"><tbody>${ps.map(p=>`<tr><td>${p.n}x</td><td>${brl2(p.parcela/100)}</td><td>${p.n===1?"à vista no cartão":`total ${brl2(p.total/100)}`}</td></tr>`).join("")}</tbody></table>`:`<p class="bk-note">À vista: ${brl2(PARC.cartao/100)}. As parcelas aparecem na tela do Mercado Pago.</p>`; }
+const payload=()=>({pagamento:PAY.tipo,cartaoValor:PAY.card,pixValor:PAY.pix,pixOutro:PAY.outro,cupom:CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?CUPOM.code:""});
+function openData(){ const q=quote(cin,cout); const sn=()=>brl(Math.min(R.sinal,totalAll(q)));
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva direta · Mata Mansa</p><h3>Seus dados e pagamento</h3><div id="bkSum">${summary(q)}</div>
+ <form id="bkF" novalidate>
+  <label>Nome completo<input name="name" autocomplete="name" required></label>
+  <div class="bk-2"><label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>WhatsApp<input name="phone" inputmode="tel" autocomplete="tel" placeholder="(73) 9…" required></label></div>
+  <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+  <label>Endereço completo<input name="address" autocomplete="street-address"></label>
+  ${guests>1?'<label>Nomes dos acompanhantes<input name="companion"></label>':''}
+  <label>Contato de emergência (nome e telefone)<input name="emergency"></label>
+  <label>Observações <em>(opcional)</em><input name="notes" placeholder="Pet, comemoração, horário de chegada…"></label>
+  <div class="bk-cupom"><label for="cpIn">Tem um cupom de desconto?</label><div class="bk-cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" placeholder="Digite o cupom" value="${descCupom(q)?esc(CUPOM.code):""}"><button type="button" id="cpAp">${descCupom(q)?"Tirar":"Aplicar"}</button></div><p class="bk-cpmsg" id="cpMsg" role="status">${descCupom(q)?`Cupom aplicado: − ${brl2(descCupom(q))}.`:""}</p></div>
+  <fieldset class="bk-pay"><legend>Como você quer pagar?</legend>
+   <div class="bk-seg" role="radiogroup" aria-label="Forma de pagamento"><button type="button" role="radio" data-pay="pix">Pix</button>${R.cartao!==false?'<button type="button" role="radio" data-pay="cartao">Cartão de crédito</button>':''}</div>
+   <div id="payPix">
+    <label class="bk-rad"><input type="radio" name="pixValor" value="sinal"><span><b class="sn">Sinal de ${sn()} agora</b><br>O restante você paga até o check-in; a gente avisa perto da data.</span></label>
+    <label class="bk-rad"><input type="radio" name="pixValor" value="outro"><span><b>Outro valor agora</b><br>A partir de ${sn()}; o restante até o check-in.<input class="bk-outro" name="pixOutro" inputmode="decimal" placeholder="Valor em R$" aria-label="Valor do Pix agora"></span></label>
+    <label class="bk-rad"><input type="radio" name="pixValor" value="total"><span><b>Valor total agora</b><br>Paga tudo de uma vez e não fica nada para depois.</span></label>
+   </div>
+   <div id="payCard" hidden>
+    <label class="bk-rad"><input type="radio" name="cardValor" value="sinal"><span><b class="sn">Sinal de ${sn()} no cartão</b><br>O restante você paga até o check-in.</span></label>
+    <label class="bk-rad"><input type="radio" name="cardValor" value="total"><span><b>Valor total no cartão</b><br>Paga tudo de uma vez, em até ${R.cartaoParcelas||10}x.</span></label>
+    <p class="bk-note">No cartão, o valor inclui a taxa da operadora. Parcelando, o Mercado Pago cobra juros em cada parcela. No Pix não tem acréscimo.</p>
+    <div id="parc"></div>
+   </div>
+  </fieldset>
+  <div class="bk-sign"><p class="bk-signh">Contrato e assinatura</p>
+   <p class="bk-note">Resumo: até ${R.hospedes} hóspedes; entrada a partir das ${esc(R.checkin)} e saída até as ${esc(R.checkout)}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de 20% do total (sinal incluído).</p>
+   <button type="button" class="bk-read" id="bkCt">Ler o contrato e assinar</button>
+   <div class="bk-ctbox" id="bkCtBox" hidden tabindex="0" aria-label="Contrato de locação por temporada"></div>
+   <p class="bk-hint" id="bkHint" hidden>Role o contrato até o fim para liberar a assinatura.</p>
+   <div class="bk-sigbox" id="bkSig" hidden>
+    <label>Digite seu nome completo para assinar<input name="assinatura" autocomplete="off" autocapitalize="words" placeholder="Seu nome completo"></label>
+    <label class="bk-ok"><input type="checkbox" name="accept"><span>Li o contrato inteiro, concordo e assino eletronicamente.</span></label>
+   </div></div>
+  <p class="bk-err" id="bkErr" role="alert"></p>
+  <button class="btn bk-go" type="submit"><span style="display:flex;gap:10px;align-items:center"><svg><use href="#i-cal"/></svg><i class="bk-golbl">Gerar o Pix</i></span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button>
+  <p class="bk-note">As datas só ficam reservadas quando o pagamento é confirmado. Seus dados vão só para o contrato da estadia.</p>
+ </form></div>`;
+ bk.classList.add("on"); document.documentElement.style.overflow="hidden";
+ const f=$("#bkF"); f.cpf.addEventListener("input",e=>e.target.value=cpfMask(e.target.value)); f.phone.addEventListener("input",e=>e.target.value=telMask(e.target.value));
+ const lbl=()=>{ const pn=payNow(q); return PAY.tipo==="cartao"?(pn.cardSinal?`Pagar o sinal de ${brl(pn.cartao)} no cartão`:`Pagar ${brl(pn.cartao)} no cartão`):`Gerar o Pix de ${brl(pn.agora)}`; };
+ const upd=()=>{ bk.querySelectorAll("[data-pay]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.pay===PAY.tipo))); $("#payPix").hidden=PAY.tipo!=="pix"; $("#payCard").hidden=PAY.tipo!=="cartao";
+  f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.checked=r.value===PAY.card); f.querySelectorAll('input[name="pixValor"]').forEach(r=>r.checked=r.value===PAY.pix); f.pixOutro.disabled=PAY.pix!=="outro";
+  f.querySelectorAll("b.sn").forEach((b,i)=>b.textContent=i?`Sinal de ${sn()} no cartão`:`Sinal de ${sn()} agora`);
+  $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); if(PAY.tipo==="cartao") loadParc(payNow(q).agora); };
+ bk.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{ PAY.tipo=b.dataset.pay; upd(); });
+ f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.onchange=()=>{ PAY.card=r.value; upd(); });
+ f.querySelectorAll('input[name="pixValor"]').forEach(r=>r.onchange=()=>{ PAY.pix=r.value; upd(); if(PAY.pix==="outro") f.pixOutro.focus(); });
+ f.pixOutro.value=PAY.outro; f.pixOutro.addEventListener("focus",()=>{ if(PAY.pix!=="outro"){ PAY.pix="outro"; upd(); } });
+ f.pixOutro.addEventListener("input",e=>{ PAY.outro=e.target.value.replace(/[^\d,.]/g,""); e.target.value=PAY.outro; $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); });
+ const cpIn=$("#cpIn"), cpAp=$("#cpAp"), cpMsg=$("#cpMsg");
+ cpIn.addEventListener("input",()=>{ cpIn.value=cpIn.value.toUpperCase().replace(/\s+/g,""); });
+ cpIn.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); cpAp.click(); } });
+ cpAp.onclick=async()=>{ if(descCupom(q)){ CUPOM=null; cpIn.value=""; cpAp.textContent="Aplicar"; cpMsg.textContent=""; cpMsg.className="bk-cpmsg"; PARC=null; upd(); return; }
+  const code=cpIn.value.trim(); if(!code){ cpMsg.textContent="Digite o cupom."; cpMsg.className="bk-cpmsg err"; return; }
+  cpAp.disabled=true; cpAp.textContent="…";
+  try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/cupom`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cupom:code,check_in:cin,check_out:cout})}); const j=await r.json().catch(()=>({}));
+   if(!r.ok) throw new Error(j.error||"Cupom inválido.");
+   CUPOM={code:j.code,desconto:j.desconto,ci:cin,co:cout}; cpIn.value=j.code; cpAp.textContent="Tirar"; cpMsg.textContent=`Cupom aplicado: − ${brl2(j.desconto)}.`; cpMsg.className="bk-cpmsg ok"; PARC=null; upd();
+  }catch(x){ cpMsg.textContent=x.message; cpMsg.className="bk-cpmsg err"; cpAp.textContent="Aplicar"; }
+  cpAp.disabled=false; };
+ upd(); setTimeout(()=>f.name.focus(),50);
+ let LIDO=false, T0=0;
+ const checkFim=()=>{ const box=$("#bkCtBox"); if(!LIDO&&box.scrollTop+box.clientHeight>=box.scrollHeight-24){ LIDO=true; $("#bkHint").hidden=true; $("#bkSig").hidden=false; } };
+ $("#bkCtBox").addEventListener("scroll",checkFim,{passive:true});
+ $("#bkCt").addEventListener("click",async e=>{ e.preventDefault(); const er=$("#bkErr"); er.textContent=""; const v0=Object.fromEntries(new FormData(f));
+  if(!v0.name.trim().includes(" ")) return er.textContent="Antes de ler o contrato, coloque o nome completo."; if(v0.cpf.replace(/\D/g,"").length!==11) return er.textContent="Antes de ler o contrato, confira o CPF.";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v0.email.trim())) return er.textContent="Antes de ler o contrato, confira o e-mail."; if(v0.phone.replace(/\D/g,"").length<10) return er.textContent="Antes de ler o contrato, confira o WhatsApp com DDD.";
+  const box=$("#bkCtBox"); box.hidden=false; box.innerHTML="<p>Carregando o contrato…</p>"; $("#bkCt").textContent="Atualizar o contrato com os meus dados";
+  try{ const v=Object.fromEntries(new FormData(f)); const r=await fetch(`${ADMIN}/api/public/${SLUG}/contract-preview`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),guests,check_in:cin,check_out:cout})}); const j=await r.json(); if(!r.ok) throw 0;
+   box.innerHTML=j.html; box.scrollTop=0; if(!T0) T0=Date.now(); if(!LIDO){ $("#bkHint").hidden=false; setTimeout(checkFim,60); }
+  }catch(x){ box.innerHTML="<p>Não consegui abrir o contrato agora. Tente de novo.</p>"; } });
+ f.addEventListener("submit",async e=>{ e.preventDefault(); const er=$("#bkErr"); er.textContent=""; const v=Object.fromEntries(new FormData(f));
+  const nn=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+  if(!LIDO){ er.textContent=$("#bkCtBox").hidden?"Toque em \"Ler o contrato e assinar\" e role o contrato até o fim.":"Role o contrato até o fim para assinar."; $("#bkCt").scrollIntoView({block:"center"}); return; }
+  if(!v.assinatura||nn(v.assinatura)!==nn(v.name)) return er.textContent="Para assinar, digite o seu nome completo igual ao do cadastro.";
+  if(!f.accept.checked) return er.textContent="Marque que leu o contrato, concorda e assina.";
+  if(!v.name.trim().includes(" ")) return er.textContent="Coloque o nome completo."; if(v.cpf.replace(/\D/g,"").length!==11) return er.textContent="Confira o CPF.";
+  if(PAY.tipo==="pix"&&PAY.pix==="outro"){ const n=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(!(n>0)) return er.textContent="Coloque o valor do Pix que você quer pagar agora."; if(n<Math.min(R.sinal,totalAll(q))) return er.textContent=`O valor mínimo agora é ${sn()}.`; }
+  const go=f.querySelector(".bk-go"); go.disabled=true; f.querySelector(".bk-golbl").textContent=PAY.tipo==="cartao"?"Gerando o pagamento…":"Gerando o Pix…";
+  try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/book`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),accept:true,leitura:{rolou:LIDO,segundos:T0?Math.round((Date.now()-T0)/1000):0},guests,check_in:cin,check_out:cout})});
+   const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||"Não deu certo. Tente de novo.");
+   j.ci=cin; j.co=cout; curB=j; try{ localStorage.setItem("mm_cur",JSON.stringify(j)); }catch(x){} if(j.pagamento==="cartao") showCard(j); else showPix(j);
+  }catch(x){ er.innerHTML=`${esc(x.message)} <a href="${wa(`Tentei reservar pelo site de ${br(cin)} a ${br(cout)} e não consegui.`)}" target="_blank" rel="noopener">Falar no WhatsApp</a>`; go.disabled=false; f.querySelector(".bk-golbl").textContent=lbl(); }
+ }); }
+function poller(j){ clearInterval(poll); poll=setInterval(async()=>{ try{ const r=await fetch(`${ADMIN}/api/public/status/${j.id}?t=${encodeURIComponent(j.token)}`,{cache:"no-store"}); const s=await r.json();
+ if(s.status==="confirmada") done(j); else if(s.status==="expirada") expired(); else if(s.status==="devolver") late(j); }catch(e){} },4000); }
+function startTimer(j){ clearInterval(timer); const tick=()=>{ const ms=j.expires_at-Date.now(); if(ms<=0){ clearInterval(timer); return; } const m=Math.floor(ms/60000), s=Math.floor(ms%60000/1000); const t=$("#bkT"); if(t) t.textContent=`${pad(m)}:${pad(s)}`; }; tick(); timer=setInterval(tick,1000); }
+function showCard(j){ j.pending=true;
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva ${esc(j.id)}</p><h3>Pague no cartão de crédito</h3>
+ <p class="bk-lead">${j.restante>0?`Sinal: <b>${brl2(j.cartao)}</b> (o restante, ${brl2(j.restante)}, até o check-in),`:`Valor: <b>${brl2(j.cartao)}</b>`} à vista ou em até ${R.cartaoParcelas||10}x. O pagamento abre na página segura do Mercado Pago; quando for aprovado, a reserva se confirma sozinha nesta tela.</p>
+ <a class="btn bk-go" href="${esc(j.card_url)}" target="_blank" rel="noopener"><span>Abrir o pagamento</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+ <button class="bk-copy" type="button">Copiar o link de pagamento</button>
+ <p class="bk-wait"><i></i><span>Aguardando o pagamento · link válido por <b id="bkT">30:00</b></span></p>
+ <p class="bk-note"><a href="${esc(j.contract_url)}" target="_blank" rel="noopener">Ver o contrato aceito</a></p></div>`;
+ bk.classList.add("on"); document.documentElement.style.overflow="hidden";
+ const cp=bk.querySelector(".bk-copy"); cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(j.card_url):Promise.reject()).then(()=>{cp.textContent="Link copiado ✓";},()=>{cp.textContent=j.card_url;}); };
+ startTimer(j); poller(j); }
+(()=>{ try{ const qs=new URLSearchParams(location.search); if(!qs.has("pagamento")) return; const j=JSON.parse(localStorage.getItem("mm_cur")||"null"); if(!j||!j.id||Date.now()>j.expires_at+3*3600e3) return; curB=j; history.replaceState(null,"",location.pathname+"#reserva"); showCard(j); }catch(e){} })();
+function showPix(j){ j.pending=true;
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva ${esc(j.id)}</p><h3>${j.restante>0?"Pague o sinal no Pix":"Pague no Pix"}</h3>
+ <p class="bk-lead">Valor: <b>${brl2(j.sinal)}</b>. Assim que o Pix entrar, a reserva se confirma sozinha nesta tela.</p>
+ ${j.qr_code_base64?`<img class="bk-qr" alt="QR Code do Pix" src="data:image/png;base64,${j.qr_code_base64}">`:''}
+ <label class="bk-cc">Pix copia e cola<textarea readonly rows="3">${esc(j.qr_code||"")}</textarea></label>
+ <button class="bk-copy" type="button">Copiar código Pix</button>
+ <p class="bk-wait"><i></i><span>Aguardando o pagamento · <b id="bkT">30:00</b></span></p>
+ <p class="bk-note">${j.restante>0?`Restante de ${brl2(j.restante)} até o check-in. `:"Pagamento integral: não fica nada para depois. "}<a href="${esc(j.contract_url)}" target="_blank" rel="noopener">Ver o contrato aceito</a></p></div>`;
+ bk.classList.add("on"); document.documentElement.style.overflow="hidden";
+ const ta=bk.querySelector("textarea"), cp=bk.querySelector(".bk-copy");
+ cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{cp.textContent="Código copiado ✓";},()=>{ta.select();try{document.execCommand("copy");}catch(e){}cp.textContent="Código copiado ✓";}); };
+ startTimer(j); poller(j); }
+function done(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
+ const msg=`Fiz a reserva pelo site.\nCódigo: ${j.id}\nEntrada: ${br(j.ci)}\nSaída: ${br(j.co)}\n${j.pagamento==="cartao"?"Pagamento no cartão aprovado.":j.restante>0?"Sinal pago no Pix.":"Pagamento total no Pix."}${j.cupom?`\nCupom: ${j.cupom}`:""}\nContrato assinado: ${j.contract_url}`;
+ bk.innerHTML=`<div class="bk-box bk-done"><button class="bk-x" data-x aria-label="Fechar">×</button><div class="bk-check">✓</div><p class="bk-k">Reserva ${esc(j.id)} · pagamento recebido</p><h3>Reserva confirmada!</h3>
+ <p class="bk-lead">${nice(j.ci)} a ${nice(j.co)} estão reservados para você. O contrato foi assinado eletronicamente; guarde a sua cópia.</p>
+ <a class="btn bk-go" href="${esc(j.contract_url)}" target="_blank" rel="noopener"><span>Ver e baixar o contrato (PDF)</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+ <a class="btn-wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Avisar no WhatsApp</a></div>`;
+ try{ localStorage.removeItem("mm_cur"); }catch(x){} PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}; CUPOM=null; cin=cout=null; loadAvail(); }
+function expired(){ if(curB)curB.pending=false; clearInterval(poll); clearInterval(timer);
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><h3>O prazo do Pix acabou</h3><p class="bk-lead">As datas foram liberadas. Se elas ainda estiverem livres, é só reservar de novo.</p><button class="btn bk-go" type="button" data-x><span>Escolher as datas de novo</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button></div>`; loadAvail(); }
+function late(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><h3>Pix recebido fora do prazo</h3><p class="bk-lead">Infelizmente essas datas já tinham sido reservadas. Vamos devolver o seu Pix. Fale com a gente:</p><a class="btn-wa" href="${wa(`Paguei o Pix da reserva ${j.id} (${br(j.ci)} a ${br(j.co)}) depois do prazo.`)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a></div>`; }
+
 $("#days").addEventListener("click",e=>{ const b=e.target.closest("button[data-d]"); if(!b||b.disabled) return; const s=b.dataset.d;
  if(cin&&!cout&&s>cin){ if(free(cin,s)) cout=s; else { cin=BUSY.has(s)?null:s; cout=null; } } else { if(BUSY.has(s)) return; cin=s; cout=null; } cal(); });
 $("#mP").onclick=()=>{ vm--; if(vm<0){vm=11;vy--;} cal(); }; $("#mN").onclick=()=>{ vm++; if(vm>11){vm=0;vy++;} cal(); };
 $("#gM").onclick=()=>{ guests=Math.max(1,guests-1); qt(); }; $("#gPl").onclick=()=>{ guests=Math.min(R.hospedes,guests+1); qt(); };
 cal();
 async function loadAvail(){ try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/availability`,{cache:"no-store"}); if(!r.ok) throw 0; const j=await r.json(), k=j.rules||{};
- for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
- BUSY=new Set(j.busy||[]); if(j.today) today=j.today; ONLINE=true; guests=Math.min(guests,R.hospedes); if(cin&&cout&&!free(cin,cout)) cin=cout=null; cal(); }catch(e){ ONLINE=false; } }
-loadAvail(); setInterval(()=>{ if(!document.hidden&&!pd.classList.contains("on")) loadAvail(); },60000);
+ for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout","sinal","cartao","cartaoTaxaPct","cartaoParcelas"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
+ BUSY=new Set(j.busy||[]); if(j.today) today=j.today; ONLINE=true; PAYON=!!j.pix; guests=Math.min(guests,R.hospedes); if(cin&&cout&&!free(cin,cout)) cin=cout=null; cal(); }catch(e){ ONLINE=false; } }
+loadAvail(); setInterval(()=>{ if(!document.hidden&&!pd.classList.contains("on")&&!bk.classList.contains("on")) loadAvail(); },60000);
 
 /* ---- Movimento: entradas, paralaxe, rede, treliça e vídeo da varanda ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.14,rootMargin:"0px 0px -6% 0px"});
