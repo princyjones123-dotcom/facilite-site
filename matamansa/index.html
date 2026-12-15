@@ -459,6 +459,30 @@ details.nights li{display:flex;justify-content:space-between;padding:4px 0;color
  </div>
  <div class="toast" id="toast" role="status"></div>
 </section>
+<style>
+.pd{position:fixed;inset:0;z-index:65;display:grid;place-items:end center;background:rgba(17,22,14,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.pd.on{opacity:1;visibility:visible}
+.pd .bx{position:relative;width:min(100%,460px);background:var(--papel);color:var(--tinta);border-radius:24px 24px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.7,.2,1);text-align:center}
+.pd.on .bx{transform:none}
+.pd h3{font-size:26px;color:var(--musgo)}
+.pd .sum{display:grid;gap:2px;margin:12px 0 16px;padding:12px;border-radius:14px;background:var(--areia)}.pd .sum span{font-size:14px;color:var(--cinza)}
+.pd label{display:block;text-align:left;font-size:13.5px;color:var(--cinza);margin:10px 0 4px}
+.pd input{width:100%;min-height:50px;border-radius:14px;border:1px solid rgba(123,79,43,.3);background:#fff;padding:0 14px;font:16px var(--sans);color:var(--tinta)}
+.pd input:focus{outline:2px solid var(--mel);border-color:transparent}
+.pd .err{min-height:20px;font-size:13.5px;color:#a3402c;margin:8px 0 6px}
+.pd .btn-wa{width:100%}
+.pd .note{font-size:12.5px;color:var(--cinza);margin-top:10px}
+.pd .x{position:absolute;top:10px;right:12px;width:44px;height:44px;font-size:28px;font-weight:200;color:var(--cinza)}
+@media(min-width:600px){.pd{place-items:center}.pd .bx{border-radius:24px}}
+</style>
+<div class="pd" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pdT"><div class="bx">
+ <button class="x" data-x aria-label="Fechar">×</button>
+ <h3 id="pdT">Quase lá</h3><div class="sum" id="pdRes"></div>
+ <form id="pdForm" onsubmit="return false"><label for="pdNome">Seu nome</label><input id="pdNome" autocomplete="name" maxlength="80"><label for="pdTel">WhatsApp com DDD</label><input id="pdTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(73) 9 9999-9999"></form>
+ <p class="err" id="pdErr" role="alert"></p>
+ <a class="btn-wa" id="pdGo" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar pedido pelo WhatsApp</a>
+ <p class="note">A gente confirma a disponibilidade e envia como pagar.</p>
+</div></div>
 
 <div class="blend c2g" aria-hidden="true"></div>
 
@@ -616,77 +640,94 @@ const FQ=[
 $("#faqs").innerHTML=FQ.map(([q,a])=>`<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join("");
 $$("#faqs details").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) $$("#faqs details").forEach(o=>o!==d&&(o.open=false)); }));
 
-/* ---- Reserva: preços do briefing (o painel da Facilite manda os valores e as datas ocupadas quando estiver ligado) ---- */
+/* ---- Reserva: valores e regras vêm do painel da Facilite (imóvel mata-mansa); sem conexão, usa a mesma tabela do briefing ---- */
 const ADMIN="https://painel.facilitetemporada.com.br", SLUG="mata-mansa";
-let R={semana:350,fds:450,feriado:400,limpeza:150,inclui:3,extra:200,hospedes:5,minNoites:1,checkin:"11h",checkout:"12h",
- feriados:["2026-12-25","2027-01-01","2027-03-26","2027-04-21","2027-05-01","2027-05-27","2027-07-02","2027-09-07","2027-10-12","2027-11-02","2027-11-15","2027-11-20","2027-12-25","2028-01-01"],
- descontos:[{min:28,pct:20},{min:7,pct:10}],
- periodos:[
-  {nome:"Réveillon",de:"2026-12-29",ate:"2027-01-02",pacote:6500,fechado:true},
-  {nome:"Natal",de:"2026-12-24",ate:"2026-12-26",preco:500},
-  {nome:"Carnaval",de:"2027-02-05",ate:"2027-02-10",pacote:5000,fechado:true},
-  {nome:"Semana Santa",de:"2027-03-25",ate:"2027-03-28",preco:500},
-  {nome:"Férias de julho",de:"2027-07-01",ate:"2027-08-01",preco:450},
-  {nome:"Alta temporada",de:"2026-12-15",ate:"2027-03-01",preco:400},
-  {nome:"Alta temporada",de:"2027-12-15",ate:"2028-03-01",preco:400}]}, BUSY=new Set(), ONLINE=false;
 const MO=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"], WD=["dom","seg","ter","qua","qui","sex","sáb"];
 const pad=n=>String(n).padStart(2,"0"), isoL=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const D=s=>new Date(s+"T00:00:00Z"), iso=d=>d.toISOString().slice(0,10), add=(s,n)=>iso(new Date(D(s).getTime()+n*864e5));
 const nice=s=>{const d=D(s);return `${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MO[d.getUTCMonth()].slice(0,3).toLowerCase()}`;};
 const br=s=>D(s).toLocaleDateString("pt-BR",{timeZone:"UTC"});
 const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-let today=isoL(new Date()), vy=D(today).getUTCFullYear(), vm=D(today).getUTCMonth(), cin=null, cout=null, guests=2;
-const per=s=>R.periodos.find(p=>s>=p.de&&s<p.ate);
-/* noite de feriado ou de véspera de feriado: pode reservar 1 noite, mesmo no fim de semana */
-const hol=s=>R.feriados.includes(s)||R.feriados.includes(add(s,1));
-function night(s){ const p=per(s), wd=D(s).getUTCDay(), fds=wd===5||wd===6, base=fds?R.fds:R.semana;
- if(p&&p.pacote){ const n=(D(p.ate)-D(p.de))/864e5; return {v:Math.round(p.pacote/n),tag:p.nome,pk:p}; }
- if(p) return {v:fds?Math.max(p.preco,R.fds):p.preco,tag:p.nome};
- if(hol(s)) return {v:Math.max(R.feriado,base),tag:"Feriado"};
- return {v:base,tag:fds?"Fim de semana":"Dia de semana"}; }
-function quote(a,b){ const L=[]; for(let s=a;s<b;s=add(s,1)) L.push({s,...night(s)});
+let today=isoL(new Date()), vy=D(today).getUTCFullYear(), vm=D(today).getUTCMonth(), cin=null, cout=null, guests=2, BUSY=new Set(), ONLINE=false;
+const wdOf=s=>D(s).getUTCDay();
+/* tabela inicial (igual à configurada no painel): R$ 350 na semana, R$ 450 sexta e sábado, pacotes de Réveillon e Carnaval, preços por data */
+const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-05-27":"Corpus Christi","2027-07-02":"Independência da Bahia","2027-09-07":"Independência","2027-10-12":"Nossa Senhora Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-25":"Natal","2028-01-01":"Ano-novo"};
+ const pacotesData=[{nome:"Réveillon",de:"2026-12-29",ate:"2027-01-02",total:6500,fechado:true},{nome:"Carnaval",de:"2027-02-05",ate:"2027-02-10",total:5000,fechado:true}];
+ const emPk=d=>pacotesData.some(p=>d>=p.de&&d<p.ate), pd={};
+ const put=(de,ate,v,soSem)=>{ for(let d=de;d<ate;d=add(d,1)){ const w=wdOf(d); if(soSem&&(w===5||w===6)) continue; if(!emPk(d)) pd[d]=v; } };
+ put("2026-12-15","2027-03-01",400,true); put("2027-07-01","2027-08-01",450,true);
+ for(const f of Object.keys(feriados)) for(const d of [add(f,-1),f]){ const w=wdOf(d); if(w!==5&&w!==6&&!emPk(d)&&!(pd[d]>400)) pd[d]=400; }
+ put("2026-12-24","2026-12-26",500,false); put("2027-03-25","2027-03-28",500,false);
+ return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:150,hospInclusos:3,hospExtra:200,hospedes:5,checkin:"11h",checkout:"12h"}; })();
+const hol=s=>!!R.feriados[s]||(R.vespera&&!!R.feriados[add(s,1)]);
+const pkDe=s=>(R.pacotesData||[]).find(p=>s>=p.de&&s<p.ate);
+/* mesmo cálculo do painel: pacote de sexta a domingo, feriado, preço por data, pacote fechado e desconto por noites; depois limpeza e hóspede extra */
+function quote(a,b){ const inS=x=>x>=a&&x<b, L=[];
+ for(let s=a;s<b;s=add(s,1)){ const w=wdOf(s); let pk=null;
+  if((w===5&&inS(add(s,1)))||(w===6&&inS(add(s,-1)))) pk="sexdom"; else if((w===6&&inS(add(s,1)))||(w===0&&inS(add(s,-1))&&!inS(add(s,-2)))) pk="sabseg";
+  let v=pk==="sexdom"?R.pacote/2:pk==="sabseg"?(R.pacoteSab||R.pacote)/2:(w===5||w===6?R.avulso:R.semana), tag=w===5||w===6?"Fim de semana":"Dia de semana";
+  if(hol(s)){ v*=1+(R.feriadoPct||0)/100; tag="Feriado"; }
+  const ov=(R.precosData||{})[s]; if(ov>0){ v=ov; if(tag!=="Feriado") tag=v>=500?"Data especial":"Temporada"; }
+  L.push({s,v:Math.round(v),tag}); }
+ for(const p of R.pacotesData||[]){ if(!(p.de<p.ate&&p.de>=a&&p.ate<=b)) continue; const nn=L.filter(x=>x.s>=p.de&&x.s<p.ate); let resto=Math.round(p.total); nn.forEach((x,i)=>{ const v=i===nn.length-1?resto:Math.round(p.total/nn.length); resto-=v; x.v=v; x.tag=p.nome; x.pk=1; }); }
  const n=L.length, est=L.reduce((t,x)=>t+x.v,0);
- const pk=new Set(L.filter(x=>x.pk).map(x=>x.pk)); let adj=0; pk.forEach(p=>{ const nn=L.filter(x=>x.pk===p); adj+=p.pacote-nn.reduce((t,x)=>t+x.v,0); });
- const dl=R.descontos.filter(x=>n>=x.min).sort((x,y)=>y.min-x.min)[0];
- const baseDesc=L.filter(x=>!x.pk).reduce((t,x)=>t+x.v,0), desc=dl?Math.round(baseDesc*dl.pct/100):0;
- const ext=Math.max(0,guests-R.inclui)*R.extra*n;
- return {L,n,est:est+adj,desc,dpct:dl?dl.pct:0,ext,limp:R.limpeza,total:est+adj-desc+ext+R.limpeza}; }
-function rule(a,b){ for(const p of R.periodos){ if(p.fechado&&a<p.ate&&b>p.de&&!(a<=p.de&&b>=p.ate)) return `${p.nome}: a reserva é do pacote completo, entrada em ${br(p.de)} e saída em ${br(p.ate)}.`; }
- const inS=x=>x>=a&&x<b;
- /* fim de semana só de sexta a domingo (noites de sexta e sábado juntas), exceto em feriado */
- for(let s=a;s<b;s=add(s,1)){ if(per(s)&&per(s).pacote) continue; const wd=D(s).getUTCDay();
-  if(wd===5&&!inS(add(s,1))&&!hol(s)&&!BUSY.has(add(s,1))) return "No fim de semana a reserva é de sexta a domingo. Escolha a saída no domingo.";
-  if(wd===6&&!inS(add(s,-1))&&!hol(s)&&!BUSY.has(add(s,-1))) return "No fim de semana a reserva é de sexta a domingo. Escolha a entrada na sexta."; }
+ const dl=(R.descontosNoites||[]).filter(x=>n>=x.min&&x.pct>0).sort((x,y)=>y.min-x.min)[0];
+ const desc=dl?Math.round(L.filter(x=>!x.pk).reduce((t,x)=>t+x.v,0)*dl.pct/100):0;
+ const ext=Math.max(0,guests-(R.hospInclusos||99))*(R.hospExtra||0)*n, limp=R.limpeza||0;
+ return {L,n,est,desc,dpct:desc?dl.pct:0,ext,limp,total:est-desc+ext+limp}; }
+function rule(a,b){ const inS=x=>x>=a&&x<b, n=(D(b)-D(a))/864e5;
+ for(const p of R.pacotesData||[]){ if(p.fechado&&a<p.ate&&b>p.de&&!(a<=p.de&&b>=p.ate)) return `${p.nome}: a reserva é do pacote completo, entrada em ${br(p.de)} e saída em ${br(p.ate)}.`; }
+ if(n<(R.minNoites||1)) return `A estadia mínima é de ${R.minNoites} noites.`;
+ if(R.regraFds!==false&&R.fdsSoSexDom) for(let s=a;s<b;s=add(s,1)){ if(pkDe(s)||R.feriados[s]||R.feriados[add(s,1)]) continue; const w=wdOf(s);
+  if(w===5&&!inS(add(s,1))&&!BUSY.has(add(s,1))) return "No fim de semana a reserva é de sexta a domingo. Escolha a saída no domingo.";
+  if(w===6&&!inS(add(s,-1))&&!BUSY.has(add(s,-1))) return "No fim de semana a reserva é de sexta a domingo. Escolha a entrada na sexta."; }
  return null; }
+const special=s=>hol(s)||!!pkDe(s)||(R.precosData||{})[s]>0;
+const nightV=s=>{ const ov=(R.precosData||{})[s]; if(ov>0) return ov; const p=pkDe(s); if(p) return Math.round(p.total/((D(p.ate)-D(p.de))/864e5)); const w=wdOf(s); return Math.round((w===5||w===6?R.avulso:R.semana)*(hol(s)?1+(R.feriadoPct||0)/100:1)); };
 const free=(a,b)=>{ for(let s=a;s<b;s=add(s,1)) if(BUSY.has(s)) return false; return true; };
 function cal(){ $("#mL").textContent=`${MO[vm]} ${vy}`;
  const f=new Date(Date.UTC(vy,vm,1)), dim=new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
  let h=["D","S","T","Q","Q","S","S"].map(w=>`<span class="w">${w}</span>`).join(""); for(let i=0;i<f.getUTCDay();i++) h+="<span></span>";
- for(let d=1;d<=dim;d++){ const s=iso(new Date(Date.UTC(vy,vm,d))), c=[], busy=BUSY.has(s), nt=night(s);
-  if(s===cin)c.push("s"); if(s===cout)c.push("e"); if(cin&&cout&&s>cin&&s<cout)c.push("in"); if(busy)c.push("busy"); if((per(s)||hol(s))&&!busy&&s>=today)c.push("sp");
+ for(let d=1;d<=dim;d++){ const s=iso(new Date(Date.UTC(vy,vm,d))), c=[], busy=BUSY.has(s), v=nightV(s);
+  if(s===cin)c.push("s"); if(s===cout)c.push("e"); if(cin&&cout&&s>cin&&s<cout)c.push("in"); if(busy)c.push("busy"); if(special(s)&&!busy&&s>=today)c.push("sp");
   const canOut=cin&&!cout&&s>cin&&free(cin,s);
-  h+=`<button type="button" class="${c.join(" ")}" data-d="${s}" ${s<today||(busy&&!canOut)?"disabled":""} aria-label="${nice(s)}${busy?", ocupado":`, ${brl(nt.v)} a noite`}" aria-pressed="${s===cin||s===cout}">${d}${s>=today&&!busy?`<small>${nt.v>=1000?(nt.v/1000).toFixed(1).replace(".",",")+"k":nt.v}</small>`:""}</button>`; }
+  h+=`<button type="button" class="${c.join(" ")}" data-d="${s}" ${s<today||(busy&&!canOut)?"disabled":""} aria-label="${nice(s)}${busy?", ocupado":`, ${brl(v)} a noite`}" aria-pressed="${s===cin||s===cout}">${d}${s>=today&&!busy?`<small>${v>=1000?(v/1000).toFixed(1).replace(".",",")+"k":v}</small>`:""}</button>`; }
  $("#days").innerHTML=h; $("#mP").disabled=(vy===D(today).getUTCFullYear()&&vm===D(today).getUTCMonth()); qt(); }
+let Q=null;
 function qt(){ $("#qIn").textContent=cin?nice(cin):"—"; $("#qOut").textContent=cout?nice(cout):"—";
  $("#gC").textContent=guests; $("#gTxt").textContent=`${guests} ${guests>1?"pessoas":"pessoa"}`; $("#gM").disabled=guests<=1; $("#gPl").disabled=guests>=R.hospedes;
- const bb=$("#bookBtn"), q=$("#quote"), hi=$("#hint");
- if(!(cin&&cout)){ q.innerHTML=""; hi.textContent=cin?"Agora toque na data de saída.":"Toque na data de entrada e depois na de saída."; bb.dataset.ok=""; bb.href="#"; return; }
- const r=rule(cin,cout), x=quote(cin,cout);
- q.innerHTML=`<ul class="lines"><li><span>${x.n} ${x.n>1?"noites":"noite"}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>Desconto de ${x.dpct}%</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${guests-R.inclui} ${guests-R.inclui>1?"hóspedes extras":"hóspede extra"}</span><span>${brl(x.ext)}</span></li>`:""}<li><span>Taxa de limpeza</span><span>${brl(x.limp)}</span></li><li class="tot"><span>Total</span><span>${brl(x.total)}</span></li></ul>
+ const bb=$("#bookBtn"), q=$("#quote"), hi=$("#hint"); Q=null;
+ if(!(cin&&cout)){ q.innerHTML=""; hi.textContent=cin?"Agora toque na data de saída.":"Toque na data de entrada e depois na de saída."; bb.dataset.ok=""; return; }
+ const r=rule(cin,cout), x=quote(cin,cout), xg=guests-(R.hospInclusos||99);
+ q.innerHTML=`<ul class="lines"><li><span>${x.n} ${x.n>1?"noites":"noite"}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>Desconto de ${x.dpct}%</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${xg} ${xg>1?"hóspedes extras":"hóspede extra"}</span><span>${brl(x.ext)}</span></li>`:""}${x.limp?`<li><span>Taxa de limpeza</span><span>${brl(x.limp)}</span></li>`:""}<li class="tot"><span>Total</span><span>${brl(x.total)}</span></li></ul>
  <details class="nights"><summary>Ver o valor noite a noite</summary><ol>${x.L.map(l=>`<li><span>${nice(l.s)} · ${esc(l.tag)}</span><span>${brl(l.v)}</span></li>`).join("")}</ol></details>`;
- if(r){ hi.textContent=r; bb.dataset.ok=""; bb.href="#"; return; }
- hi.textContent=ONLINE?"Datas livres na agenda. A gente confirma e envia o pagamento.":"A gente confirma a disponibilidade e envia como pagar.";
- bb.dataset.ok="1"; bb.href=wa(`Quero reservar.\nEntrada: ${nice(cin)} (${br(cin)})\nSaída: ${nice(cout)} (${br(cout)})\nNoites: ${x.n}\nHóspedes: ${guests}\nValor no site: ${brl(x.total)}`); }
-const toast=m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),3200); };
-$("#bookBtn").addEventListener("click",e=>{ if(e.currentTarget.dataset.ok) return; e.preventDefault(); toast(cin&&cout?$("#hint").textContent:"Escolha primeiro as datas de entrada e saída no calendário."); $("#days").querySelector("button:not(:disabled)")?.focus(); });
+ if(r){ hi.textContent=r; bb.dataset.ok=""; return; }
+ Q=x; hi.textContent=ONLINE?"Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp.":"Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.";
+ bb.dataset.ok="1"; }
+const toast=m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),3400); };
+/* pedido: nome e WhatsApp; vai para o painel (contato novo no funil) e abre a conversa já com os dados */
+const pd=$("#pedido"), pf=$("#pdForm"), telMask=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.length<3?d:d.length<8?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
+const waMsg=()=>wa(`Quero reservar.\nEntrada: ${nice(cin)} (${br(cin)})\nSaída: ${nice(cout)} (${br(cout)})\nNoites: ${Q.n}\nHóspedes: ${guests}\nValor no site: ${brl(Q.total)}${$("#pdNome").value.trim()?`\nNome: ${$("#pdNome").value.trim()}`:""}`);
+const openPd=()=>{ $("#pdRes").innerHTML=`<b>${nice(cin)} a ${nice(cout)}</b><span>${Q.n} ${Q.n>1?"noites":"noite"} · ${guests} ${guests>1?"hóspedes":"hóspede"} · ${brl(Q.total)}</span>`; $("#pdErr").textContent=""; pd.classList.add("on"); document.documentElement.style.overflow="hidden"; setTimeout(()=>$("#pdNome").focus(),60); };
+const closePd=()=>{ pd.classList.remove("on"); document.documentElement.style.overflow=""; };
+$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:"Escolha primeiro as datas de entrada e saída no calendário."); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } openPd(); });
+pd.addEventListener("click",e=>{ if(e.target===pd||e.target.closest("[data-x]")) closePd(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&pd.classList.contains("on")) closePd(); });
+$("#pdTel").addEventListener("input",e=>e.target.value=telMask(e.target.value));
+$("#pdGo").addEventListener("click",e=>{ const nome=$("#pdNome").value.trim(), tel=$("#pdTel").value.replace(/\D/g,"");
+ if(nome.length<2||tel.length<10){ e.preventDefault(); $("#pdErr").textContent="Preencha seu nome e o WhatsApp com DDD."; return; }
+ e.currentTarget.href=waMsg();
+ try{ fetch(`${ADMIN}/api/public/${SLUG}/pedido`,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nome,whatsapp:tel,hospedes:guests,check_in:cin,check_out:cout})}).catch(()=>{}); }catch(err){}
+ setTimeout(()=>{ closePd(); toast("Pedido enviado. Continue a conversa no WhatsApp para confirmar."); },400); });
 $("#days").addEventListener("click",e=>{ const b=e.target.closest("button[data-d]"); if(!b||b.disabled) return; const s=b.dataset.d;
  if(cin&&!cout&&s>cin){ if(free(cin,s)) cout=s; else { cin=BUSY.has(s)?null:s; cout=null; } } else { if(BUSY.has(s)) return; cin=s; cout=null; } cal(); });
 $("#mP").onclick=()=>{ vm--; if(vm<0){vm=11;vy--;} cal(); }; $("#mN").onclick=()=>{ vm++; if(vm>11){vm=0;vy++;} cal(); };
 $("#gM").onclick=()=>{ guests=Math.max(1,guests-1); qt(); }; $("#gPl").onclick=()=>{ guests=Math.min(R.hospedes,guests+1); qt(); };
 cal();
-async function loadAvail(){ try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/availability`,{cache:"no-store"}); if(!r.ok) throw 0; const j=await r.json();
- BUSY=new Set(j.busy||[]); if(j.today) today=j.today; ONLINE=true; if(cin&&cout&&!free(cin,cout)) cin=cout=null; cal(); }catch(e){ ONLINE=false; } }
-loadAvail();
+async function loadAvail(){ try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/availability`,{cache:"no-store"}); if(!r.ok) throw 0; const j=await r.json(), k=j.rules||{};
+ for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
+ BUSY=new Set(j.busy||[]); if(j.today) today=j.today; ONLINE=true; guests=Math.min(guests,R.hospedes); if(cin&&cout&&!free(cin,cout)) cin=cout=null; cal(); }catch(e){ ONLINE=false; } }
+loadAvail(); setInterval(()=>{ if(!document.hidden&&!pd.classList.contains("on")) loadAvail(); },60000);
 
 /* ---- Movimento: entradas, paralaxe, rede, treliça e vídeo da varanda ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.14,rootMargin:"0px 0px -6% 0px"});
