@@ -193,7 +193,6 @@ const STEPS=[
  {t:'Identificação',f:[
   {k:'empreendimento',l:'Nome do imóvel ou empreendimento',t:'text',r:1,full:1,ph:'Ex.: Chalé Vista da Serra'},
   {k:'tipo_imovel',l:'Tipo',t:'select',o:['Chalé','Casa','Apartamento','Pousada','Glamping / cabana','Sítio / fazenda','Outro'],r:1},
-  {k:'unidades',l:'Quantas unidades para alugar',t:'number',ph:'1'},
   {k:'end_imovel',l:'Endereço do imóvel',t:'text',r:1,full:1},
   {k:'cidade_imovel',l:'Cidade',t:'text',r:1},
   {k:'uf_imovel',l:'Estado',t:'select',o:UF,r:1},
@@ -352,6 +351,55 @@ const STEPS=[
 ];
 const PERIODOS=[['semana','Dias de semana','domingo a quinta'],['fds','Fim de semana','sexta e sábado'],['feriado','Feriados prolongados','Tiradentes, Corpus Christi, 7/9…'],['natal','Natal','24 e 25/12'],['reveillon','Réveillon','por noite, se não for pacote'],['carnaval','Carnaval','por noite, se não for pacote'],['santa','Semana Santa',''],['julho','Férias de julho',''],['alta','Alta temporada','dezembro a fevereiro'],['baixa','Baixa temporada','meses mais fracos']];
 const PCOL=[['ideal','Ideal por noite'],['min','Mínimo aceito'],['noites','Mín. de noites']];
+/* ---------- várias acomodações no mesmo lugar (ex.: 3 lofts) ----------
+   O link do briefing diz quantas são. O que é comum (dados, regras, equipe, site, Instagram) é respondido uma vez;
+   o que muda (estrutura, anúncio no Airbnb e, se for o caso, preços) é respondido por acomodação. */
+let UN=1;
+const COMOD=['Wi-fi','Ar-condicionado','Lareira','Piscina','Hidromassagem / ofurô','Banheira','Churrasqueira','Cozinha completa','Smart TV','Vista panorâmica','Cachoeira ou rio perto','Praia perto','Rede / varanda','Pet friendly','Acessível','Energia solar','Gerador','Fechadura digital','Câmeras externas','Roupa de cama e banho'];
+const uNome=i=>(D[`u${i}_nome`]||'').trim()||`Acomodação ${i+1}`;
+const cardTitle=c=>c.unit!=null?(c.pre||'')+uNome(c.unit):c.t;
+function adaptMulti(n){
+ const step=id=>STEPS.find(s=>s.id===id),card=(s,t)=>s.cards.find(c=>c.t===t);
+ const im=step('imovel');
+ im.n='O espaço';im.h='Conte como é o espaço';im.p=`São ${n} acomodações no mesmo lugar. Aqui vai o que é comum a todas. Na próxima etapa, cada acomodação separada.`;
+ const idf=card(im,'Identificação');
+ idf.f=idf.f.filter(f=>f.k!=='unidades').map(f=>f.k==='empreendimento'?{...f,l:'Nome do lugar (o conjunto das acomodações)',ph:'Ex.: Lofts da Mata'}:f.k==='tipo_imovel'?{...f,l:'Tipo das acomodações',o:['Loft','Chalé','Suíte','Casa','Apartamento','Cabana / glamping','Outro']}:f);
+ const ei=im.cards.indexOf(card(im,'Estrutura'));
+ im.cards[ei]={t:'O que é comum a todas',f:[
+  {k:'estacionamento',l:'Vagas de carro no espaço',t:'number'},
+  {k:'comodidades',l:'O que o espaço tem em comum (piscina, área externa, wi-fi…)',t:'checks',full:1,o:COMOD},
+  {k:'diferenciais',l:'O que faz o lugar especial',t:'textarea',full:1,ph:'O que os hóspedes mais elogiam, o que não existe em outro lugar da região'},
+  {k:'arredores',l:'O que tem por perto',t:'textarea',full:1,ph:'Restaurantes, praias, trilhas, mercado, distância do centro'}]};
+ const ac={id:'acomodacoes',n:'Acomodações',h:`As ${n} acomodações`,p:'Cada acomodação vira um anúncio no Airbnb e um imóvel no seu painel. Os anúncios vão mostrar uns aos outros, para o hóspede ver que há outras opções no mesmo lugar.',cards:[]};
+ for(let i=0;i<n;i++)ac.cards.push({unit:i,f:[
+  {k:`u${i}_nome`,l:'Nome da acomodação',t:'text',r:1,full:1,ph:`Ex.: Loft ${['Sol','Mata','Rio','Lua','Mar','Pedra','Céu','Brisa','Serra','Flor'][i]}`},
+  {k:`u${i}_capacidade`,l:'Máximo de hóspedes',t:'number',r:1},
+  {k:`u${i}_quartos`,l:'Quartos',t:'number'},
+  {k:`u${i}_camas`,l:'Camas',t:'text',ph:'1 queen, sofá-cama'},
+  {k:`u${i}_banheiros`,l:'Banheiros',t:'number'},
+  {k:`u${i}_area`,l:'Área aproximada (m²)',t:'number'},
+  {k:`u${i}_comodidades`,l:'O que só esta acomodação tem',t:'checks',full:1,o:COMOD},
+  {k:`u${i}_diferenciais`,l:'O que ela tem de diferente das outras',t:'textarea',full:1,ph:'Vista, banheira, mezanino, mais privacidade…'},
+  {k:`u${i}_airbnb`,l:'Link do anúncio no Airbnb, se já existir',t:'url',full:1,ph:'https://www.airbnb.com.br/rooms/…'},
+  {k:`u${i}_booking`,l:'Link no Booking, se já existir',t:'url',full:1}]});
+ STEPS.splice(STEPS.indexOf(im)+1,0,ac);
+ const hj=step('hoje');hj.p='Assim sabemos de onde partimos. Nos números, some todas as acomodações.';
+ const pr=step('precos');
+ const vn=card(pr,'Valor por noite');vn.t='Valor por noite (vale para todas)';vn.show=d=>d.precos_iguais!=='Não';
+ const per=[];for(let i=0;i<n;i++)per.push({unit:i,pre:'Valor por noite · ',show:d=>d.precos_iguais==='Não',f:[
+  {k:`u${i}_tabela`,t:'prices',full:1},
+  {k:`u${i}_taxa_limpeza`,l:'Taxa de limpeza cobrada do hóspede',t:'money'},
+  {k:`u${i}_hospede_base`,l:'Diária inclui até quantos hóspedes',t:'number'},
+  {k:`u${i}_hospede_extra`,l:'Valor por hóspede extra, por noite',t:'money'}]});
+ pr.cards.splice(pr.cards.indexOf(vn),0,{t:'As acomodações têm o mesmo preço?',f:[{k:'precos_iguais',l:'',t:'radio',o:['Sim','Não'],r:1,full:1,em:'Escolha uma opção'}]});
+ pr.cards.splice(pr.cards.indexOf(vn)+1,0,...per);
+ const pc=card(pr,'Pacotes de datas especiais');pc.note='Réveillon e Carnaval costumam ser vendidos como pacote fechado. Informe o valor de uma acomodação.';
+ const tx=card(pr,'Taxas e regras de preço');tx.t='Taxas e regras de preço (valem para todas)';
+ tx.f=tx.f.map(f=>['taxa_limpeza','hospede_extra','hospede_base'].includes(f.k)?{...f,show:d=>d.precos_iguais!=='Não'}:f);
+ const ab=card(step('acessos'),'Airbnb');ab.note=`São ${n} anúncios (um por acomodação). Convide a Facilite como coanfitriã em cada um deles.`;
+ const mk=step('marca');mk.p=`Um site e um Instagram para o lugar todo, mostrando as ${n} acomodações. Com isso preparamos também a visita de fotos e vídeos.`;
+ card(mk,'Site').note='O site vai mostrar as acomodações lado a lado, com a agenda e a reserva de cada uma.';
+}
 
 let D={},cur=0,sent=null;
 function loadDraft(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){D=s.d||{};cur=Math.min(s.c||0,STEPS.length-1);sent=s.sent||null}}catch(e){}}
@@ -368,7 +416,7 @@ function field(f){
  const help=f.h?`<span class="hp">${esc(f.h)}</span>`:'';
  const ph=f.ph?` placeholder="${esc(f.ph)}"`:'';
  let inner='';
- if(f.t==='prices')return `<div class="f full">${prices()}</div>`;
+ if(f.t==='prices')return `<div class="f full">${prices(f.k)}</div>`;
  if(f.t==='repeat')return `<div class="f full">${repeat()}</div>`;
  if(f.t==='textarea')inner=`<textarea id="${id}" data-k="${f.k}"${ph}>${esc(v)}</textarea>`;
  else if(f.t==='select')inner=`<select id="${id}" data-k="${f.k}"><option value="">Escolha…</option>${f.o.map(o=>`<option${v===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
@@ -380,9 +428,9 @@ function field(f){
  else{const ty=f.t==='number'?'text':f.t;const im=f.t==='number'?' inputmode="numeric"':f.mask==='cpf'||f.mask==='cnpj'||f.mask==='cep'?' inputmode="numeric"':'';inner=`<input type="${ty}" id="${id}" data-k="${f.k}" value="${esc(v)}"${ph}${im}${f.mask?` data-mask="${f.mask}"`:''}${f.s?' autocomplete="off"':''}>`}
  return `<div class="f${f.full?' full':''}" data-wrap="${f.k}">${lab}${help}${inner}<span class="em">${f.em||(f.mask==='cpf'?'Confira o CPF':f.t==='email'?'Confira o e-mail':'Preencha para continuar')}</span></div>`;
 }
-function prices(){
- const T=D.tabela||{};
- return `<table class="pt"><thead><tr><th>Período</th>${PCOL.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${PERIODOS.map(([k,n,s])=>`<tr><td>${esc(n)}${s?`<small>${esc(s)}</small>`:''}</td>${PCOL.map(([c,cl])=>{const val=(T[k]||{})[c]??'';return `<td data-l="${cl}">${c==='noites'?`<input type="text" inputmode="numeric" aria-label="${esc(n)} · ${cl}" data-pt="${k}.${c}" value="${esc(val)}">`:`<div class="money"><input type="text" inputmode="decimal" aria-label="${esc(n)} · ${cl}" data-pt="${k}.${c}" value="${esc(val)}"></div>`}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+function prices(tk){
+ const T=D[tk]||{};
+ return `<table class="pt"><thead><tr><th>Período</th>${PCOL.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${PERIODOS.map(([k,n,s])=>`<tr><td>${esc(n)}${s?`<small>${esc(s)}</small>`:''}</td>${PCOL.map(([c,cl])=>{const val=(T[k]||{})[c]??'';return `<td data-l="${cl}">${c==='noites'?`<input type="text" inputmode="numeric" aria-label="${esc(n)} · ${cl}" data-pt="${tk}|${k}.${c}" value="${esc(val)}">`:`<div class="money"><input type="text" inputmode="decimal" aria-label="${esc(n)} · ${cl}" data-pt="${tk}|${k}.${c}" value="${esc(val)}"></div>`}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function repeat(){
  const L=Array.isArray(D.outros)&&D.outros.length?D.outros:[{}];
@@ -393,7 +441,7 @@ function render(){
  $('.bar').style.display='';$('.foot').style.display='';
  const S=STEPS[cur];
  if(S.id==='aceite'&&!D.login_email&&D.email)D.login_email=D.email;
- $('#main').innerHTML=`<section class="step on"><div class="sh"><small>Etapa ${cur+1} de ${STEPS.length}</small><h2>${esc(S.h)}</h2><p>${esc(S.p)}</p></div>${S.cards.map(c=>{if(c.show&&!c.show(D))return '';const fs=c.f.map(field).join('');return `<div class="card">${c.t?`<h3>${esc(c.t)}</h3>`:''}${c.note?`<div class="note${c.t?' sand':''}" style="margin-bottom:${c.f.length?'14px':'0'}">${c.note}</div>`:''}${fs?`<div class="grid">${fs}</div>`:''}</div>`}).join('')}</section>`;
+ $('#main').innerHTML=`<section class="step on"><div class="sh"><small>Etapa ${cur+1} de ${STEPS.length}</small><h2>${esc(S.h)}</h2><p>${esc(S.p)}</p></div>${S.cards.map(c=>{if(c.show&&!c.show(D))return '';const fs=c.f.map(field).join('');const ct=cardTitle(c);return `<div class="card">${ct?`<h3>${esc(ct)}</h3>`:''}${c.note?`<div class="note${ct?' sand':''}" style="margin-bottom:${c.f.length?'14px':'0'}">${c.note}</div>`:''}${fs?`<div class="grid">${fs}</div>`:''}</div>`}).join('')}</section>`;
  $('#steps').innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===cur?'on':i<cur||filled(i)?'done':''}"${i===cur?' aria-current="step"':''}>${esc(s.n)}</button>`).join('');
  $('#progI').style.width=((cur+1)/STEPS.length*100)+'%';
  $('#back').style.visibility=cur?'visible':'hidden';
@@ -419,7 +467,7 @@ function save(){clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setIt
 
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.mask)t.value=MASK[t.dataset.mask](t.value);
- if(t.dataset.pt){const [k,c]=t.dataset.pt.split('.');D.tabela=D.tabela||{};D.tabela[k]=D.tabela[k]||{};D.tabela[k][c]=t.value;save();return}
+ if(t.dataset.pt){const [tk,rest]=t.dataset.pt.split('|');const [k,c]=rest.split('.');D[tk]=D[tk]||{};D[tk][k]=D[tk][k]||{};D[tk][k][c]=t.value;save();return}
  if(t.dataset.rep){const [i,c]=t.dataset.rep.split('.');D.outros=Array.isArray(D.outros)&&D.outros.length?D.outros:[{}];D.outros[+i]=D.outros[+i]||{};D.outros[+i][c]=t.value;save();return}
  const k=t.dataset.k;if(!k)return;
  if(t.type==='checkbox'){D[k]=[...document.querySelectorAll(`input[name="${k}"]:checked`)].map(x=>x.value)}
@@ -446,16 +494,16 @@ function build(){
  for(const S of STEPS){for(const c of S.cards){if(c.show&&!c.show(D))continue;
   const cp=[],cs=[];
   for(const f of c.f){if(!vis(f)||f.pw)continue;
-   if(f.t==='prices'){const T=D.tabela||{};const rows=PERIODOS.filter(([k])=>T[k]&&Object.values(T[k]).some(has)).map(([k,n])=>{const r=T[k];return {rotulo:n,valor:[has(r.ideal)?'ideal R$ '+r.ideal:'',has(r.min)?'mínimo R$ '+r.min:'',has(r.noites)?'mín. '+r.noites+' noite(s)':''].filter(Boolean).join(' · ')}});cp.push(...rows);rawP.tabela=T;continue}
+   if(f.t==='prices'){const T=D[f.k]||{};const rows=PERIODOS.filter(([k])=>T[k]&&Object.values(T[k]).some(has)).map(([k,n])=>{const r=T[k];return {rotulo:n,valor:[has(r.ideal)?'ideal R$ '+r.ideal:'',has(r.min)?'mínimo R$ '+r.min:'',has(r.noites)?'mín. '+r.noites+' noite(s)':''].filter(Boolean).join(' · ')}});cp.push(...rows);rawP[f.k]=T;continue}
    if(f.t==='repeat'){const L=(D.outros||[]).filter(r=>has(r.plataforma)||has(r.login));L.forEach(r=>cs.push({rotulo:r.plataforma||'Acesso',valor:[r.login&&'login: '+r.login,r.senha&&'senha: '+r.senha].filter(Boolean).join(' · ')}));if(L.length)rawS.outros=L;continue}
    const v=D[f.k];if(!has(v))continue;
    const item={rotulo:f.l||'Aceite',valor:fmt(f,v)};
    if(f.s){cs.push(item);rawS[f.k]=v}else{cp.push(item);rawP[f.k]=v}}
-  const tt=(c.t||S.n);
+  const tt=(cardTitle(c)||S.n);
   if(cp.length)pub.push({etapa:S.n,titulo:tt,campos:cp});
   if(cs.length)sec.push({etapa:S.n,titulo:tt,campos:cs});
  }}
- return {token:TOKEN,ref:REF||null,conta:{email:D.login_email||'',senha:D.login_senha||''},resumo:{nome:D.nome||'',empreendimento:D.empreendimento||'',cidade:[D.cidade_imovel,D.uf_imovel].filter(Boolean).join('/'),whatsapp:D.whatsapp||'',email:D.email||''},dados:{secoes:pub,raw:rawP},acessos:{secoes:sec,raw:rawS}};
+ return {token:TOKEN,ref:REF||null,unidades:UN,conta:{email:D.login_email||'',senha:D.login_senha||''},resumo:{nome:D.nome||'',empreendimento:D.empreendimento||'',cidade:[D.cidade_imovel,D.uf_imovel].filter(Boolean).join('/'),whatsapp:D.whatsapp||'',email:D.email||''},dados:{secoes:pub,raw:rawP},acessos:{secoes:sec,raw:rawS}};
 }
 async function send(){
  for(let i=0;i<STEPS.length;i++){const ok=STEPS[i].cards.every(c=>(c.show&&!c.show(D))||c.f.every(f=>!vis(f)||!bad(f)));if(!ok){cur=i;render();setTimeout(()=>check(i),50);toast('Falta responder algo na etapa "'+STEPS[i].n+'"');return}}
@@ -464,14 +512,14 @@ async function send(){
   const r=await apiFetch('/api/public/briefing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(build())});
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||'Não foi possível enviar agora.');
-  sent={id:j.id,at:new Date().toISOString(),login:j.login||D.login_email};D.login_senha=D.login_senha2='';
+  sent={id:j.id,at:new Date().toISOString(),login:j.login||D.login_email,unidades:j.unidades||[]};D.login_senha=D.login_senha2='';
   try{localStorage.setItem(KEY,JSON.stringify({d:{nome:D.nome,empreendimento:D.empreendimento},c:0,sent}))}catch(e){}
   render();scrollTo(0,0);
  }catch(e){toast(e.message+' Seu rascunho continua salvo; tente de novo em instantes.');b.disabled=false;b.textContent='Enviar briefing'}
 }
 function done(){
  clearTimeout(tSave);$('.bar').style.display='none';$('.foot').style.display='none';$('#saved').textContent='';
- $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p><p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Assim que a Facilite configurar o seu imóvel, é só entrar em <b>painel.facilitetemporada.com.br</b>.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
+ $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p>${(sent.unidades||[]).length>1?`<p>O seu painel já tem as ${sent.unidades.length} acomodações: <b>${sent.unidades.map(esc).join(', ')}</b>. Com um login só, você escolhe qual quer ver ou vê todas juntas na visão geral.</p>`:''}<p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Assim que a Facilite configurar o seu imóvel, é só entrar em <b>painel.facilitetemporada.com.br</b>.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
  try{localStorage.removeItem(KEY)}catch(e){}
 }
 function blocked(t,m){$('.bar').style.display='none';$('.foot').style.display='none';$('#main').innerHTML=`<section class="done"><div class="ok" style="background:var(--sand)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>${esc(t)}</h2><p>${esc(m)}</p></section>`}
@@ -480,7 +528,7 @@ async function start(){
  $('#main').innerHTML='<p style="color:var(--mute)">Abrindo o seu briefing…</p>';$('.foot').style.display='none';
  try{const r=await apiFetch('/api/public/briefing?c='+encodeURIComponent(TOKEN),{cache:'no-store'});const j=await r.json().catch(()=>({}));
   if(!r.ok)return blocked(j.titulo||'Link indisponível',j.error||'Fale com a Facilite pelo WhatsApp para receber um novo link.');
-  REF=j.cliente||'';KEY=KEY0+':'+TOKEN;loadDraft();
+  REF=j.cliente||'';UN=Math.min(10,Math.max(1,+j.unidades||1));if(UN>1)adaptMulti(UN);KEY=KEY0+':'+TOKEN;loadDraft();
  }catch(e){return blocked('Sem conexão','Confira a internet e abra o link de novo. O que você já preencheu continua salvo neste aparelho.')}
  render();
  if(Object.keys(D).length&&!sent)$('#saved').textContent='Continuando de onde você parou';
