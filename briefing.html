@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Briefing de início · Facilite</title>
+<script src="rastreio.js?v=1"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#173F4B">
 <link rel="icon" href="img/simbolo-areia.svg" type="image/svg+xml">
@@ -512,7 +513,7 @@ async function send(){
   const r=await apiFetch('/api/public/briefing',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(build())});
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||'Não foi possível enviar agora.');
-  sent={id:j.id,at:new Date().toISOString(),login:j.login||D.login_email,unidades:j.unidades||[]};D.login_senha=D.login_senha2='';
+  sent={id:j.id,at:new Date().toISOString(),login:j.login||D.login_email,unidades:j.unidades||[]};try{window.facTrack&&facTrack('briefing_enviado',{unidades:UN})}catch(e){}D.login_senha=D.login_senha2='';
   try{localStorage.setItem(KEY,JSON.stringify({d:{nome:D.nome,empreendimento:D.empreendimento},c:0,sent}))}catch(e){}
   render();scrollTo(0,0);
  }catch(e){toast(e.message+' Seu rascunho continua salvo; tente de novo em instantes.');b.disabled=false;b.textContent='Enviar briefing'}

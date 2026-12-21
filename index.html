@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Facilite ADM</title>
+<script src="rastreio.js?v=1"></script>
 <meta name="description" content="Facilite ADM — administração completa de imóveis de temporada. Você investe, a gente faz todo o resto. Base em Itacaré–BA, atendimento em todo o Brasil.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -965,7 +966,7 @@ const F=[
 $('#faq').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* ---------- formulário ---------- */
-$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const id of['nome','tel','email']){const el=f.querySelector('#'+id);el.classList.remove('bad');if(!el.value.trim()||(id=='email'&&!/^\S+@\S+\.\S+$/.test(el.value))){el.classList.add('bad');el.focus();return}}const v=id=>f.querySelector('#'+id).value.trim();const txt=`Olá! Sou ${v('nome')} e quero conhecer a Facilite.\n\nWhatsApp: ${v('tel')}\nE-mail: ${v('email')}\nImóvel: ${v('tipo')}${v('cidade')?' em '+v('cidade'):''}${v('msg')?'\nSobre o imóvel: '+v('msg'):''}`;window.open('https://wa.me/5531995417508?text='+encodeURIComponent(txt),'_blank','noopener');f.classList.add('sent')});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const id of['nome','tel','email']){const el=f.querySelector('#'+id);el.classList.remove('bad');if(!el.value.trim()||(id=='email'&&!/^\S+@\S+\.\S+$/.test(el.value))){el.classList.add('bad');el.focus();return}}const v=id=>f.querySelector('#'+id).value.trim();const txt=`Olá! Sou ${v('nome')} e quero conhecer a Facilite.\n\nWhatsApp: ${v('tel')}\nE-mail: ${v('email')}\nImóvel: ${v('tipo')}${v('cidade')?' em '+v('cidade'):''}${v('msg')?'\nSobre o imóvel: '+v('msg'):''}`;window.open('https://wa.me/5531995417508?text='+encodeURIComponent(txt),'_blank','noopener');f.classList.add('sent');window.facTrack&&facTrack('form_contato',{tipo_imovel:v('tipo')})});
 
 /* ---------- contadores e revelações ---------- */
 function count(el,nv){const n=nv??+el.dataset.n,p=el.dataset.p||'',s=el.dataset.s||'';if(RM){el.textContent=p+n.toLocaleString('pt-BR')+s;return}const a=performance.now();const step=t=>{const k=Math.min(1,(t-a)/1500),v=n*(1-Math.pow(1-k,3));el.textContent=p+Math.round(v).toLocaleString('pt-BR')+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}

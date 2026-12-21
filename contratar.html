@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contratar · Facilite ADM</title>
+<script src="rastreio.js?v=1"></script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/simbolo-areia.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,7 +218,7 @@ function bindDados(){
  $$('[data-k]').forEach(el=>{const h=()=>{if(el.dataset.mask){const p=el.selectionStart,before=el.value.length;el.value=MASK[el.dataset.mask](el.value);try{el.setSelectionRange(p+el.value.length-before,p+el.value.length-before)}catch(e){}}S.cl[el.dataset.k]=el.value;el.classList.remove('bad');save()};el.addEventListener('input',h);el.addEventListener('change',h)});
  const cep=$('#c_cep');cep.addEventListener('blur',async()=>{const c=dig(cep.value);if(c.length!==8)return;try{const r=await fetch('https://viacep.com.br/ws/'+c+'/json/');const j=await r.json();if(j.erro)return;for(const[k,v]of[['rua',j.logradouro],['bairro',j.bairro],['cidade',j.localidade],['uf',j.uf]])if(v&&!S.cl[k]){S.cl[k]=v;const el=$('#c_'+k);if(el)el.value=v}save()}catch(e){}});
  $('#b1').onclick=()=>setStep(0);
- $('#go2').onclick=()=>{const req=[...FIELDS,...IMV].filter(f=>f[3]&&(f[7]!=='pj'||S.cl.tipo==='pj')).map(f=>f[0]);let first=null;for(const k of req)if(badField(k)){const el=$('#c_'+k);if(el){el.classList.add('bad');first=first||el}}if(first){first.focus();return toast('Confira os campos marcados')}S.aceite.nome=S.aceite.nome||'';setStep(2)};
+ $('#go2').onclick=()=>{const req=[...FIELDS,...IMV].filter(f=>f[3]&&(f[7]!=='pj'||S.cl.tipo==='pj')).map(f=>f[0]);let first=null;for(const k of req)if(badField(k)){const el=$('#c_'+k);if(el){el.classList.add('bad');first=first||el}}if(first){first.focus();return toast('Confira os campos marcados')}S.aceite.nome=S.aceite.nome||'';trk('dados_ok',{...trkV(calc()),tipo_imovel:S.cl.tipo_imovel||'',uf_imovel:S.cl.uf_imovel||'',como_conheceu:S.cl.como_conheceu||''});setStep(2)};
 }
 
 /* ---------- passo 3: contrato ---------- */
@@ -249,7 +250,7 @@ const normN=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
 function bindContrato(){
  $('#acOk').onchange=e=>{S.aceite.ok=e.target.checked};$('#acNome').oninput=e=>{S.aceite.nome=e.target.value;e.target.classList.remove('bad')};
  $('#b2').onclick=()=>setStep(1);
- $('#go3').onclick=()=>{if(!S.aceite.ok)return toast('Marque que leu e aceita o contrato');if(normN(S.aceite.nome)!==normN(S.cl.nome)){$('#acNome').classList.add('bad');return toast('Digite o nome completo igual ao do cadastro')}setStep(3)};
+ $('#go3').onclick=()=>{if(!S.aceite.ok)return toast('Marque que leu e aceita o contrato');if(normN(S.aceite.nome)!==normN(S.cl.nome)){$('#acNome').classList.add('bad');return toast('Digite o nome completo igual ao do cadastro')}trk('contrato_ok',trkV(calc()));setStep(3)};
 }
 
 /* ---------- passo 4: pagamento ---------- */
@@ -272,10 +273,11 @@ function bindPagar(){
  $('#b3').onclick=()=>setStep(2);
  $('#go4').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Registrando o pedido…';
   try{const txt=document.createElement('div');txt.innerHTML=termosHTML();const hash=await sha(txt.textContent);
-   const r=await api('/api/public/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sel:S.sel,cliente:S.cl,aceite:{ok:true,nome:S.aceite.nome,versao:TERMOS_V,hash}})});
+   const r=await api('/api/public/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sel:S.sel,cliente:S.cl,aceite:{ok:true,nome:S.aceite.nome,versao:TERMOS_V,hash},origem:window.facOrigem?facOrigem():null})});
    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Não foi possível registrar o pedido.');
    S.ped={id:j.id,k:j.k,status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:[]};
    try{localStorage.setItem('fac-pedido',JSON.stringify({id:j.id,k:j.k}))}catch(e){}
+   {const cc=j.calc||calc();trk('cadastro',{...trkV(cc),id:j.id,forma_pagamento:S.sel.forma,como_conheceu:S.cl.como_conheceu||''})}
    history.replaceState(null,'','?pedido='+j.id+'&k='+j.k);render();poll();
   }catch(err){toast(err.message==='Failed to fetch'?'Sem conexão com o sistema. Tente de novo ou chame a Facilite no WhatsApp.':err.message);b.disabled=false;b.textContent='Ir para o pagamento'}};
 }
@@ -301,8 +303,9 @@ function bindPedido(){
  if($('#novoPix'))$('#novoPix').onclick=()=>refresh(true);
 }
 /* ---------- passo 5: briefing ---------- */
+function trkCompra(){const p=S.ped;if(!p||p.status!=='pago'||!p.calc)return;const kk='fac-trk-pago-'+p.id;try{if(localStorage.getItem(kk))return;localStorage.setItem(kk,'1')}catch(e){}trk('compra',{...trkV(p.calc),value:+(p.calc.hoje/100).toFixed(2),id:p.id,forma_pagamento:p.calc.forma})}
 function stepBriefing(){
- const p=S.ped,bs=p.briefings||[];
+ const p=S.ped,bs=p.briefings||[];trkCompra();
  return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2>Pagamento confirmado!</h2><p>Bem-vindo(a) à Facilite${S.cl.nome?', '+esc(String(S.cl.nome).split(' ')[0]):''}. Agora falta o último passo: o briefing do imóvel. Ele leva uns 15 minutos e já vem com os seus dados preenchidos.</p>
   <p>No final do briefing você cria a sua senha e já ganha acesso ao seu painel. Depois, a equipe marca com você a reunião de início.</p>
@@ -340,6 +343,8 @@ function render(){
  const V=[[stepPlano,bindPlano],[stepDados,bindDados],[stepContrato,bindContrato],[stepPagar,bindPagar],[stepPagar,bindPagar]][S.step];
  $('#main').innerHTML=V[0]();V[1]();
 }
+const trkV=c=>({value:+(c.mensal/100).toFixed(2),currency:'BRL',content_name:c.nome,meta:{content_category:'produtos digitais',prazo_meses:c.prazo||c.meses,imoveis:c.imoveis}});
+const trk=(n,d)=>{try{window.facTrack&&facTrack(n,d)}catch(e){}};
 async function init(){
  const id=q.get('pedido'),k=q.get('k');
  if(id&&k){S.ped={id,k,status:'carregando',pagamento:{},calc:calc(),briefings:[]};S.step=3;$$('#bar div').forEach((d,i)=>d.classList.toggle('on',i<=3));$('#main').innerHTML='<section class="card"><p>Abrindo o seu pedido…</p></section>';
@@ -349,7 +354,7 @@ async function init(){
   }catch(e){S.ped=null;$('#main').innerHTML=`<section class="card done"><h2>Pedido não encontrado</h2><p>Confira se o link está completo ou fale com a Facilite no WhatsApp.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;renderSum()}
   return;
  }
- setStep(0);
+ setStep(0);trk('iniciar_contrato',trkV(calc()));
 }
 init();
 })();
