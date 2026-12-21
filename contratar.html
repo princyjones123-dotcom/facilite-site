@@ -232,7 +232,7 @@ function termosHTML(){
  <h4>3. Prazo e implantação</h4><p>Prazo: ${c.prazo===1?'mensal, renovado automaticamente a cada mês, sem fidelidade':c.meses+' meses a partir do pagamento, renovado automaticamente por igual período se nenhuma das partes avisar o contrário com 30 dias de antecedência'}. A FACILITE entrega site, sistema, robô e redes prontos em até 7 dias depois de receber o briefing completo e os acessos pedidos. Atrasos causados pela falta de informações ou acessos da CONTRATANTE não contam nesse prazo.</p>
  <h4>4. Valores e pagamento</h4><p>Mensalidade de ${R(c.mensal)}${c.implantacao?`, implantação de ${R(c.implantacao)} (paga uma vez)`:', sem taxa de implantação'}${c.extrasTotal?` e serviços únicos de ${R(c.extrasTotal)}`:''}${c.forma==='pix_avista'?`; período de ${c.meses} meses pago de uma vez no Pix por ${R(c.periodo)}, já com 5% de desconto`:''}. Forma de pagamento: ${forma}. Os serviços começam depois da confirmação do pagamento. Os valores são reajustados uma vez por ano pelo IPCA. Mensalidade em atraso por mais de 10 dias permite à FACILITE suspender os serviços até a regularização.</p>
  <h4>5. Custos de terceiros</h4><p>A verba dos anúncios (Meta, Google e outras plataformas) é paga pela CONTRATANTE diretamente às plataformas e não está incluída na mensalidade. As tarifas por mensagem cobradas pelo WhatsApp são repassadas pelo custo. Taxas das plataformas de reserva e de meios de pagamento continuam sendo da CONTRATANTE.</p>
- <h4>6. Cancelamento</h4><p>${c.prazo===1?'A CONTRATANTE pode cancelar a qualquer momento, avisando com 30 dias de antecedência, sem multa.':`Se a CONTRATANTE encerrar antes do fim do prazo, paga multa de 20% das mensalidades que faltam, mais ${c.implantacao?'a parte da implantação que foi descontada':'o valor da implantação que foi isentado'} (${R(c.implCheia-c.implantacao)}).`} Pelo Código de Defesa do Consumidor, a CONTRATANTE pode desistir em até 7 dias do aceite, com devolução dos valores pagos, desde que os serviços ainda não tenham começado a ser executados a pedido dela.</p>
+ <h4>6. Cancelamento</h4><p>${c.prazo===1?'Depois do teste de 7 dias, a CONTRATANTE pode cancelar a qualquer momento, avisando com 30 dias de antecedência, sem multa.':`Depois do teste de 7 dias, se a CONTRATANTE encerrar antes do fim do prazo, paga multa de 20% das mensalidades que faltam, mais ${c.implantacao?'a parte da implantação que foi descontada':'o valor da implantação que foi isentado'} (${R(c.implCheia-c.implantacao)}).`} <b>Teste de 7 dias:</b> em até 7 dias depois da confirmação do pagamento, a CONTRATANTE pode cancelar sem multa, pelo painel (Meu plano) ou pela página do pedido, e a FACILITE devolve todo o valor pago em até 7 dias úteis, no Pix ou pelo estorno no cartão. Nesse caso a assinatura é cancelada e os serviços, o site e o acesso ao painel são encerrados.</p>
  <h4>7. Site, sistema e conteúdo</h4><p>O site, o painel, o robô e as automações são da FACILITE e funcionam enquanto este contrato estiver ativo; quando ele termina, saem do ar. O domínio registrado em nome da CONTRATANTE, as fotos e os vídeos dos ensaios contratados e o conteúdo publicado nas redes da CONTRATANTE continuam sendo dela.</p>
  <h4>8. Resultado</h4><p>A FACILITE se compromete a entregar todos os serviços contratados com qualidade e nos prazos acima, e a mostrar os números no painel. A FACILITE não garante quantidade de reservas, seguidores ou faturamento, que dependem também do mercado, do imóvel e dos preços.</p>
  <h4>9. Dados pessoais</h4><p>A FACILITE usa os dados informados apenas para prestar os serviços, cobrar e cumprir obrigações legais, conforme a Lei 13.709/2018 (LGPD). Senhas e acessos são guardados criptografados. A CONTRATANTE autoriza a FACILITE a usar as informações e imagens do imóvel nos canais de venda contratados.</p>
@@ -258,7 +258,7 @@ function stepPagar(){
  if(S.ped)return stepPedido();
  const op=(f,t,d,tag)=>`<label class="pm${S.sel.forma===f?' on':''}"><input type="radio" name="fm" value="${f}"${S.sel.forma===f?' checked':''}><span><b>${t}${tag?`<span class="tag">${tag}</span>`:''}</b><small>${d}</small></span></label>`;
  const cHoje=facCalc({...S.sel,forma:'cartao'}),pHoje=facCalc({...S.sel,forma:'pix_avista'});
- return `<section class="card"><h2>Como você quer pagar?</h2><p class="sub">O pagamento é feito no ambiente seguro do Mercado Pago. Assim que ele for confirmado, o briefing do seu imóvel abre aqui mesmo.</p>
+ return `<section class="card"><h2>Como você quer pagar?</h2><p class="sub">O pagamento é feito no ambiente seguro do Mercado Pago. Assim que ele for confirmado, o briefing do seu imóvel abre aqui mesmo. <b style="color:var(--turq)">Você tem 7 dias para testar:</b> se não gostar, cancela pelo painel e recebe tudo de volta.</p>
   <div class="pay">${op('cartao','Cartão de crédito',`Assinatura mensal de ${R(c.mensal)}: cobrada todo mês no mesmo cartão, sem ocupar o limite do valor total.${cHoje.implantacao+cHoje.extrasTotal?` ${cHoje.implantacao&&cHoje.extrasTotal?'A implantação e os serviços únicos':cHoje.implantacao?'A implantação':'Os serviços únicos'} (${R(cHoje.implantacao+cHoje.extrasTotal)}) ${cHoje.implantacao&&!cHoje.extrasTotal?'é paga':'são pagos'} uma vez, em até 12x no cartão ou no Pix.`:''}`,'mais prático')}
   ${op('pix_mensal','Pix todo mês',`Hoje você paga ${R(facCalc({...S.sel,forma:'pix_mensal'}).hoje)}. Nos meses seguintes, mandamos o Pix de ${R(c.mensal)} perto do vencimento.`)}
   ${S.sel.prazo>1?op('pix_avista',`Pix à vista dos ${c.meses} meses`,`Você paga ${R(pHoje.hoje)} hoje e fica livre das mensalidades até o fim do período.`,'mais 5% off'):''}</div>
@@ -282,6 +282,7 @@ function bindPagar(){
 function stepPedido(){
  const p=S.ped,pg=p.pagamento||{},c=p.calc;
  if(p.status==='pago')return stepBriefing();
+ if(p.status==='cancelado_teste')return `<section class="card done"><h2>Cancelamento recebido</h2><p>${p.reembolso&&p.reembolso.status==='feito'?'A Facilite já devolveu '+R(p.reembolso.valor)+'.':'A Facilite vai devolver '+R(p.reembolso?p.reembolso.valor:c.hoje)+' em até 7 dias úteis.'} Obrigado por testar.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Cancelei o pedido '+p.id+' no teste de 7 dias.')}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;
  if(p.status==='cancelado')return `<section class="card done"><h2>Pedido cancelado</h2><p>Se foi um engano, fale com a Facilite no WhatsApp.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;
  if(p.status==='aguardando_link')return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Pedido recebido</h2><p>Seu pedido <b>${esc(p.id)}</b> foi registrado com o contrato aceito. A Facilite vai te mandar o link de pagamento no WhatsApp ${esc(S.cl.whatsapp||'')} em breve, em horário comercial.</p><p>Quando o pagamento for confirmado, esta mesma página abre o briefing do seu imóvel.</p><p style="margin-top:22px"><a class="btn wa" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Acabei de fazer o pedido '+p.id+' na página da Facilite e quero pagar.')}" target="_blank" rel="noopener">Agilizar pelo WhatsApp</a></p><div class="wait"><i></i>Esta página atualiza sozinha</div></section>`;
  if(pg.forma==='cartao'){
@@ -305,25 +306,32 @@ function stepBriefing(){
  return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2>Pagamento confirmado!</h2><p>Bem-vindo(a) à Facilite${S.cl.nome?', '+esc(String(S.cl.nome).split(' ')[0]):''}. Agora falta o último passo: o briefing do imóvel. Ele leva uns 15 minutos e já vem com os seus dados preenchidos.</p>
   <p>No final do briefing você cria a sua senha e já ganha acesso ao seu painel. Depois, a equipe marca com você a reunião de início.</p>
-  <div class="blist">${bs.map((b,i)=>`<a class="btn${b.enviado?' ghost':''}" href="${esc(b.link)}">${b.enviado?'✓ Enviado · ':''}${bs.length>1?'Briefing do imóvel '+(i+1):'Preencher o briefing agora'}</a>`).join('')||'<div class="wait"><i></i>Preparando o seu briefing…</div>'}</div>
+  <div class="blist">${bs.map((b,i)=>`<a class="btn${b.enviado?' ghost':''}" href="${esc(b.link)}">${b.enviado?'✓ Briefing enviado'+(bs.length>1?' · imóvel '+(i+1):''):(bs.length>1?'Briefing do imóvel '+(i+1):'Preencher o briefing agora')}</a>`).join('')||'<div class="wait"><i></i>Preparando o seu briefing…</div>'}</div>
   ${bs.length>1?'<p class="note">Um briefing para cada imóvel. Use o mesmo e-mail de acesso em todos: os imóveis ficam juntos no mesmo painel.</p>':''}
-  <p class="note">Guarde esta página: o link dela é o comprovante do seu pedido ${esc(p.id)}.</p></section>`;
+  <p class="note">Guarde esta página: o link dela é o comprovante do seu pedido ${esc(p.id)}.</p></section>
+  ${p.teste?`<section class="card"><h3 style="margin-top:0">Período de teste até ${new Date(p.teste_ate).toLocaleDateString('pt-BR')}</h3><p class="note" style="margin-top:0">Se não gostar, você pode cancelar até essa data e recebe de volta tudo o que pagou (${R(p.calc.hoje)}). Depois de enviar o briefing, o cancelamento também fica no seu painel, em Meu plano.</p><button class="btn ghost" id="abreCanc" style="margin-top:12px">Quero cancelar</button>
+   <div id="canc" class="hide" style="margin-top:14px">${p.calc.forma!=='cartao'?'<label class="l" for="cPix">Chave Pix para a devolução <em>*</em></label><input class="inp" id="cPix" placeholder="CPF, e-mail, telefone ou chave aleatória" maxlength="140">':''}<label class="l" for="cMot" style="margin-top:10px">O que não funcionou para você? (opcional)</label><textarea class="inp" id="cMot" rows="2" maxlength="600"></textarea><button class="btn" id="fazCanc" style="margin-top:12px">Cancelar e receber de volta</button></div></section>`:''}`;
 }
-function bindBriefing(){}
+function bindBriefing(){
+ if(!$('#abreCanc'))return;
+ $('#abreCanc').onclick=()=>$('#canc').classList.toggle('hide');
+ $('#fazCanc').onclick=async e=>{const pix=$('#cPix')?$('#cPix').value.trim():'';if($('#cPix')&&!pix)return toast('Informe a chave Pix para a devolução');if(!confirm('Cancelar o plano e receber o valor de volta?'))return;
+  e.currentTarget.disabled=true;try{const r=await api('/api/public/pedido/cancelar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.ped.id,k:S.ped.k,chave_pix:pix,motivo:$('#cMot').value})});const j=await r.json();if(!r.ok)throw new Error(j.error);await refresh()}catch(err){toast(err.message);e.currentTarget.disabled=false}};
+}
 
 /* ---------- acompanhamento do pedido ---------- */
 let tPoll=null;
 async function refresh(novoPix){
  if(!S.ped)return;
  try{const r=await api(`/api/public/pedido?id=${encodeURIComponent(S.ped.id)}&k=${encodeURIComponent(S.ped.k)}${novoPix?'&novoPix=1':''}`,{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error);
-  const mudou=JSON.stringify([j.status,j.pagamento,j.briefings])!==JSON.stringify([S.ped.status,S.ped.pagamento,S.ped.briefings]);
-  Object.assign(S.ped,{status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:j.briefings});
+  const mudou=JSON.stringify([j.status,j.pagamento,j.briefings,j.teste])!==JSON.stringify([S.ped.status,S.ped.pagamento,S.ped.briefings,S.ped.teste]);
+  Object.assign(S.ped,{status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:j.briefings,teste:j.teste,teste_ate:j.teste_ate,reembolso:j.reembolso});
   if(j.cliente&&!S.cl.nome)S.cl.nome=j.cliente.nome;
-  if(S.ped.status==='pago'&&S.step!==4)return setStep(4);
+  if(['pago','cancelado_teste'].includes(S.ped.status)&&S.step!==4)return setStep(4);
   if(mudou)render();
  }catch(e){}
 }
-function poll(){clearInterval(tPoll);tPoll=setInterval(()=>{if(document.visibilityState==='visible'&&S.ped&&!['pago','cancelado'].includes(S.ped.status))refresh();else if(S.ped&&S.ped.status==='pago'&&!(S.ped.briefings||[]).length)refresh()},5000)}
+function poll(){clearInterval(tPoll);tPoll=setInterval(()=>{if(document.visibilityState==='visible'&&S.ped&&!['pago','cancelado','cancelado_teste'].includes(S.ped.status))refresh();else if(S.ped&&S.ped.status==='pago'&&!(S.ped.briefings||[]).length)refresh()},5000)}
 addEventListener('focus',()=>{if(S.ped)refresh()});
 
 /* ---------- desenhar ---------- */
@@ -336,8 +344,8 @@ async function init(){
  const id=q.get('pedido'),k=q.get('k');
  if(id&&k){S.ped={id,k,status:'carregando',pagamento:{},calc:calc(),briefings:[]};S.step=3;$$('#bar div').forEach((d,i)=>d.classList.toggle('on',i<=3));$('#main').innerHTML='<section class="card"><p>Abrindo o seu pedido…</p></section>';
   try{const r=await api(`/api/public/pedido?id=${encodeURIComponent(id)}&k=${encodeURIComponent(k)}`,{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Pedido não encontrado');
-   Object.assign(S.ped,{status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:j.briefings});S.sel={pacote:j.calc.pacote||undefined,servicos:j.calc.pacote?undefined:j.calc.servicos,extras:j.calc.extras.filter(e=>!e.incluso).map(e=>e.k),prazo:j.calc.prazo,imoveis:j.calc.imoveis,mesmoLugar:j.calc.mesmoLugar,forma:j.calc.forma};S.cl.nome=S.cl.nome||j.cliente.nome;
-   setStep(j.status==='pago'?4:3);poll();
+   Object.assign(S.ped,{status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:j.briefings,teste:j.teste,teste_ate:j.teste_ate,reembolso:j.reembolso});S.sel={pacote:j.calc.pacote||undefined,servicos:j.calc.pacote?undefined:j.calc.servicos,extras:j.calc.extras.filter(e=>!e.incluso).map(e=>e.k),prazo:j.calc.prazo,imoveis:j.calc.imoveis,mesmoLugar:j.calc.mesmoLugar,forma:j.calc.forma};S.cl.nome=S.cl.nome||j.cliente.nome;
+   setStep(['pago','cancelado_teste'].includes(j.status)?4:3);poll();
   }catch(e){S.ped=null;$('#main').innerHTML=`<section class="card done"><h2>Pedido não encontrado</h2><p>Confira se o link está completo ou fale com a Facilite no WhatsApp.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;renderSum()}
   return;
  }
