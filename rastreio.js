@@ -44,7 +44,9 @@
   gtag('js', new Date());
   // vale para todos os envios (inclusive rolagem e cliques automáticos), sem chave de pedido
   gtag('set', { page_location: limpar(location.href), page_referrer: document.referrer ? limpar(document.referrer) : '' });
-  gtag('config', GA, {
+  // a visualização de página automática do GA ignora o endereço limpo; por isso ela é desligada e enviada à mão
+  gtag('config', GA, { send_page_view: false });
+  gtag('event', 'page_view', {
     page_location: limpar(location.href),
     page_referrer: document.referrer ? limpar(document.referrer) : '',
     page_title: document.title
