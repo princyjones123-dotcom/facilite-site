@@ -87,7 +87,8 @@
       if (nome === 'compra' && d.id) g.transaction_id = d.id;
       if (nome === 'cadastro' && d.id) g.pedido_id = d.id;
       gtag('event', m[0], g);
-      if (nome === 'cadastro') gtag('event', 'sign_up', { method: 'contratar', page_location: u, value: d.value, currency: d.currency });
+      // qualify_lead já é evento principal (conversão) na propriedade: conta como cadastro concluído
+      if (nome === 'cadastro') gtag('event', 'qualify_lead', { page_location: u, value: d.value, currency: d.currency, pedido_id: d.id });
     } catch (e) {}
     if (!m[1] || !window.fbq || !pixelOn) return;
     try {
