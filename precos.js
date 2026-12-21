@@ -2,7 +2,7 @@
    A MESMA tabela e a MESMA conta ficam no sistema (painel, worker.js): o sistema refaz a conta
    e é ele que vale na cobrança. Mudou um preço aqui? Mude lá também. */
 const FAC_PRECOS = {
-  versao: '2026-12-21',
+  versao: '2026-12-21b',
   prazos: {
     1: { nome: 'Mensal', meses: 1, desc: 0, impl: 1 },
     6: { nome: '6 meses', meses: 6, desc: 0.10, impl: 0.5 },
@@ -10,8 +10,8 @@ const FAC_PRECOS = {
   },
   pacotes: {
     essencial: { nome: 'Essencial', sub: 'Site + robô de atendimento', mensal: { 1: 44700, 6: 39700, 12: 34700 }, impl: { 1: 149700, 6: 74700, 12: 0 }, servicos: ['site', 'robo'], extras: [] },
-    reservas: { nome: 'Reservas', sub: 'Site + robô + anúncios que trazem hóspedes', mensal: { 1: 99700, 6: 87700, 12: 79700 }, impl: { 1: 199700, 6: 99700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos'], extras: ['otimizacao'] },
-    marca: { nome: 'Marca Própria', sub: 'Tudo do Reservas + Instagram, Google e fotos', mensal: { 1: 149700, 6: 134700, 12: 119700 }, impl: { 1: 299700, 6: 149700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos', 'insta', 'gads'], extras: ['otimizacao', 'identidade', 'fotovideo'] }
+    reservas: { nome: 'Profissional', sub: 'Tudo do Essencial + anúncios que trazem hóspedes', mensal: { 1: 99700, 6: 87700, 12: 79700 }, impl: { 1: 199700, 6: 99700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos'], extras: ['otimizacao'] },
+    marca: { nome: 'Premium', sub: 'Tudo do Profissional + redes sociais, influenciadores e brindes', mensal: { 1: 149700, 6: 134700, 12: 119700 }, impl: { 1: 299700, 6: 149700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos', 'instapro', 'gads'], extras: ['otimizacao', 'identidade', 'fotovideo', 'consultoria'] }
   },
   servicos: {
     site: { nome: 'Sistema Facilite + site com reservas', mensal: 19700, impl: 149700 },

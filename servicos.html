@@ -110,10 +110,12 @@ input[type=range]{width:100%;accent-color:var(--sand)}
 .price .un{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .impl{text-align:center;font-size:14px;color:var(--mute);min-height:42px}
 .impl b{color:var(--turq)}
-.plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:11px;flex:1}
+.plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:11px;flex:1;align-content:start}
 .plan li{display:flex;gap:10px;font-size:15px;line-height:1.4}
 .plan li svg{flex:none;width:20px;height:20px;color:var(--turq);margin-top:1px}
 .plan li.plus{color:var(--sandl);font-weight:700}
+.plan li.gh{display:block;margin-top:8px;padding-top:14px;border-top:1px solid rgba(185,155,112,.3);font:800 11px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
+.plan li.gift svg{color:var(--sand)}
 .plan .btn-book{justify-content:space-between;width:100%}
 .plan .det{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--mute)}
 .plans-foot{text-align:center;margin-top:30px;color:var(--mute);font-size:15px}
@@ -302,14 +304,15 @@ footer a{color:var(--sandl)}
 <section class="band" id="comparativo"><div class="wrap">
  <div class="head rv"><span class="kick">Comparativo</span><h2>O mesmo resultado, por menos</h2><p class="lead">Para ter site, robô, anúncios e Instagram, o caminho comum é juntar um sistema e dois freelancers. Veja a diferença.</p></div>
  <div class="scroll-x rv"><table class="tbl">
-  <thead><tr><th></th><th>Sistema + freelancers</th><th class="us">Facilite Marca Própria</th></tr></thead>
+  <thead><tr><th></th><th>Sistema + freelancers</th><th class="us">Facilite Premium</th></tr></thead>
   <tbody>
    <tr><td>Sistema com site de reservas</td><td>R$ 149/mês + 1,9% por reserva</td><td class="us">Incluso, sem comissão</td></tr>
    <tr><td>Quem monta o site</td><td>Você</td><td class="us">A equipe Facilite</td></tr>
    <tr><td>Robô de IA no WhatsApp</td><td>R$ 199 a R$ 389/mês, você configura</td><td class="us">Incluso e treinado</td></tr>
-   <tr><td>Gestão de Instagram (12 posts)</td><td>R$ 1.200 a R$ 2.500/mês</td><td class="us">Incluso</td></tr>
+   <tr><td>Gestão das redes sociais</td><td>R$ 1.200 a R$ 2.500/mês</td><td class="us">Incluso</td></tr>
    <tr><td>Gestor de tráfego pago</td><td>R$ 1.500 a R$ 6.000/mês</td><td class="us">Incluso, Instagram e Google</td></tr>
-   <tr><td>Fotos, vídeo e identidade visual</td><td>Contratados à parte</td><td class="us">Inclusos</td></tr>
+   <tr><td>Fotos, vídeo, identidade visual e consultoria</td><td>Contratados à parte</td><td class="us">De presente</td></tr>
+   <tr><td>Parcerias com influenciadores</td><td>Você negocia sozinho</td><td class="us">Incluso</td></tr>
    <tr><td>Tudo num painel só</td><td>Não</td><td class="us">Sim</td></tr>
    <tr><td>Total por mês</td><td>De R$ 3.050 a R$ 9.040</td><td class="us" id="cmpTot">A partir de R$ 1.747</td></tr>
   </tbody>
@@ -364,10 +367,11 @@ const fat=$('#fat');const upd=()=>{const v=+fat.value,a=Math.round(14900+19900+v
 const st={prazo:12,imoveis:1,mesmo:false};
 try{const q=new URLSearchParams(location.search);if([1,6,12].includes(+q.get('prazo')))st.prazo=+q.get('prazo')}catch(e){}
 $('#qtd').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-q="${n}" role="radio">${n}</button>`).join('');
+const GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 const ITENS={
  essencial:['Site próprio do imóvel, com reserva e pagamento online','Agenda ligada ao Airbnb e ao Booking','Robô de IA no WhatsApp, 24 horas','Mensagens automáticas antes, durante e depois da estadia','Painel com reservas, financeiro e conversas','Suporte da equipe pelo WhatsApp'],
- reservas:['Tudo do Essencial','Anúncios no Instagram e Facebook levando ao site e ao WhatsApp','Remarketing para quem visitou e não reservou','Revisão mensal de preços por temporada e feriados','Otimização dos anúncios do Airbnb e do Booking','Relatório mensal de resultados'],
- marca:['Tudo do Reservas','Gestão do Instagram: 12 publicações por mês, com Reels editados','Anúncios no Google para quem procura hospedagem na sua cidade','Identidade visual: logo, cores e kit de Instagram','Ensaio de fotos e vídeo do imóvel']};
+ reservas:['+Tudo do Essencial','Anúncios no Instagram e Facebook levando ao site e ao WhatsApp','Remarketing para quem visitou e não reservou','Revisão mensal de preços por temporada e feriados','Otimização dos anúncios do Airbnb e do Booking','Relatório mensal de resultados'],
+ marca:['+Tudo do Essencial','+Tudo do Profissional','Gestão completa das redes sociais','20 publicações por mês','Reels editados','Fotos para as redes','Artes e carrosséis','Stories quatro vezes por semana','Resposta a comentários e directs','Estratégia de viralização do perfil','Parcerias com influenciadores','Anúncios no Google para quem procura hospedagem na sua cidade','*Ensaio de fotos profissionais do imóvel','*Vídeos profissionais do imóvel','*Identidade visual: logo, cores e kit para as redes','*Consultoria completa inicial do imóvel']};
 function cta(sel){const q=new URLSearchParams();if(sel.pacote)q.set('pacote',sel.pacote);if(sel.servicos)q.set('servicos',sel.servicos.join(','));if(sel.extras&&sel.extras.length)q.set('extras',sel.extras.join(','));q.set('prazo',st.prazo);q.set('imoveis',st.imoveis);if(st.mesmo)q.set('mesmo','1');return 'contratar.html?'+q}
 function renderPlans(){
  $$('#prazo button').forEach(b=>{const on=+b.dataset.p===st.prazo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
@@ -378,11 +382,11 @@ function renderPlans(){
   const c=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo});
   const cheio=facCalc({pacote:k,prazo:1,imoveis:st.imoveis,mesmoLugar:st.mesmo}).mensal;
   const impl=c.implantacao?`Implantação ${R(c.implantacao)}${st.prazo===6?' <b>(metade do valor)</b>':''}`:`<b>Implantação grátis</b> <s style="opacity:.6">${R(c.implCheia)}</s>`;
-  return `<article class="plan${k==='reservas'?' top':''}">${k==='reservas'?'<span class="tag">MAIS ESCOLHIDO</span>':''}
+  return `<article class="plan${k==='marca'?' top':''}">${k==='marca'?'<span class="tag">MAIS COMPLETO</span>':''}
    <h3>${p.nome}</h3><p class="sub">${p.sub}</p>
    <div class="price"><span class="old">${st.prazo>1?R(cheio)+' no mensal':''}</span><strong>${R(c.mensal)}</strong><span>/mês</span><small class="un">${un?un.trim():'&nbsp;'}</small></div>
    <p class="impl">${impl}${st.prazo>1?`<br>Contrato de ${st.prazo} meses`:'<br>Sem fidelidade'}</p>
-   <ul>${ITENS[k].map((t,i)=>`<li class="${i===0&&k!=='essencial'?'plus':''}">${CHK}<span>${t}</span></li>`).join('')}</ul>
+   <ul>${ITENS[k].map(t=>{const c=t[0]==='+'?'plus':t[0]==='*'?'gift':'';const x=c?t.slice(1):t;return (c==='gift'&&t===ITENS[k].find(y=>y[0]==='*')?'<li class="gh">De presente</li>':'')+`<li class="${c}">${c==='gift'?GIFT:CHK}<span>${x}</span></li>`}).join('')}</ul>
    <a class="btn-book" href="${cta({pacote:k})}">Contratar o ${p.nome}${ARW}</a>
    <a class="det" href="#servicos">Ver o que vem em cada serviço</a></article>`}).join('');
  renderMonte();
