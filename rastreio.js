@@ -42,6 +42,8 @@
   var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
   document.head.appendChild(s);
   gtag('js', new Date());
+  // vale para todos os envios (inclusive rolagem e cliques automáticos), sem chave de pedido
+  gtag('set', { page_location: limpar(location.href), page_referrer: document.referrer ? limpar(document.referrer) : '' });
   gtag('config', GA, {
     page_location: limpar(location.href),
     page_referrer: document.referrer ? limpar(document.referrer) : '',
@@ -79,6 +81,7 @@
     d = d || {};
     var m = MAPA[nome] || [nome, null], u = limpar(location.href);
     try {
+      gtag('set', { page_location: u });
       var g = { page_location: u };
       for (var k in d) if (k !== 'id' && k !== 'meta') g[k] = d[k];
       if (nome === 'compra' && d.id) g.transaction_id = d.id;
