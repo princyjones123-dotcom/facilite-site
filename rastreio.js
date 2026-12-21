@@ -44,9 +44,8 @@
   gtag('js', new Date());
   // vale para todos os envios (inclusive rolagem e cliques automáticos), sem chave de pedido
   gtag('set', { page_location: limpar(location.href), page_referrer: document.referrer ? limpar(document.referrer) : '' });
-  // a visualização de página automática do GA ignora o endereço limpo; por isso ela é desligada e enviada à mão
-  gtag('config', GA, { send_page_view: false });
-  gtag('event', 'page_view', {
+  // a chave do pedido (k) e o token do briefing (c) também estão na lista de "ocultar dados" do fluxo no GA4
+  gtag('config', GA, {
     page_location: limpar(location.href),
     page_referrer: document.referrer ? limpar(document.referrer) : '',
     page_title: document.title
