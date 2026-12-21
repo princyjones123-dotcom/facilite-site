@@ -401,7 +401,7 @@ function adaptMulti(n){
  card(mk,'Site').note='O site vai mostrar as acomodações lado a lado, com a agenda e a reserva de cada uma.';
 }
 
-let D={},cur=0,sent=null;
+let D={},cur=0,sent=null,PED=null;
 function loadDraft(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){D=s.d||{};cur=Math.min(s.c||0,STEPS.length-1);sent=s.sent||null}}catch(e){}}
 const q=new URLSearchParams(location.search);const TOKEN=(q.get('c')||'').replace(/[^\w-]/g,'').slice(0,64);let REF='';
 const $=s=>document.querySelector(s);
@@ -519,7 +519,7 @@ async function send(){
 }
 function done(){
  clearTimeout(tSave);$('.bar').style.display='none';$('.foot').style.display='none';$('#saved').textContent='';
- $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p>${(sent.unidades||[]).length>1?`<p>O seu painel já tem as ${sent.unidades.length} acomodações: <b>${sent.unidades.map(esc).join(', ')}</b>. Com um login só, você escolhe qual quer ver ou vê todas juntas na visão geral.</p>`:''}<p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Assim que a Facilite configurar o seu imóvel, é só entrar em <b>painel.facilitetemporada.com.br</b>.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
+ $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! ${PED?`A Facilite já recebeu tudo. Agora é marcar a reunião de início, onde a gente alinha cada detalhe e começa a implantação.</p><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5531995417508?text=${encodeURIComponent('Olá! Enviei o briefing da Facilite (pedido '+PED.id+'). Quero marcar a reunião de início.')}">Marcar a reunião no WhatsApp</a></p>`:'A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p>'}${(sent.unidades||[]).length>1?`<p>O seu painel já tem as ${sent.unidades.length} acomodações: <b>${sent.unidades.map(esc).join(', ')}</b>. Com um login só, você escolhe qual quer ver ou vê todas juntas na visão geral.</p>`:''}<p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Assim que a Facilite configurar o seu imóvel, é só entrar em <b>painel.facilitetemporada.com.br</b>.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
  try{localStorage.removeItem(KEY)}catch(e){}
 }
 function blocked(t,m){$('.bar').style.display='none';$('.foot').style.display='none';$('#main').innerHTML=`<section class="done"><div class="ok" style="background:var(--sand)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>${esc(t)}</h2><p>${esc(m)}</p></section>`}
@@ -529,9 +529,12 @@ async function start(){
  try{const r=await apiFetch('/api/public/briefing?c='+encodeURIComponent(TOKEN),{cache:'no-store'});const j=await r.json().catch(()=>({}));
   if(!r.ok)return blocked(j.titulo||'Link indisponível',j.error||'Fale com a Facilite pelo WhatsApp para receber um novo link.');
   REF=j.cliente||'';UN=Math.min(10,Math.max(1,+j.unidades||1));if(UN>1)adaptMulti(UN);KEY=KEY0+':'+TOKEN;loadDraft();
+  PED=j.pedido||null;if(j.prefill&&!sent){for(const[k,v]of Object.entries(j.prefill))if(v&&!has(D[k]))D[k]=v}
+  if(PED){STEPS[0].h='Confira os seus dados';STEPS[0].p='Já trouxemos o que você informou na contratação. Complete o que faltar.';const ip=document.querySelector('header p, .hero p, h1+p');if(ip)ip.textContent='Este briefing reúne tudo que precisamos para colocar o seu plano ('+PED.plano+') para rodar: como é o imóvel, seus preços e os acessos às plataformas. Os seus dados da contratação já vêm preenchidos. Ao final você cria a senha do seu painel.'}
  }catch(e){return blocked('Sem conexão','Confira a internet e abra o link de novo. O que você já preencheu continua salvo neste aparelho.')}
  render();
- if(Object.keys(D).length&&!sent)$('#saved').textContent='Continuando de onde você parou';
+ if(Object.keys(D).length&&!sent)$('#saved').textContent=PED?'Já preenchemos o que você informou na contratação':'Continuando de onde você parou';
+ if(PED&&PED.login&&!sent)toast('Use o mesmo e-mail de acesso do primeiro imóvel: '+PED.login+'. Os imóveis ficam juntos no mesmo painel.');
 }
 start();
 }

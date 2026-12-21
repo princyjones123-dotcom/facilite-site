@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos e serviços · Facilite ADM</title>
+<meta name="description" content="Site próprio com reserva online, robô de IA no WhatsApp, tráfego pago e Instagram para imóveis de temporada. Sem comissão por reserva. Pronto em 7 dias.">
+<link rel="icon" href="img/simbolo-areia.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0b2129;--deep:#0f2d36;--brand:#173F4B;--brand2:#1d5060;--sand:#B99B70;--sandl:#e7d8bf;--cream:#f4ecdf;--turq:#6fd6c8;--ink:#eef4f2;--mute:#9fbcbb;--line:rgba(185,155,112,.22);--card:rgba(255,255,255,.035)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Montserrat,Manrope,sans-serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:700;letter-spacing:-.025em}
+h2{font-size:clamp(32px,4.4vw,56px)}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(60px,7vw,104px) 0;position:relative}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.kick{color:var(--turq);font-weight:600;font-size:15px;margin-bottom:16px;display:inline-flex;gap:12px;align-items:center}
+.kick::before,.kick::after{content:"";width:26px;height:1px;background:currentColor}
+.lead{color:var(--mute);font-size:clamp(17px,1.4vw,19px);max-width:62ch}
+.head{text-align:center;max-width:780px;margin:0 auto clamp(36px,5vw,60px)}
+.head .lead{margin:18px auto 0}
+.btn-book{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;color:#0b2129;text-decoration:none;border-radius:999px;padding:7px 7px 7px 24px;min-height:56px;font:800 16px Manrope,sans-serif;background:linear-gradient(135deg,#e9c88f,#c99a55 55%,#a9752f);box-shadow:0 12px 34px -8px rgba(201,154,85,.75),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden;border:0;cursor:pointer;transition:filter .25s,transform .25s}
+.btn-book:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-book::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:bshine 3.2s ease-in-out infinite}
+.btn-book .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0b2129;color:#e9c88f}
+.btn-book .ic svg{width:18px;height:18px}
+@keyframes bshine{0%{left:-120px}55%,100%{left:120%}}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);cursor:pointer}
+.btn-line:hover{border-color:var(--sand)}
+:focus-visible{outline:2px solid var(--turq);outline-offset:3px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+/* barra do topo */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:30px;width:auto}
+.brand span{font:600 11px Montserrat;letter-spacing:.14em;color:var(--sandl);border-left:1px solid currentColor;padding-left:12px;line-height:1.25}
+.nav.solid{background:rgba(11,33,41,.86);backdrop-filter:blur(16px);border-color:var(--line)}
+.links{display:flex;gap:26px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:#fff;opacity:.85}.links a:hover{opacity:1}
+.nav .btn-book{min-height:48px;padding:5px 5px 5px 20px;font-size:15px}.nav .btn-book .ic{width:38px;height:38px}
+@media(max-width:980px){.links{display:none}.brand span{display:none}}
+@media(max-width:560px){#prazo{display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:20px;width:100%}#prazo button{padding:10px 6px;font-size:14px}#prazo button small{font-size:10.5px}.qty{flex-direction:column;gap:8px}}
+@media(max-width:420px){.nav .btn-book{padding-left:16px;font-size:14px}}
+/* abertura */
+.hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;text-align:center;padding:120px 0 80px}
+.hero video,.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph{background:url(img/nh/chale-entardecer.jpg) center/cover}
+.hero video{opacity:0;transition:opacity 1.2s}.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,33,41,.55) 0%,rgba(11,33,41,.35) 40%,rgba(11,33,41,.85) 82%,var(--night) 100%)}
+.hero .in{position:relative;z-index:2;max-width:900px;padding:0 20px}
+.hero h1{font-size:clamp(42px,7vw,92px);font-weight:800;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--sandl)}
+.hero p{margin:22px auto 0;max-width:640px;font-size:clamp(17px,1.6vw,20px);color:#e2ecea}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.chips span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:rgba(11,33,41,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.chips b{color:var(--turq)}
+/* sem comissão */
+.zero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.zero h2 b{color:var(--sand)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,34px)}
+.calc label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:10px}
+.calc output{color:var(--sandl)}
+input[type=range]{width:100%;accent-color:var(--sand)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.vs div{border-radius:18px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.vs div.us{border-color:var(--sand);background:rgba(185,155,112,.1)}
+.vs small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.vs strong{display:block;font:800 clamp(22px,2.6vw,30px) Montserrat;margin:6px 0 2px}
+.vs .us strong{color:var(--sandl)}
+.calc .note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.zero{grid-template-columns:1fr}.zero .txt{text-align:center}.zero .lead{margin:0 auto}}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--sandl);font:800 16px Montserrat;margin-bottom:16px;border:1px solid var(--line)}
+.step h3{font-size:19px;margin-bottom:8px}.step p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* pacotes */
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:34px}
+.seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px;flex-wrap:wrap;justify-content:center}
+.seg button{border:0;background:none;padding:10px 18px;border-radius:99px;font-weight:700;font-size:15px;cursor:pointer;color:var(--mute);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.seg button small{font-size:11.5px;font-weight:600;color:var(--turq)}
+.seg button.on{background:var(--sand);color:#0b2129}.seg button.on small{color:#0b2129}
+.qty{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:600;font-size:15px}
+.qty .seg button{min-width:46px;padding:9px 14px}
+.same{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);cursor:pointer}
+.same input{width:20px;height:20px;accent-color:var(--sand)}
+.same[hidden]{display:none}
+.more6{font-size:14px;color:var(--mute)}.more6 a{color:var(--sandl)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px 26px;display:flex;flex-direction:column;position:relative}
+.plan.top{background:linear-gradient(180deg,rgba(185,155,112,.16),rgba(185,155,112,.04));border-color:var(--sand);box-shadow:0 30px 80px -40px rgba(185,155,112,.6)}
+.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--sand);color:#0b2129;font:800 12px Montserrat;letter-spacing:.06em;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.plan h3{font-size:26px;text-align:center}.plan .sub{text-align:center;color:var(--mute);font-size:15px;margin-top:6px;min-height:46px}
+.price{text-align:center;margin:20px 0 4px}
+.price .old{display:block;color:var(--mute);font-size:14px;text-decoration:line-through;min-height:21px}
+.price strong{font:800 clamp(38px,4vw,48px) Montserrat;letter-spacing:-.03em}
+.price span{color:var(--mute);font-size:16px;font-weight:600}
+.price .un{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.impl{text-align:center;font-size:14px;color:var(--mute);min-height:42px}
+.impl b{color:var(--turq)}
+.plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px;line-height:1.4}
+.plan li svg{flex:none;width:20px;height:20px;color:var(--turq);margin-top:1px}
+.plan li.plus{color:var(--sandl);font-weight:700}
+.plan .btn-book{justify-content:space-between;width:100%}
+.plan .det{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.plans-foot{text-align:center;margin-top:30px;color:var(--mute);font-size:15px}
+.plans-foot a{color:var(--sandl);font-weight:700}
+@media(max-width:980px){
+ .plans{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 6vw 10px;margin:0 -5vw;scrollbar-width:none}
+ .plans::-webkit-scrollbar{display:none}
+ .plan{scroll-snap-align:center}
+}
+.dots{display:none;justify-content:center;gap:8px;margin-top:14px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}.dots i.on{background:var(--sand);width:22px;border-radius:5px}
+@media(max-width:980px){.dots{display:flex}}
+/* serviços em detalhe */
+.svc{display:grid;gap:12px;max-width:900px;margin:0 auto}
+.it{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.it>button{width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;border:0;background:none;cursor:pointer;text-align:left}
+.it .ico{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--brand);border:1px solid var(--line);color:var(--sandl)}
+.it .ico svg{width:22px;height:22px}
+.it .tt{flex:1}.it .tt b{display:block;font:700 18px Montserrat}.it .tt small{color:var(--mute);font-size:14.5px}
+.it .pr{font-weight:700;font-size:14px;color:var(--sandl);text-align:right;white-space:nowrap}
+.it .chev{flex:none;width:22px;height:22px;transition:transform .35s;color:var(--mute)}
+.it.open .chev{transform:rotate(180deg)}
+.it .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.it.open .bd{grid-template-rows:1fr}
+.it .bd>div{overflow:hidden}
+.it .bd .pad{padding:0 22px 24px 86px;color:#d8e4e2;font-size:15.5px}
+.it .bd p+p,.it .bd p+ul,.it .bd ul+p{margin-top:12px}
+.it .bd ul{margin:10px 0 0;padding-left:18px}.it .bd li{margin:5px 0}
+.it .bd .why{margin-top:14px;padding:12px 14px;border-left:2px solid var(--sand);background:rgba(185,155,112,.07);border-radius:0 12px 12px 0;color:var(--sandl);font-size:14.5px}
+.gtitle{max-width:900px;margin:34px auto 14px;font:700 14px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--turq);text-align:center}
+@media(max-width:640px){.it .bd .pad{padding:0 20px 22px}.it .pr{display:none}.it>button{padding:18px}}
+/* monte o seu */
+.mont{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,30px)}
+.box h3{font-size:19px;margin-bottom:14px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt input{width:20px;height:20px;accent-color:var(--sand);flex:none}
+.opt span{flex:1;font-size:15.5px}.opt small{display:block;color:var(--mute);font-size:13px}
+.opt em{font-style:normal;font-weight:700;color:var(--sandl);font-size:14.5px;white-space:nowrap}
+.sum{position:sticky;top:96px}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;color:#d8e4e2}
+.sum .ln.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font:800 20px Montserrat;color:#fff}
+.sum .warn{margin-top:12px;font-size:14px;color:#ffcf9a}
+.sum .tip{margin-top:12px;font-size:14px;color:var(--turq)}
+.sum .btn-book{width:100%;justify-content:space-between;margin-top:18px}
+@media(max-width:900px){.mont{grid-template-columns:1fr}.sum{position:sticky;top:auto;bottom:10px;z-index:5;padding:14px 16px;background:rgba(15,45,54,.96);backdrop-filter:blur(12px);box-shadow:0 -10px 40px -10px rgba(0,0,0,.6)}.sum h3,.sum .ln:not(.tot){display:none}.sum .ln.tot{border:0;margin:0;padding:0 0 4px;font-size:17px}.sum .btn-book{margin-top:10px;min-height:48px}.sum .tip,.sum .warn{margin-top:6px;font-size:13px}}
+/* painel */
+.pan{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.pan img{border-radius:22px;border:1px solid var(--line);box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.pan ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.pan li{display:flex;gap:10px}.pan li svg{width:20px;height:20px;flex:none;color:var(--turq);margin-top:2px}
+@media(max-width:860px){.pan{grid-template-columns:1fr}.pan .txt{text-align:center}.pan ul{text-align:left;max-width:460px;margin:22px auto 0}}
+/* comparativo */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.tbl th,.tbl td{padding:14px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.tbl th:first-child,.tbl td:first-child{text-align:left;color:#d8e4e2}
+.tbl thead th{font:700 14px Montserrat;color:var(--mute);background:rgba(255,255,255,.03)}
+.tbl thead th.us{color:#0b2129;background:var(--sand)}
+.tbl td.us{background:rgba(185,155,112,.08);color:var(--sandl);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.scroll-x{overflow-x:auto;margin:0 -5vw;padding:0 5vw}
+.scroll-x .tbl{min-width:640px}
+/* dúvidas */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 Manrope;color:var(--sand);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--mute);font-size:15.5px}
+/* final */
+.final{text-align:center;background:radial-gradient(80% 120% at 50% 100%,rgba(23,63,75,.9),transparent 70%)}
+.final .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.adm{max-width:760px;margin:60px auto 0;padding:24px;border:1px dashed var(--line);border-radius:22px;color:var(--mute);font-size:15.5px}
+.adm b{color:#fff}.adm a{color:var(--sandl);font-weight:700}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+footer a{color:var(--sandl)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.fab svg{width:28px;height:28px}
+.wave{height:120px;background:linear-gradient(180deg,var(--night),var(--deep) 30%,var(--deep) 70%,var(--night));margin:-60px 0;position:relative;z-index:-1}
+.alt{background:linear-gradient(180deg,var(--night) 0%,#0d2832 12%,var(--deep) 30%,var(--deep) 70%,#0d2832 88%,var(--night) 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+ <a class="brand" href="./" aria-label="Facilite ADM, início"><img src="img/logo-branca.svg" alt="Facilite"><span>ADM</span></a>
+ <nav class="links" aria-label="Seções"><a href="#como">Como funciona</a><a href="#pacotes">Pacotes</a><a href="#servicos">Serviços</a><a href="#monte">Monte o seu</a><a href="#duvidas">Dúvidas</a></nav>
+ <a class="btn-book" href="#pacotes">Ver planos<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></header>
+
+<main>
+<section class="hero" id="topo">
+ <div class="ph" aria-hidden="true"></div>
+ <video id="hv" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+ <div class="in">
+  <span class="kick">Produtos digitais da Facilite</span>
+  <h1>Reservas diretas, <em>sem comissão.</em></h1>
+  <p>Site próprio com reserva online, robô que responde o WhatsApp 24 horas e anúncios que trazem hóspedes. A gente monta tudo, e você acompanha cada reserva pelo seu painel.</p>
+  <div class="ctas"><a class="btn-book" href="#pacotes">Escolher meu plano<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-line" href="#servicos">Entender cada serviço</a></div>
+  <div class="chips"><span><b>0%</b> de comissão por reserva</span><span>Pronto em <b>7 dias</b></span><span>Mensal <b>sem fidelidade</b></span></div>
+ </div>
+</section>
+
+<section class="band" id="zero"><div class="wrap zero">
+ <div class="txt rv">
+  <span class="kick">Por que sem comissão importa</span>
+  <h2>Quem cobra por reserva <b>ganha mais quando você vende mais.</b></h2>
+  <p class="lead" style="margin-top:18px">Os sistemas mais usados no Brasil cobram uma mensalidade e ainda uma porcentagem de cada reserva. Na Facilite o valor é fixo: cada reserva direta fica inteira com você. E você não precisa montar nada sozinho.</p>
+ </div>
+ <div class="calc rv d1">
+  <label for="fat">Quanto o seu imóvel fatura por mês <output id="ofat"></output></label>
+  <input type="range" id="fat" min="3000" max="60000" step="500" value="12000">
+  <div class="vs">
+   <div><small>Sistema comum<br>R$ 149 + 1,9% de cada reserva</small><strong id="vsA">R$ 0</strong><small>por mês, e você monta tudo sozinho</small></div>
+   <div class="us"><small>Facilite Essencial<br>plano de 12 meses</small><strong id="vsB">R$ 347</strong><small>por mês, com site pronto e robô de IA</small></div>
+  </div>
+  <p class="note">Exemplo com o plano Profissional do sistema mais usado no Brasil (R$ 149 por mês + 1,9% por reserva, com fidelidade de 6 meses), preços públicos de dezembro de 2026.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="como"><div class="wrap">
+ <div class="head rv"><span class="kick">Como funciona</span><h2>Do clique ao site no ar em 7 dias</h2><p class="lead">Você contrata por aqui mesmo, sem precisar marcar reunião antes. A conversa com a equipe vem logo depois, já com tudo em andamento.</p></div>
+ <div class="steps">
+  <div class="step rv"><h3>Escolha o plano</h3><p>Pacote pronto ou serviço por serviço, quantos imóveis você tem e o prazo: mensal, 6 ou 12 meses.</p></div>
+  <div class="step rv d1"><h3>Cadastro e pagamento</h3><p>Seus dados, o aceite do contrato e o pagamento no cartão (assinatura mensal) ou no Pix.</p></div>
+  <div class="step rv d2"><h3>Briefing e painel</h3><p>Assim que o pagamento entra, abre o briefing do imóvel. Ao enviar, você já ganha login e senha do seu painel.</p></div>
+  <div class="step rv d3"><h3>Reunião e implantação</h3><p>A equipe marca a reunião de início com você e coloca site, robô, anúncios e redes para rodar em até 7 dias.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="pacotes"><div class="wrap">
+ <div class="head rv"><span class="kick">Pacotes</span><h2>Escolha o quanto a Facilite faz por você</h2><p class="lead">Cada pacote inclui o anterior e soma mais serviços. Os valores mudam na hora conforme o prazo e a quantidade de imóveis.</p></div>
+ <div class="ctrl rv">
+  <div class="seg" id="prazo" role="radiogroup" aria-label="Prazo do contrato">
+   <button type="button" data-p="1" role="radio">Mensal<small>sem fidelidade</small></button>
+   <button type="button" data-p="6" role="radio">6 meses<small>10% off</small></button>
+   <button type="button" data-p="12" role="radio">12 meses<small>20% off + implantação grátis</small></button>
+  </div>
+  <div class="qty"><span>Quantos imóveis?</span><div class="seg" id="qtd" role="radiogroup" aria-label="Quantidade de imóveis"></div></div>
+  <label class="same" id="sameW" hidden><input type="checkbox" id="same"> Ficam no mesmo lugar e usam um site só (lofts, chalés ou suítes)</label>
+  <p class="more6">Tem 6 imóveis ou mais? <a href="https://wa.me/5531995417508?text=Ol%C3%A1!%20Tenho%206%20ou%20mais%20im%C3%B3veis%20e%20quero%20uma%20proposta%20da%20Facilite." target="_blank" rel="noopener">Fale com a gente</a> para uma proposta.</p>
+ </div>
+ <div class="plans" id="plans"></div>
+ <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+ <p class="plans-foot rv">Prefere escolher serviço por serviço? <a href="#monte">Monte o seu plano</a>. A verba dos anúncios é paga por você direto ao Instagram e ao Google, no seu cartão.</p>
+</div></section>
+
+<section class="band alt" id="servicos"><div class="wrap">
+ <div class="head rv"><span class="kick">Cada serviço, explicado</span><h2>O que você recebe, sem letra miúda</h2><p class="lead">Toque em um serviço para ver o que está incluído, como funciona e por que ele faz diferença nas reservas.</p></div>
+ <div class="gtitle">Serviços mensais</div>
+ <div class="svc" id="svcM"></div>
+ <div class="gtitle">Serviços de uma vez só</div>
+ <div class="svc" id="svcU"></div>
+</div></section>
+
+<section class="band" id="painel"><div class="wrap pan">
+ <div class="rv"><img src="img/nh/painel.jpg" alt="Painel da Facilite com reservas, agenda e financeiro de um imóvel" loading="lazy" width="1200" height="760"></div>
+ <div class="txt rv d1">
+  <span class="kick">Seu painel</span>
+  <h2>Tudo do seu imóvel numa tela só</h2>
+  <p class="lead" style="margin-top:18px">Assim que você envia o briefing, ganha login e senha. É ali que você acompanha o que a Facilite faz, sem precisar perguntar.</p>
+  <ul>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reservas do site, do Airbnb e do Booking na mesma agenda</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Financeiro do mês: entradas, faxinas, contas e manutenções</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Conversas do robô e funil de interessados, do primeiro contato à reserva</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gasto e resultado dos anúncios, mês a mês</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Andamento da implantação, item por item, com prazos</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band alt" id="monte"><div class="wrap">
+ <div class="head rv"><span class="kick">Monte o seu</span><h2>Escolha só o que faz sentido para você</h2><p class="lead">Quanto mais serviços mensais, maior o desconto: 5% com dois, 8% com três e 10% com quatro ou mais. O prazo e a quantidade de imóveis escolhidos acima valem aqui também.</p></div>
+ <div class="mont">
+  <div>
+   <div class="box rv"><h3>Serviços mensais</h3><div id="mM"></div></div>
+   <div class="box rv" style="margin-top:16px"><h3>Serviços de uma vez só</h3><div id="mU"></div></div>
+  </div>
+  <div class="box sum rv d1" id="sum"></div>
+ </div>
+</div></section>
+
+<section class="band" id="comparativo"><div class="wrap">
+ <div class="head rv"><span class="kick">Comparativo</span><h2>O mesmo resultado, por menos</h2><p class="lead">Para ter site, robô, anúncios e Instagram, o caminho comum é juntar um sistema e dois freelancers. Veja a diferença.</p></div>
+ <div class="scroll-x rv"><table class="tbl">
+  <thead><tr><th></th><th>Sistema + freelancers</th><th class="us">Facilite Marca Própria</th></tr></thead>
+  <tbody>
+   <tr><td>Sistema com site de reservas</td><td>R$ 149/mês + 1,9% por reserva</td><td class="us">Incluso, sem comissão</td></tr>
+   <tr><td>Quem monta o site</td><td>Você</td><td class="us">A equipe Facilite</td></tr>
+   <tr><td>Robô de IA no WhatsApp</td><td>R$ 199 a R$ 389/mês, você configura</td><td class="us">Incluso e treinado</td></tr>
+   <tr><td>Gestão de Instagram (12 posts)</td><td>R$ 1.200 a R$ 2.500/mês</td><td class="us">Incluso</td></tr>
+   <tr><td>Gestor de tráfego pago</td><td>R$ 1.500 a R$ 6.000/mês</td><td class="us">Incluso, Instagram e Google</td></tr>
+   <tr><td>Fotos, vídeo e identidade visual</td><td>Contratados à parte</td><td class="us">Inclusos</td></tr>
+   <tr><td>Tudo num painel só</td><td>Não</td><td class="us">Sim</td></tr>
+   <tr><td>Total por mês</td><td>De R$ 3.050 a R$ 9.040</td><td class="us" id="cmpTot">A partir de R$ 1.747</td></tr>
+  </tbody>
+ </table></div>
+ <p class="center" style="color:var(--mute);font-size:13px;margin-top:14px;max-width:760px">Faixas de preço de mercado pesquisadas em dezembro de 2026 em tabelas públicas de freelancers e nas páginas de preço dos sistemas. Sem contar a comissão por reserva.</p>
+</div></section>
+
+<section class="band alt" id="duvidas"><div class="wrap">
+ <div class="head rv"><span class="kick">Dúvidas</span><h2>Antes de contratar</h2></div>
+ <div class="faq rv">
+  <details><summary>Tenho fidelidade?</summary><p>No plano mensal, não: você cancela quando quiser, avisando com 30 dias. Nos planos de 6 e 12 meses, você ganha desconto em troca do prazo. Se sair antes, paga uma multa de 20% das mensalidades que faltam e a parte da implantação que tinha sido descontada.</p></details>
+  <details><summary>Como funciona o pagamento?</summary><p>No cartão de crédito, vira uma assinatura: a mensalidade é cobrada todo mês no mesmo cartão, sem ocupar o limite do valor total. A implantação, quando existe, é paga uma vez, no cartão em até 12x ou no Pix. No Pix, você pode pagar mês a mês (mandamos o Pix de cada mês) ou o período todo de uma vez, com mais 5% de desconto.</p></details>
+  <details><summary>Preciso sair do Airbnb e do Booking?</summary><p>Não. Os anúncios continuam lá e a agenda fica ligada ao seu site, para não vender a mesma data duas vezes. A ideia é que, aos poucos, mais hóspedes reservem direto com você, sem a taxa das plataformas.</p></details>
+  <details><summary>Quem paga os anúncios?</summary><p>A verba dos anúncios (o que o Instagram e o Google cobram para mostrar a sua propaganda) é paga por você, direto no seu cartão, dentro da sua conta de anúncios. A Facilite cobra só a gestão. Sugerimos começar com pelo menos R$ 600 por mês.</p></details>
+  <details><summary>Tenho mais de um imóvel. Como fica o preço?</summary><p>Se ficam no mesmo lugar e usam um site só (lofts, chalés ou suítes), cada acomodação a mais soma 15% do valor do pacote. Se ficam em endereços diferentes, o segundo e o terceiro imóvel têm 20% de desconto e o quarto e o quinto, 30%. Tudo aparece num painel só, com um login.</p></details>
+  <details><summary>O que acontece quando o contrato acaba?</summary><p>O site e o painel funcionam enquanto o plano está ativo. Se você encerrar, eles saem do ar. O domínio (o endereço do site) e as fotos dos ensaios continuam sendo seus.</p></details>
+  <details><summary>O robô responde tudo sozinho?</summary><p>Ele responde dúvidas, consulta datas livres, passa valores e manda o link de reserva, a qualquer hora. Quando a conversa pede uma pessoa, ele avisa e passa para você ou para a equipe. Você vê todas as conversas no painel. As tarifas de mensagem cobradas pelo WhatsApp são repassadas pelo valor que a plataforma cobra.</p></details>
+  <details><summary>Vocês garantem um número de reservas?</summary><p>Ninguém consegue garantir reservas com honestidade. O que garantimos é a entrega de tudo o que está no plano, nos prazos combinados, com os números à vista no seu painel para você acompanhar o resultado.</p></details>
+  <details><summary>E se eu quiser que a Facilite cuide de tudo, até dos hóspedes?</summary><p>Aí o caminho é a administração completa: atendimento de hóspedes, check-in, faxina, manutenção e todos estes serviços inclusos, cobrando uma porcentagem das reservas. Quem já tem um pacote passa para a administração sem pagar implantação de novo.</p></details>
+ </div>
+</div></section>
+
+<section class="band final"><div class="wrap">
+ <span class="kick">Pronto para começar?</span>
+ <h2>Seu imóvel vendendo direto, a partir de 7 dias</h2>
+ <div class="ctas"><a class="btn-book" href="#pacotes">Escolher meu plano<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-line" href="https://wa.me/5531995417508?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20planos%20da%20Facilite." target="_blank" rel="noopener">Tirar uma dúvida no WhatsApp</a></div>
+ <div class="adm"><b>Quer que a gente cuide de tudo, inclusive dos hóspedes?</b> Conheça a <a href="./">administração completa da Facilite</a>: atendimento, check-in, faxina e todos os serviços desta página inclusos.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Facilite ADM · Itacaré, Bahia · Atendimento em todo o Brasil · <a href="https://wa.me/5531995417508" target="_blank" rel="noopener">WhatsApp (31) 99541-7508</a> · <a href="https://www.instagram.com/faciliteadm/" target="_blank" rel="noopener">@faciliteadm</a></div></footer>
+<a class="fab" href="https://wa.me/5531995417508?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20planos%20da%20Facilite." target="_blank" rel="noopener" aria-label="Chamar a Facilite no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script src="precos.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=FAC_PRECOS;
+const R=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:c%100?2:0});
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ARW='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+// barra do topo e entradas
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+const hv=$('#hv');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){hv.src=innerWidth>900?'https://videos.pexels.com/video-files/32504471/13860741_1920_1080_30fps.mp4':'https://videos.pexels.com/video-files/32504471/13860740_1280_720_30fps.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'));hv.play().catch(()=>{})}
+// sem comissão
+const fat=$('#fat');const upd=()=>{const v=+fat.value;$('#ofat').textContent=R(v*100);$('#vsA').textContent=R(Math.round(14900+v*1.9));$('#vsB').textContent=R(P.pacotes.essencial.mensal[12])};fat.oninput=upd;upd();
+
+// estado
+const st={prazo:12,imoveis:1,mesmo:false};
+try{const q=new URLSearchParams(location.search);if([1,6,12].includes(+q.get('prazo')))st.prazo=+q.get('prazo')}catch(e){}
+$('#qtd').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-q="${n}" role="radio">${n}</button>`).join('');
+const ITENS={
+ essencial:['Site próprio do imóvel, com reserva e pagamento online','Agenda ligada ao Airbnb e ao Booking','Robô de IA no WhatsApp, 24 horas','Mensagens automáticas antes, durante e depois da estadia','Painel com reservas, financeiro e conversas','Suporte da equipe pelo WhatsApp'],
+ reservas:['Tudo do Essencial','Anúncios no Instagram e Facebook levando ao site e ao WhatsApp','Remarketing para quem visitou e não reservou','Revisão mensal de preços por temporada e feriados','Otimização dos anúncios do Airbnb e do Booking','Relatório mensal de resultados'],
+ marca:['Tudo do Reservas','Gestão do Instagram: 12 publicações por mês, com Reels editados','Anúncios no Google para quem procura hospedagem na sua cidade','Identidade visual: logo, cores e kit de Instagram','Ensaio de fotos e vídeo do imóvel']};
+function cta(sel){const q=new URLSearchParams();if(sel.pacote)q.set('pacote',sel.pacote);if(sel.servicos)q.set('servicos',sel.servicos.join(','));if(sel.extras&&sel.extras.length)q.set('extras',sel.extras.join(','));q.set('prazo',st.prazo);q.set('imoveis',st.imoveis);if(st.mesmo)q.set('mesmo','1');return 'contratar.html?'+q}
+function renderPlans(){
+ $$('#prazo button').forEach(b=>{const on=+b.dataset.p===st.prazo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ $$('#qtd button').forEach(b=>{const on=+b.dataset.q===st.imoveis;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ $('#sameW').hidden=st.imoveis<2;$('#same').checked=st.mesmo;
+ const un=st.imoveis>1?(st.mesmo?` pelas ${st.imoveis} acomodações`:` pelos ${st.imoveis} imóveis`):'';
+ $('#plans').innerHTML=Object.entries(P.pacotes).map(([k,p])=>{
+  const c=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo});
+  const cheio=facCalc({pacote:k,prazo:1,imoveis:st.imoveis,mesmoLugar:st.mesmo}).mensal;
+  const impl=c.implantacao?`Implantação ${R(c.implantacao)}${st.prazo===6?' <b>(metade do valor)</b>':''}`:`<b>Implantação grátis</b> <s style="opacity:.6">${R(c.implCheia)}</s>`;
+  return `<article class="plan${k==='reservas'?' top':''}">${k==='reservas'?'<span class="tag">MAIS ESCOLHIDO</span>':''}
+   <h3>${p.nome}</h3><p class="sub">${p.sub}</p>
+   <div class="price"><span class="old">${st.prazo>1?R(cheio)+' no mensal':''}</span><strong>${R(c.mensal)}</strong><span>/mês</span><small class="un">${un?un.trim():'&nbsp;'}</small></div>
+   <p class="impl">${impl}${st.prazo>1?`<br>Contrato de ${st.prazo} meses`:'<br>Sem fidelidade'}</p>
+   <ul>${ITENS[k].map((t,i)=>`<li class="${i===0&&k!=='essencial'?'plus':''}">${CHK}<span>${t}</span></li>`).join('')}</ul>
+   <a class="btn-book" href="${cta({pacote:k})}">Contratar o ${p.nome}${ARW}</a>
+   <a class="det" href="#servicos">Ver o que vem em cada serviço</a></article>`}).join('');
+ renderMonte();
+}
+$('#prazo').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.prazo=+b.dataset.p;renderPlans()};
+$('#qtd').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.imoveis=+b.dataset.q;if(st.imoveis<2)st.mesmo=false;renderPlans()};
+$('#same').onchange=e=>{st.mesmo=e.target.checked;renderPlans()};
+// pontinhos do carrossel no celular
+$('#plans').addEventListener('scroll',e=>{const el=e.target,i=Math.round(el.scrollLeft/(el.scrollWidth/3));$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+
+// serviços em detalhe
+const ICO={site:'<path d="M3 5h18v12H3zM8 21h8M12 17v4"/>',robo:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/>',trafego:'<path d="M3 11l15-6v14L3 13zM7 13v5a2 2 0 0 0 4 0v-4"/>',gads:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',precos:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',fotos:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',otimizacao:'<path d="M4 20h16M7 16l4-8 3 5 2-3 3 6"/>',identidade:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/>',consultoria:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',kit:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/>',estudo:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',anuncio:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'};
+const DESC={
+ site:{s:'Seu próprio canal de vendas, com a cara do imóvel',b:`<p>Um site feito pela equipe, com as fotos, a história e as regras do seu imóvel. O hóspede escolhe as datas, vê o valor na hora e paga ali mesmo, no Pix ou no cartão.</p><ul><li>Design exclusivo, pensado primeiro para o celular</li><li>Reserva e pagamento online, com contrato de locação aceito no próprio site</li><li>Agenda ligada ao Airbnb e ao Booking, para não vender a mesma data duas vezes</li><li>Preço por temporada, fim de semana e feriado; cupons de desconto</li><li>Guia digital do hóspede: wi-fi, regras, check-in e dicas da região</li><li>Seu domínio configurado e pixel da Meta e Google Analytics instalados</li><li>Painel do proprietário: reservas, agenda, financeiro, faxinas, manutenções e compras</li><li>Ajustes de texto e fotos sempre que você pedir</li></ul>`,w:'Uma reserva pelo site não paga a taxa das plataformas. Com o tempo, os hóspedes que voltam passam a reservar direto com você.'},
+ robo:{s:'Atende no WhatsApp a qualquer hora, do jeito do seu imóvel',b:`<p>Um assistente de inteligência artificial treinado com as informações do seu imóvel. Ele conversa como gente, em português, e responde em segundos, inclusive de madrugada.</p><ul><li>Responde dúvidas sobre o imóvel, regras, estrutura e a região</li><li>Consulta as datas livres, passa o valor e manda o link de reserva</li><li>Passa a conversa para você ou para a equipe quando precisa de uma pessoa</li><li>Mensagens automáticas: confirmação, instruções antes da chegada, boas-vindas e pedido de avaliação</li><li>Funciona também no direct do Instagram, se você quiser</li><li>Todas as conversas e os interessados aparecem no painel, num funil</li></ul>`,w:'Quem pergunta e não recebe resposta rápida reserva em outro lugar. O robô não deixa nenhum interessado esperando.'},
+ trafego:{s:'Anúncios no Instagram e Facebook que trazem hóspedes',b:`<p>Campanhas feitas para o seu público, levando para o site ou direto para o WhatsApp, onde o robô já atende.</p><ul><li>Configuração da conta de anúncios e do pixel</li><li>Campanhas para o site e para o WhatsApp</li><li>Remarketing: o anúncio volta a aparecer para quem visitou o site ou conversou e não reservou</li><li>Duas trocas de criativo por mês</li><li>Gasto, interessados e custo por interessado na aba de tráfego do painel</li><li>Relatório mensal com o que funcionou e o próximo passo</li></ul><p>A verba dos anúncios é paga por você direto à Meta. Sugerimos começar com R$ 600 por mês.</p>`,w:'É o que faz o site ter visitas. Sem anúncio, o site depende de quem já conhece o imóvel.'},
+ gads:{s:'Aparecer para quem procura hospedagem na sua cidade',b:`<p>Campanhas de pesquisa no Google: quando alguém procura "chalé em Itacaré" ou o nome do seu imóvel, o seu site aparece entre os primeiros.</p><ul><li>Palavras de busca da região e da sua marca</li><li>Ligação com o site e com o painel</li><li>Contratado junto com o tráfego no Instagram e Facebook</li></ul>`,w:'Quem pesquisa no Google já está decidido a viajar. É um dos públicos que mais converte.'},
+ insta:{s:'Seu Instagram vivo, sem você precisar postar',b:`<p><b>Essencial:</b> planejamento do mês, 12 publicações (8 Reels editados + 4 carrosséis ou fotos), stories duas vezes por semana, legendas, agendamento e relatório mensal.</p><p><b>Pro:</b> tudo do Essencial com 20 publicações, stories quatro vezes por semana, resposta a comentários e directs em horário comercial e parcerias com perfis locais.</p>`,w:'O hóspede olha o Instagram antes de reservar. Um perfil bonito e atualizado passa confiança para reservar direto.'},
+ precos:{s:'O preço certo em cada data, sem deixar dinheiro na mesa',b:`<p>Todo mês a equipe revisa as diárias no site, no Airbnb e no Booking conforme temporada, feriados, eventos e os concorrentes da região.</p><ul><li>Pacotes de Réveillon e Carnaval</li><li>Mínimo de noites por período</li><li>Ajustes para datas que estão sem reserva perto da hora</li></ul>`,w:'Preço baixo demais na alta perde dinheiro; alto demais na baixa deixa a agenda vazia.'},
+ fotos:{s:'Fotos e vídeos que fazem o hóspede escolher o seu imóvel',b:`<p><b>Fotos:</b> de 25 a 40 fotos editadas, prontas para o site, o Airbnb e o Booking. <b>Fotos e vídeo:</b> as fotos, mais 3 Reels e um vídeo-tour do imóvel.</p><p>Deslocamento fora de Itacaré é combinado à parte.</p>`,w:'A foto de capa é o que faz alguém clicar no seu anúncio em vez do vizinho.'},
+ otimizacao:{s:'Anúncios do Airbnb e do Booking revisados de ponta a ponta',b:`<p>Título, descrição, ordem das fotos, comodidades, regras, configurações de reserva e preços revisados para aparecer melhor nas buscas e converter mais.</p>`,w:'Pequenos ajustes no anúncio mudam a posição nas buscas das plataformas.'},
+ anuncio:{s:'Seu imóvel em mais vitrines',b:`<p>Cadastro completo do imóvel em outra plataforma, como Booking, Vrbo ou Decolar, já ligado à agenda do site. Valor por plataforma.</p>`,w:'Cada vitrine nova é um público novo, sem risco de vender a mesma data duas vezes.'},
+ identidade:{s:'Uma marca com cara de hospedagem de alto padrão',b:`<p>Logo, paleta de cores, fontes e kit de Instagram (foto de perfil, capas dos destaques e modelos de post).</p>`,w:'Marca forte é o que faz o hóspede lembrar do seu imóvel e voltar a reservar direto.'},
+ consultoria:{s:'O que mudar no imóvel para subir a diária',b:`<p>Visita (presencial ou por vídeo) e um relatório com melhorias físicas, enxoval, decoração e itens que aumentam a diária e as avaliações. Presencial: ${R(P.extras.consultoria.valor)} · online: ${R(P.extras.consultoria_online.valor)}.</p>`,w:'Às vezes um detalhe barato muda a percepção e a nota do imóvel.'},
+ kit:{s:'Tudo por escrito para receber bem e com segurança',b:`<p>Contrato de locação por temporada, regras da casa e guia digital do hóspede, prontos para usar.</p>`,w:'Regras claras evitam conflito e protegem você em caso de problema.'},
+ estudo:{s:'Quanto cobrar em cada temporada',b:`<p>Análise dos concorrentes da região e uma tabela de preço ideal e mínimo por temporada, feriado e fim de semana.</p>`,w:'É o ponto de partida para precificar com segurança.'}
+};
+const item=(k,nome,preco,d)=>`<div class="it"><button type="button" aria-expanded="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.site}</svg></span><span class="tt"><b>${nome}</b><small>${d.s}</small></span><span class="pr">${preco}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="bd"><div><div class="pad">${d.b}<p class="why">${d.w}</p></div></div></div></div>`;
+$('#svcM').innerHTML=[['site'],['robo'],['trafego'],['gads'],['insta','Instagram Essencial ou Pro',`${R(P.servicos.insta.mensal)} ou ${R(P.servicos.instapro.mensal)}/mês`],['precos']].map(([k,n,pr])=>item(k,n||P.servicos[k].nome,pr||`${R(P.servicos[k].mensal)}/mês`,DESC[k])).join('');
+$('#svcU').innerHTML=[['fotos','Ensaio de fotos ou fotos e vídeo',`${R(P.extras.fotos.valor)} ou ${R(P.extras.fotovideo.valor)}`],['otimizacao'],['anuncio'],['identidade'],['consultoria','Consultoria do imóvel',`a partir de ${R(P.extras.consultoria_online.valor)}`],['kit'],['estudo']].map(([k,n,pr])=>item(k,n||P.extras[k].nome,pr||R(P.extras[k].valor),DESC[k])).join('');
+$$('.it>button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+
+// monte o seu
+const mont={servicos:new Set(['site','robo']),extras:new Set()};
+const MEX=['fotos','fotovideo','otimizacao','anuncio','identidade','consultoria_online','consultoria','kit','estudo'];
+$('#mM').innerHTML=Object.entries(P.servicos).map(([k,s])=>`<label class="opt"><input type="checkbox" data-ms="${k}"${mont.servicos.has(k)?' checked':''}><span>${s.nome}${s.impl?`<small>implantação ${R(s.impl)} no mensal</small>`:''}</span><em>${R(s.mensal)}/mês</em></label>`).join('');
+$('#mU').innerHTML=MEX.map(k=>{const e=P.extras[k];return `<label class="opt"><input type="checkbox" data-mx="${k}"><span>${e.nome}${e.porImovel?'<small>por imóvel</small>':''}</span><em>${R(e.valor)}</em></label>`}).join('');
+$('#mM').onchange=e=>{const k=e.target.dataset.ms;if(!k)return;e.target.checked?mont.servicos.add(k):mont.servicos.delete(k);if(k==='insta'&&e.target.checked){mont.servicos.delete('instapro');$('[data-ms=instapro]').checked=false}if(k==='instapro'&&e.target.checked){mont.servicos.delete('insta');$('[data-ms=insta]').checked=false}renderMonte()};
+$('#mU').onchange=e=>{const k=e.target.dataset.mx;if(!k)return;e.target.checked?mont.extras.add(k):mont.extras.delete(k);if(k==='fotos'&&e.target.checked){mont.extras.delete('fotovideo');$('[data-mx=fotovideo]').checked=false}if(k==='fotovideo'&&e.target.checked){mont.extras.delete('fotos');$('[data-mx=fotos]').checked=false}if(k==='consultoria'&&e.target.checked){mont.extras.delete('consultoria_online');$('[data-mx=consultoria_online]').checked=false}if(k==='consultoria_online'&&e.target.checked){mont.extras.delete('consultoria');$('[data-mx=consultoria]').checked=false}renderMonte()};
+function renderMonte(){
+ const sel={servicos:[...mont.servicos],extras:[...mont.extras],prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo};
+ const c=facCalc(sel);
+ // um pacote com tudo o que foi escolhido sai igual ou mais barato? mostra
+ let tip='';
+ if(c.ok)for(const [k,p] of Object.entries(P.pacotes)){if(!sel.servicos.every(x=>p.servicos.includes(x)))continue;const pc=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,extras:sel.extras});if(pc.mensal+pc.implantacao+pc.extrasTotal<=c.mensal+c.implantacao+c.extrasTotal){tip=`O pacote ${p.nome} já tem tudo isso${p.servicos.length>sel.servicos.length||p.extras.length?' e mais':''} por ${R(pc.mensal)}/mês. <a href="${cta({pacote:k,extras:sel.extras})}" style="color:inherit;font-weight:700">Contratar o pacote</a>`;break}}
+ const un=st.imoveis>1?` · ${st.imoveis} ${st.mesmo?'acomodações':'imóveis'}`:'';
+ $('#sum').innerHTML=`<h3>Seu plano</h3>
+  <div class="ln"><span>${c.servicos.length} serviço${c.servicos.length===1?'':'s'} mensa${c.servicos.length===1?'l':'is'}${c.descQtd?` (−${Math.round(c.descQtd*100)}%)`:''}</span><span></span></div>
+  <div class="ln"><span>Prazo</span><span>${c.prazoNome}${un}</span></div>
+  <div class="ln"><span>Mensalidade</span><span><b>${R(c.mensal)}</b>/mês</span></div>
+  <div class="ln"><span>Implantação</span><span>${c.implantacao?R(c.implantacao):c.implCheia?'grátis':'—'}</span></div>
+  ${c.extrasTotal?`<div class="ln"><span>Serviços de uma vez só</span><span>${R(c.extrasTotal)}</span></div>`:''}
+  <div class="ln tot"><span>No primeiro mês</span><span>${R(c.hoje)}</span></div>
+  ${c.erros.length?`<p class="warn">${c.erros[0]}</p>`:''}${tip?`<p class="tip">${tip}</p>`:''}
+  <a class="btn-book" href="${c.ok?cta({servicos:c.servicos,extras:sel.extras}):'#monte'}" id="mGo">Contratar este plano${ARW}</a>`;
+ $('#mGo').onclick=e=>{if(!c.ok){e.preventDefault();alert(c.erros[0])}};
+ const mp=facCalc({pacote:'marca',prazo:st.prazo,imoveis:1});$('#cmpTot').textContent=`${R(mp.mensal)} por mês`;
+}
+renderPlans();
+})();
+</script>
+</body>
+</html>
