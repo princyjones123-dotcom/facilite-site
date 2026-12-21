@@ -77,6 +77,7 @@ input[type=range]{width:100%;accent-color:var(--sand)}
 .vs small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .vs strong{display:block;font:800 clamp(22px,2.6vw,30px) Montserrat;margin:6px 0 2px}
 .vs .us strong{color:var(--sandl)}
+.save{margin:16px 0 0;text-align:center;font-size:15px;color:var(--ink)}.save b{color:var(--sandl)}
 .calc .note{font-size:13px;color:var(--mute);margin-top:14px}
 @media(max-width:860px){.zero{grid-template-columns:1fr}.zero .txt{text-align:center}.zero .lead{margin:0 auto}}
 /* passos */
@@ -226,12 +227,13 @@ footer a{color:var(--sandl)}
  </div>
  <div class="calc rv d1">
   <label for="fat">Quanto o seu imóvel fatura por mês <output id="ofat"></output></label>
-  <input type="range" id="fat" min="3000" max="60000" step="500" value="12000">
+  <input type="range" id="fat" min="2000" max="60000" step="500" value="8000">
   <div class="vs">
-   <div><small>Sistema comum<br>R$ 149 + 1,9% de cada reserva</small><strong id="vsA">R$ 0</strong><small>por mês, e você monta tudo sozinho</small></div>
-   <div class="us"><small>Facilite Essencial<br>plano de 12 meses</small><strong id="vsB">R$ 347</strong><small>por mês, com site pronto e robô de IA</small></div>
+   <div><small>Sistema comum + robô de IA à parte<br>R$ 149 + 1,9% de cada reserva + robô a partir de R$ 199</small><strong id="vsA">R$ 0</strong><small>por mês, e você monta e configura tudo sozinho</small></div>
+   <div class="us"><small>Facilite Essencial<br>plano de 12 meses</small><strong id="vsB">R$ 347</strong><small>por mês, com site pronto, robô de IA treinado e implantação grátis</small></div>
   </div>
-  <p class="note">Exemplo com o plano Profissional do sistema mais usado no Brasil (R$ 149 por mês + 1,9% por reserva, com fidelidade de 6 meses), preços públicos de dezembro de 2026.</p>
+  <p class="save" id="vsS"></p>
+  <p class="note">Comparação com o que vem no Essencial: o plano Profissional do sistema mais usado no Brasil (R$ 149 por mês + 1,9% por reserva, com fidelidade de 6 meses) somado ao menor preço de mercado de um robô de IA para WhatsApp (R$ 199 por mês). Preços públicos de dezembro de 2026. No Essencial de 12 meses, a implantação é grátis.</p>
  </div>
 </div></section>
 
@@ -356,7 +358,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 const hv=$('#hv');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){hv.src=innerWidth>900?'https://videos.pexels.com/video-files/32504471/13860741_1920_1080_30fps.mp4':'https://videos.pexels.com/video-files/32504471/13860740_1280_720_30fps.mp4';hv.addEventListener('playing',()=>hv.classList.add('on'));hv.play().catch(()=>{})}
 // sem comissão
-const fat=$('#fat');const upd=()=>{const v=+fat.value;$('#ofat').textContent=R(v*100);$('#vsA').textContent=R(Math.round(14900+v*1.9));$('#vsB').textContent=R(P.pacotes.essencial.mensal[12])};fat.oninput=upd;upd();
+const fat=$('#fat');const upd=()=>{const v=+fat.value,a=Math.round(14900+19900+v*1.9),b=P.pacotes.essencial.mensal[12];$('#ofat').textContent=R(v*100);$('#vsA').textContent=R(a);$('#vsB').textContent=R(b);$('#vsS').innerHTML=a>b?`Em 12 meses, você fica com <b>${R((a-b)*12)} a mais</b>, e a diferença cresce junto com as suas reservas.`:''};fat.oninput=upd;upd();
 
 // estado
 const st={prazo:12,imoveis:1,mesmo:false};
