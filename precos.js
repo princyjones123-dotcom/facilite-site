@@ -2,7 +2,7 @@
    A MESMA tabela e a MESMA conta ficam no sistema (painel, worker.js): o sistema refaz a conta
    e é ele que vale na cobrança. Mudou um preço aqui? Mude lá também. */
 const FAC_PRECOS = {
-  versao: '2026-12-20',
+  versao: '2026-12-21',
   prazos: {
     1: { nome: 'Mensal', meses: 1, desc: 0, impl: 1 },
     6: { nome: '6 meses', meses: 6, desc: 0.10, impl: 0.5 },
@@ -10,28 +10,29 @@ const FAC_PRECOS = {
   },
   pacotes: {
     essencial: { nome: 'Essencial', sub: 'Site + robô de atendimento', mensal: { 1: 44700, 6: 39700, 12: 34700 }, impl: { 1: 149700, 6: 74700, 12: 0 }, servicos: ['site', 'robo'], extras: [] },
-    reservas: { nome: 'Reservas', sub: 'Site + robô + anúncios que trazem hóspedes', mensal: { 1: 119700, 6: 104700, 12: 94700 }, impl: { 1: 199700, 6: 99700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos'], extras: ['otimizacao'] },
-    marca: { nome: 'Marca Própria', sub: 'Tudo do Reservas + Instagram, Google e fotos', mensal: { 1: 219700, 6: 194700, 12: 174700 }, impl: { 1: 299700, 6: 149700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos', 'insta', 'gads'], extras: ['otimizacao', 'identidade', 'fotovideo'] }
+    reservas: { nome: 'Reservas', sub: 'Site + robô + anúncios que trazem hóspedes', mensal: { 1: 99700, 6: 87700, 12: 79700 }, impl: { 1: 199700, 6: 99700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos'], extras: ['otimizacao'] },
+    marca: { nome: 'Marca Própria', sub: 'Tudo do Reservas + Instagram, Google e fotos', mensal: { 1: 149700, 6: 134700, 12: 119700 }, impl: { 1: 299700, 6: 149700, 12: 0 }, servicos: ['site', 'robo', 'trafego', 'precos', 'insta', 'gads'], extras: ['otimizacao', 'identidade', 'fotovideo'] }
   },
   servicos: {
     site: { nome: 'Sistema Facilite + site com reservas', mensal: 19700, impl: 149700 },
     robo: { nome: 'Robô de IA no WhatsApp', mensal: 29700, impl: 49700 },
-    trafego: { nome: 'Tráfego pago no Instagram e Facebook', mensal: 69700, impl: 29700 },
-    gads: { nome: 'Google Ads', mensal: 39700, impl: 0 },
-    insta: { nome: 'Instagram Essencial', mensal: 99700, impl: 0 },
-    instapro: { nome: 'Instagram Pro', mensal: 159700, impl: 0 },
-    precos: { nome: 'Revisão mensal de preços', mensal: 19700, impl: 0 }
+    trafego: { nome: 'Tráfego pago no Instagram e Facebook', mensal: 49700, impl: 29700 },
+    gads: { nome: 'Google Ads', mensal: 29700, impl: 0 },
+    insta: { nome: 'Instagram Essencial', mensal: 49700, impl: 0 },
+    instapro: { nome: 'Instagram Pro', mensal: 79700, impl: 0 },
+    precos: { nome: 'Revisão mensal de preços', mensal: 14700, impl: 0 }
   },
   extras: {
-    fotos: { nome: 'Ensaio de fotos', valor: 79000, porImovel: true },
-    fotovideo: { nome: 'Ensaio de fotos e vídeo', valor: 149000, porImovel: true },
+    fotos: { nome: 'Ensaio de fotos', valor: 45000, porImovel: true },
+    video: { nome: 'Ensaio de vídeo', valor: 45000, porImovel: true },
+    fotovideo: { nome: 'Ensaio de fotos e vídeo', valor: 75000, porImovel: true },
     otimizacao: { nome: 'Otimização dos anúncios Airbnb e Booking', valor: 49700, porImovel: true },
     anuncio: { nome: 'Novo anúncio em plataforma (Booking, Vrbo, Decolar)', valor: 29700, porImovel: true },
-    identidade: { nome: 'Identidade visual', valor: 89700, porImovel: false },
-    consultoria_online: { nome: 'Consultoria do imóvel (online)', valor: 39000, porImovel: true },
-    consultoria: { nome: 'Consultoria do imóvel (presencial)', valor: 59000, porImovel: true },
-    kit: { nome: 'Kit do anfitrião (contrato, regras e guia do hóspede)', valor: 39700, porImovel: false },
-    estudo: { nome: 'Estudo de preço da região', valor: 39700, porImovel: true }
+    identidade: { nome: 'Identidade visual', valor: 49700, porImovel: false },
+    consultoria_online: { nome: 'Consultoria do imóvel (online)', valor: 34700, porImovel: true },
+    consultoria: { nome: 'Consultoria do imóvel (presencial)', valor: 59700, porImovel: true },
+    kit: { nome: 'Kit do anfitrião (contrato, regras e guia do hóspede)', valor: 29700, porImovel: false },
+    estudo: { nome: 'Estudo de preço da região', valor: 19700, porImovel: true }
   },
   descQtd: { 2: 0.05, 3: 0.08, 4: 0.10 },     // monte o seu: desconto por quantidade de serviços mensais
   pixAvista: 0.05,                           // Pix à vista do período (6 ou 12 meses)
