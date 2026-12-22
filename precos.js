@@ -2,7 +2,7 @@
    A MESMA tabela e a MESMA conta ficam no sistema (painel, worker.js): o sistema refaz a conta
    e é ele que vale na cobrança. Mudou um preço aqui? Mude lá também. */
 const FAC_PRECOS = {
-  versao: '2026-12-21b',
+  versao: '2026-12-22',
   prazos: {
     1: { nome: 'Mensal', meses: 1, desc: 0, impl: 1 },
     6: { nome: '6 meses', meses: 6, desc: 0.10, impl: 0.5 },
@@ -36,6 +36,8 @@ const FAC_PRECOS = {
   },
   descQtd: { 2: 0.05, 3: 0.08, 4: 0.10 },     // monte o seu: desconto por quantidade de serviços mensais
   pixAvista: 0.05,                           // Pix à vista do período (6 ou 12 meses)
+  tipos: { casa: 'Casa, chalé ou apartamento', pousada: 'Pousada ou hotel', hostel: 'Hostel' },                       // tipos de hospedagem: casa entra por imóvel; pousada, hotel e hostel por faixa de hóspedes por dia
+  faixas: [{ ate: 15, fator: 1.3 }, { ate: 30, fator: 1.7 }, { ate: 60, fator: 2.3 }, { ate: 100, fator: 3 }],
   mesmoLugar: 0.15,                          // cada acomodação a mais no mesmo lugar, com um site só
   adicional: [1, 0.8, 0.8, 0.7, 0.7],        // imóveis em endereços diferentes: 1º cheio, 2º e 3º com 20% off, 4º e 5º com 30% off
   implAdicional: 0.5,                        // implantação de cada imóvel a mais (endereços diferentes)
@@ -47,7 +49,16 @@ const FAC_PRECOS = {
 function facCalc(sel) {
   const P = FAC_PRECOS, out = { erros: [] };
   const prazo = [1, 6, 12].includes(+sel.prazo) ? +sel.prazo : 12, pz = P.prazos[prazo];
-  const n = Math.min(P.maxImoveis, Math.max(1, parseInt(sel.imoveis, 10) || 1));
+  const tipo = P.tipos[sel.tipo] ? sel.tipo : 'casa';
+  let fator = 1, hospedes = 0, faixaAte = 0;
+  if (tipo !== 'casa') {
+    hospedes = Math.max(0, parseInt(sel.hospedes, 10) || 0);
+    const fx = P.faixas.find(f => hospedes <= f.ate);
+    if (!hospedes) out.erros.push('Escolha quantos hóspedes vocês recebem por dia.');
+    else if (!fx) out.erros.push('Para mais de ' + P.faixas[P.faixas.length - 1].ate + ' hóspedes por dia, a gente faz uma proposta pelo WhatsApp.');
+    else { fator = fx.fator; faixaAte = fx.ate; }
+  }
+  const n = tipo === 'casa' ? Math.min(P.maxImoveis, Math.max(1, parseInt(sel.imoveis, 10) || 1)) : 1;
   const mesmo = n > 1 && !!sel.mesmoLugar;
   let forma = ['cartao', 'pix_mensal', 'pix_avista'].includes(sel.forma) ? sel.forma : 'cartao';
   if (forma === 'pix_avista' && prazo === 1) forma = 'pix_mensal';
@@ -70,20 +81,21 @@ function facCalc(sel) {
   }
   const fatM = mesmo ? 1 + P.mesmoLugar * (n - 1) : P.adicional.slice(0, n).reduce((a, b) => a + b, 0);
   const fatI = mesmo ? 1 : 1 + P.implAdicional * (n - 1);
-  const mensal = r100(baseM * fatM);
-  const implantacao = r100(implPz * fatI);
-  const implCheia = r100(baseI * fatI);
+  const mensal = r100(baseM * fatM * fator);
+  const implantacao = r100(implPz * fatI * fator);
+  const implCheia = r100(baseI * fatI * fator);
   const extras = [];
   for (const k of [...new Set([...(sel.extras || []), ...inclusos])]) {
     const e = P.extras[k]; if (!e) continue;
     const q = e.porImovel && !mesmo ? n : 1, inc = inclusos.includes(k);
-    extras.push({ k, nome: e.nome, qtd: q, valor: inc ? 0 : e.valor * q, incluso: inc });
+    extras.push({ k, nome: e.nome, qtd: q, valor: inc ? 0 : r100(e.valor * fator) * q, incluso: inc });
   }
   const extrasTotal = extras.reduce((s, e) => s + e.valor, 0);
   const periodo = forma === 'pix_avista' ? r100(mensal * pz.meses * (1 - P.pixAvista)) : 0;
   const hoje = forma === 'pix_avista' ? periodo + implantacao + extrasTotal : mensal + implantacao + extrasTotal;
   Object.assign(out, {
     nome, pacote: pac ? sel.pacote : null, servicos, prazo, prazoNome: pz.nome, meses: pz.meses, imoveis: n, mesmoLugar: mesmo, forma,
+    tipo, tipoNome: P.tipos[tipo], hospedes, faixaAte, fator,
     mensal, implantacao, implCheia, extras, extrasTotal, periodo, hoje,
     contratoTotal: forma === 'pix_avista' ? hoje : mensal * pz.meses + implantacao + extrasTotal,
     ok: out.erros.length === 0

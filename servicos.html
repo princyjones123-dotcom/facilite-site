@@ -93,10 +93,13 @@ input[type=range]{width:100%;accent-color:var(--sand)}
 .seg button small{font-size:11.5px;font-weight:600;color:var(--turq)}
 .seg button.on{background:var(--sand);color:#0b2129}.seg button.on small{color:#0b2129}
 .qty{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:600;font-size:15px}
+.qty>span{text-align:center}
 .qty .seg button{min-width:46px;padding:9px 14px}
 .same{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);cursor:pointer}
 .same input{width:20px;height:20px;accent-color:var(--sand)}
-.same[hidden]{display:none}
+.same[hidden],.qty[hidden],.more6[hidden]{display:none}
+.prop{grid-column:1/-1;text-align:center;padding:44px 24px;border-radius:28px;border:1px solid rgba(233,200,143,.5);background:linear-gradient(160deg,rgba(233,200,143,.14),rgba(255,255,255,.02))}.prop h3{font:700 26px Montserrat;margin:0 0 10px}.prop p{color:var(--mute);max-width:46ch;margin:0 auto 22px}
+.fxnote{text-align:center;color:var(--mute);font-size:14px;margin:-14px 0 24px}.fxnote b{color:var(--sandl)}
 .more6{font-size:14px;color:var(--mute)}.more6 a{color:var(--sandl)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px 26px;display:flex;flex-direction:column;position:relative}
@@ -250,16 +253,18 @@ footer a{color:var(--sandl)}
 </div></section>
 
 <section class="band" id="pacotes"><div class="wrap">
- <div class="head rv"><span class="kick">Pacotes</span><h2>Escolha o quanto a Facilite faz por você</h2><p class="lead">Cada pacote inclui o anterior e soma mais serviços. Os valores mudam na hora conforme o prazo e a quantidade de imóveis.</p></div>
+ <div class="head rv"><span class="kick">Pacotes</span><h2>Escolha o quanto a Facilite faz por você</h2><p class="lead">Cada pacote inclui o anterior e soma mais serviços. Os valores mudam na hora conforme o tipo de hospedagem, o tamanho e o prazo.</p></div>
  <div class="ctrl rv">
+  <div class="qty"><span>Qual é a sua hospedagem?</span><div class="seg" id="tipo" role="radiogroup" aria-label="Tipo de hospedagem"><button type="button" data-t="casa" role="radio">Casa, chalé ou apê</button><button type="button" data-t="pousada" role="radio">Pousada ou hotel</button><button type="button" data-t="hostel" role="radio">Hostel</button></div></div>
+  <div class="qty" id="hspW" hidden><span>Quantos hóspedes vocês recebem por dia, no máximo?</span><div class="seg" id="hsp" role="radiogroup" aria-label="Hóspedes por dia"><button type="button" data-h="15" role="radio">Até 15</button><button type="button" data-h="30" role="radio">16 a 30</button><button type="button" data-h="60" role="radio">31 a 60</button><button type="button" data-h="100" role="radio">61 a 100</button><button type="button" data-h="101" role="radio">Mais de 100</button></div></div>
   <div class="seg" id="prazo" role="radiogroup" aria-label="Prazo do contrato">
    <button type="button" data-p="1" role="radio">Mensal<small>sem fidelidade</small></button>
    <button type="button" data-p="6" role="radio">6 meses<small>10% off</small></button>
    <button type="button" data-p="12" role="radio">12 meses<small>20% off + implantação grátis</small></button>
   </div>
-  <div class="qty"><span>Quantos imóveis?</span><div class="seg" id="qtd" role="radiogroup" aria-label="Quantidade de imóveis"></div></div>
+  <div class="qty" id="qtyW"><span>Quantos imóveis?</span><div class="seg" id="qtd" role="radiogroup" aria-label="Quantidade de imóveis"></div></div>
   <label class="same" id="sameW" hidden><input type="checkbox" id="same"> Ficam no mesmo lugar e usam um site só (lofts, chalés ou suítes)</label>
-  <p class="more6">Tem 6 imóveis ou mais? <a href="https://wa.me/5531995417508?text=Ol%C3%A1!%20Tenho%206%20ou%20mais%20im%C3%B3veis%20e%20quero%20uma%20proposta%20da%20Facilite." target="_blank" rel="noopener">Fale com a gente</a> para uma proposta.</p>
+  <p class="more6" id="more6">Tem 6 imóveis ou mais? <a href="https://wa.me/5531995417508?text=Ol%C3%A1!%20Tenho%206%20ou%20mais%20im%C3%B3veis%20e%20quero%20uma%20proposta%20da%20Facilite." target="_blank" rel="noopener">Fale com a gente</a> para uma proposta.</p>
  </div>
  <div class="plans" id="plans"></div>
  <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
@@ -364,23 +369,31 @@ const hv=$('#hv');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){hv
 const fat=$('#fat');const upd=()=>{const v=+fat.value,a=Math.round(14900+19900+v*1.9),b=P.pacotes.essencial.mensal[12];$('#ofat').textContent=R(v*100);$('#vsA').textContent=R(a);$('#vsB').textContent=R(b);$('#vsS').innerHTML=a>b?`Em 12 meses, você fica com <b>${R((a-b)*12)} a mais</b>, e a diferença cresce junto com as suas reservas.`:''};fat.oninput=upd;upd();
 
 // estado
-const st={prazo:12,imoveis:1,mesmo:false};
-try{const q=new URLSearchParams(location.search);if([1,6,12].includes(+q.get('prazo')))st.prazo=+q.get('prazo')}catch(e){}
+const st={prazo:12,imoveis:1,mesmo:false,tipo:'casa',hosp:15};
+const fx=()=>{if(st.tipo==='casa')return 1;const f=P.faixas.find(x=>st.hosp<=x.ate);return f?f.fator:0};
+const RF=v=>R(Math.round(v*(fx()||1)/100)*100);
+const TS=()=>st.tipo==='casa'?{}:{tipo:st.tipo,hospedes:st.hosp};
+try{const q=new URLSearchParams(location.search);if([1,6,12].includes(+q.get('prazo')))st.prazo=+q.get('prazo');if(P.tipos[q.get('tipo')])st.tipo=q.get('tipo');if(+q.get('hospedes')>0)st.hosp=[15,30,60,100,101].find(x=>+q.get('hospedes')<=x)||101}catch(e){}
 $('#qtd').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-q="${n}" role="radio">${n}</button>`).join('');
 const GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 const ITENS={
  essencial:['Site próprio do imóvel, com reserva e pagamento online','Agenda ligada ao Airbnb e ao Booking','Robô de IA no WhatsApp, 24 horas','Mensagens automáticas antes, durante e depois da estadia','Painel com reservas, financeiro e conversas','Suporte da equipe pelo WhatsApp'],
  reservas:['+Tudo do Essencial','Anúncios no Instagram e Facebook levando ao site e ao WhatsApp','Remarketing para quem visitou e não reservou','Revisão mensal de preços por temporada e feriados','Otimização dos anúncios do Airbnb e do Booking','Relatório mensal de resultados'],
  marca:['+Tudo do Essencial','+Tudo do Profissional','Gestão completa das redes sociais','20 publicações por mês','Reels editados','Fotos para as redes','Artes e carrosséis','Stories quatro vezes por semana','Resposta a comentários e directs','Estratégia de viralização do perfil','Parcerias com influenciadores','Anúncios no Google para quem procura hospedagem na sua cidade','*Ensaio de fotos profissionais do imóvel','*Vídeos profissionais do imóvel','*Identidade visual: logo, cores e kit para as redes','*Consultoria completa inicial do imóvel']};
-function cta(sel){const q=new URLSearchParams();if(sel.pacote)q.set('pacote',sel.pacote);if(sel.servicos)q.set('servicos',sel.servicos.join(','));if(sel.extras&&sel.extras.length)q.set('extras',sel.extras.join(','));q.set('prazo',st.prazo);q.set('imoveis',st.imoveis);if(st.mesmo)q.set('mesmo','1');return 'contratar.html?'+q}
+function cta(sel){const q=new URLSearchParams();if(sel.pacote)q.set('pacote',sel.pacote);if(sel.servicos)q.set('servicos',sel.servicos.join(','));if(sel.extras&&sel.extras.length)q.set('extras',sel.extras.join(','));q.set('prazo',st.prazo);q.set('imoveis',st.imoveis);if(st.mesmo)q.set('mesmo','1');if(st.tipo!=='casa'){q.set('tipo',st.tipo);q.set('hospedes',st.hosp);q.delete('imoveis');q.delete('mesmo')}return 'contratar.html?'+q}
 function renderPlans(){
  $$('#prazo button').forEach(b=>{const on=+b.dataset.p===st.prazo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
  $$('#qtd button').forEach(b=>{const on=+b.dataset.q===st.imoveis;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
- $('#sameW').hidden=st.imoveis<2;$('#same').checked=st.mesmo;
- const un=st.imoveis>1?(st.mesmo?` pelas ${st.imoveis} acomodações`:` pelos ${st.imoveis} imóveis`):'';
+ $$('#tipo button').forEach(b=>{const on=b.dataset.t===st.tipo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ $$('#hsp button').forEach(b=>{const on=+b.dataset.h===st.hosp;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+ const cs=st.tipo==='casa';$('#hspW').hidden=cs;$('#qtyW').hidden=!cs;$('#more6').hidden=!cs;
+ $('#sameW').hidden=!cs||st.imoveis<2;$('#same').checked=st.mesmo;
+ renderSvc();
+ if(!fx()){$('#plans').innerHTML=`<div class="prop"><h3>Uma proposta do tamanho da sua operação</h3><p>Para mais de 100 hóspedes por dia, a equipe monta os pacotes junto com você: sistema, site, robô, anúncios e redes sociais.</p><a class="btn-book" href="https://wa.me/5531995417508?text=${encodeURIComponent('Olá! Tenho uma hospedagem com mais de 100 hóspedes por dia e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">Pedir proposta no WhatsApp${ARW}</a></div>`;renderMonte();return}
+ const un=st.tipo!=='casa'?(st.hosp<=15?'até 15 hóspedes por dia':`${({30:'16 a 30',60:'31 a 60',100:'61 a 100'})[st.hosp]} hóspedes por dia`):st.imoveis>1?(st.mesmo?` pelas ${st.imoveis} acomodações`:` pelos ${st.imoveis} imóveis`):'';
  $('#plans').innerHTML=Object.entries(P.pacotes).map(([k,p])=>{
-  const c=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo});
-  const cheio=facCalc({pacote:k,prazo:1,imoveis:st.imoveis,mesmoLugar:st.mesmo}).mensal;
+  const c=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,...TS()});
+  const cheio=facCalc({pacote:k,prazo:1,imoveis:st.imoveis,mesmoLugar:st.mesmo,...TS()}).mensal;
   const impl=c.implantacao?`Implantação ${R(c.implantacao)}${st.prazo===6?' <b>(metade do valor)</b>':''}`:`<b>Implantação grátis</b> <s style="opacity:.6">${R(c.implCheia)}</s>`;
   return `<article class="plan${k==='marca'?' top':''}">${k==='marca'?'<span class="tag">MAIS COMPLETO</span>':''}
    <h3>${p.nome}</h3><p class="sub">${p.sub}</p>
@@ -393,6 +406,8 @@ function renderPlans(){
 }
 $('#prazo').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.prazo=+b.dataset.p;renderPlans()};
 $('#qtd').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.imoveis=+b.dataset.q;if(st.imoveis<2)st.mesmo=false;renderPlans()};
+$('#tipo').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.tipo=b.dataset.t;if(st.tipo!=='casa'){st.imoveis=1;st.mesmo=false}renderPlans();try{window.facTrack&&facTrack('tipo_hospedagem',{tipo:st.tipo})}catch(e){}};
+$('#hsp').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.hosp=+b.dataset.h;renderPlans()};
 $('#same').onchange=e=>{st.mesmo=e.target.checked;renderPlans()};
 // pontinhos do carrossel no celular
 $('#plans').addEventListener('scroll',e=>{const el=e.target,i=Math.round(el.scrollLeft/(el.scrollWidth/3));$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
@@ -410,29 +425,33 @@ const DESC={
  otimizacao:{s:'Anúncios do Airbnb e do Booking revisados de ponta a ponta',b:`<p>Título, descrição, ordem das fotos, comodidades, regras, configurações de reserva e preços revisados para aparecer melhor nas buscas e converter mais.</p>`,w:'Pequenos ajustes no anúncio mudam a posição nas buscas das plataformas.'},
  anuncio:{s:'Seu imóvel em mais vitrines',b:`<p>Cadastro completo do imóvel em outra plataforma, como Booking, Vrbo ou Decolar, já ligado à agenda do site. Valor por plataforma.</p>`,w:'Cada vitrine nova é um público novo, sem risco de vender a mesma data duas vezes.'},
  identidade:{s:'Uma marca com cara de hospedagem de alto padrão',b:`<p>Logo, paleta de cores, fontes e kit de Instagram (foto de perfil, capas dos destaques e modelos de post).</p>`,w:'Marca forte é o que faz o hóspede lembrar do seu imóvel e voltar a reservar direto.'},
- consultoria:{s:'O que mudar no imóvel para subir a diária',b:`<p>Visita (presencial ou por vídeo) e um relatório com melhorias físicas, enxoval, decoração e itens que aumentam a diária e as avaliações. Presencial: ${R(P.extras.consultoria.valor)} · online: ${R(P.extras.consultoria_online.valor)}.</p>`,w:'Às vezes um detalhe barato muda a percepção e a nota do imóvel.'},
+ consultoria:{s:'O que mudar no imóvel para subir a diária',b:`<p>Visita (presencial ou por vídeo) e um relatório com melhorias físicas, enxoval, decoração e itens que aumentam a diária e as avaliações. Presencial ou online, com o mesmo relatório.</p>`,w:'Às vezes um detalhe barato muda a percepção e a nota do imóvel.'},
  kit:{s:'Tudo por escrito para receber bem e com segurança',b:`<p>Contrato de locação por temporada, regras da casa e guia digital do hóspede, prontos para usar.</p>`,w:'Regras claras evitam conflito e protegem você em caso de problema.'},
  estudo:{s:'Quanto cobrar em cada temporada',b:`<p>Análise dos concorrentes da região e uma tabela de preço ideal e mínimo por temporada, feriado e fim de semana.</p>`,w:'É o ponto de partida para precificar com segurança.'}
 };
 const item=(k,nome,preco,d)=>`<div class="it"><button type="button" aria-expanded="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.site}</svg></span><span class="tt"><b>${nome}</b><small>${d.s}</small></span><span class="pr">${preco}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="bd"><div><div class="pad">${d.b}<p class="why">${d.w}</p></div></div></div></div>`;
-$('#svcM').innerHTML=[['site'],['robo'],['trafego'],['gads'],['insta','Instagram Essencial ou Pro',`${R(P.servicos.insta.mensal)} ou ${R(P.servicos.instapro.mensal)}/mês`],['precos']].map(([k,n,pr])=>item(k,n||P.servicos[k].nome,pr||`${R(P.servicos[k].mensal)}/mês`,DESC[k])).join('');
-$('#svcU').innerHTML=[['fotos','Ensaio de fotos, de vídeo ou os dois',`${R(P.extras.fotos.valor)} cada, ou ${R(P.extras.fotovideo.valor)} juntos`],['otimizacao'],['anuncio'],['identidade'],['consultoria','Consultoria do imóvel',`a partir de ${R(P.extras.consultoria_online.valor)}`],['kit'],['estudo']].map(([k,n,pr])=>item(k,n||P.extras[k].nome,pr||R(P.extras[k].valor),DESC[k])).join('');
+function renderSvc(){
+$('#svcM').innerHTML=[['site'],['robo'],['trafego'],['gads'],['insta','Instagram Essencial ou Pro',`${RF(P.servicos.insta.mensal)} ou ${RF(P.servicos.instapro.mensal)}/mês`],['precos']].map(([k,n,pr])=>item(k,n||P.servicos[k].nome,pr||`${RF(P.servicos[k].mensal)}/mês`,DESC[k])).join('');
+$('#svcU').innerHTML=[['fotos','Ensaio de fotos, de vídeo ou os dois',`${RF(P.extras.fotos.valor)} cada, ou ${RF(P.extras.fotovideo.valor)} juntos`],['otimizacao'],['anuncio'],['identidade'],['consultoria','Consultoria do imóvel',`a partir de ${RF(P.extras.consultoria_online.valor)}`],['kit'],['estudo']].map(([k,n,pr])=>item(k,n||P.extras[k].nome,pr||RF(P.extras[k].valor),DESC[k])).join('');
 $$('.it>button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+}
+
 
 // monte o seu
 const mont={servicos:new Set(['site','robo']),extras:new Set()};
 const MEX=['fotos','video','fotovideo','otimizacao','anuncio','identidade','consultoria_online','consultoria','kit','estudo'];
-$('#mM').innerHTML=Object.entries(P.servicos).map(([k,s])=>`<label class="opt"><input type="checkbox" data-ms="${k}"${mont.servicos.has(k)?' checked':''}><span>${s.nome}${s.impl?`<small>implantação ${R(s.impl)} no mensal</small>`:''}</span><em>${R(s.mensal)}/mês</em></label>`).join('');
-$('#mU').innerHTML=MEX.map(k=>{const e=P.extras[k];return `<label class="opt"><input type="checkbox" data-mx="${k}"><span>${e.nome}${e.porImovel?'<small>por imóvel</small>':''}</span><em>${R(e.valor)}</em></label>`}).join('');
+$('#mM').innerHTML=Object.entries(P.servicos).map(([k,s])=>`<label class="opt"><input type="checkbox" data-ms="${k}"${mont.servicos.has(k)?' checked':''}><span>${s.nome}${s.impl?`<small>implantação ${R(s.impl)} no mensal</small>`:''}</span><em data-c="${s.mensal}" data-u="/mês">${R(s.mensal)}/mês</em></label>`).join('');
+$('#mU').innerHTML=MEX.map(k=>{const e=P.extras[k];return `<label class="opt"><input type="checkbox" data-mx="${k}"><span>${e.nome}${e.porImovel?'<small>por imóvel</small>':''}</span><em data-c="${e.valor}" data-u="">${R(e.valor)}</em></label>`}).join('');
 $('#mM').onchange=e=>{const k=e.target.dataset.ms;if(!k)return;e.target.checked?mont.servicos.add(k):mont.servicos.delete(k);if(k==='insta'&&e.target.checked){mont.servicos.delete('instapro');$('[data-ms=instapro]').checked=false}if(k==='instapro'&&e.target.checked){mont.servicos.delete('insta');$('[data-ms=insta]').checked=false}renderMonte()};
 $('#mU').onchange=e=>{const k=e.target.dataset.mx;if(!k)return;e.target.checked?mont.extras.add(k):mont.extras.delete(k);const off=x=>{mont.extras.delete(x);const el=$(`[data-mx=${x}]`);if(el)el.checked=false};if(e.target.checked){if(k==='fotos'||k==='video')off('fotovideo');if(k==='fotovideo'){off('fotos');off('video')}}if(mont.extras.has('fotos')&&mont.extras.has('video')){off('fotos');off('video');mont.extras.add('fotovideo');$('[data-mx=fotovideo]').checked=true}if(k==='consultoria'&&e.target.checked){mont.extras.delete('consultoria_online');$('[data-mx=consultoria_online]').checked=false}if(k==='consultoria_online'&&e.target.checked){mont.extras.delete('consultoria');$('[data-mx=consultoria]').checked=false}renderMonte()};
 function renderMonte(){
- const sel={servicos:[...mont.servicos],extras:[...mont.extras],prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo};
+ $$('#mM em[data-c],#mU em[data-c]').forEach(m=>m.textContent=RF(+m.dataset.c)+m.dataset.u);
+ const sel={servicos:[...mont.servicos],extras:[...mont.extras],prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,...TS()};
  const c=facCalc(sel);
  // um pacote com tudo o que foi escolhido sai igual ou mais barato? mostra
  let tip='';
- if(c.ok)for(const [k,p] of Object.entries(P.pacotes)){if(!sel.servicos.every(x=>p.servicos.includes(x)))continue;const pc=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,extras:sel.extras});if(pc.mensal+pc.implantacao+pc.extrasTotal<=c.mensal+c.implantacao+c.extrasTotal){tip=`O pacote ${p.nome} já tem tudo isso${p.servicos.length>sel.servicos.length||p.extras.length?' e mais':''} por ${R(pc.mensal)}/mês. <a href="${cta({pacote:k,extras:sel.extras})}" style="color:inherit;font-weight:700">Contratar o pacote</a>`;break}}
- const un=st.imoveis>1?` · ${st.imoveis} ${st.mesmo?'acomodações':'imóveis'}`:'';
+ if(c.ok)for(const [k,p] of Object.entries(P.pacotes)){if(!sel.servicos.every(x=>p.servicos.includes(x)))continue;const pc=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,extras:sel.extras,...TS()});if(pc.mensal+pc.implantacao+pc.extrasTotal<=c.mensal+c.implantacao+c.extrasTotal){tip=`O pacote ${p.nome} já tem tudo isso${p.servicos.length>sel.servicos.length||p.extras.length?' e mais':''} por ${R(pc.mensal)}/mês. <a href="${cta({pacote:k,extras:sel.extras})}" style="color:inherit;font-weight:700">Contratar o pacote</a>`;break}}
+ const un=st.tipo!=='casa'?` · ${P.tipos[st.tipo]}`:st.imoveis>1?` · ${st.imoveis} ${st.mesmo?'acomodações':'imóveis'}`:'';
  $('#sum').innerHTML=`<h3>Seu plano</h3>
   <div class="ln"><span>${c.servicos.length} serviço${c.servicos.length===1?'':'s'} mensa${c.servicos.length===1?'l':'is'}${c.descQtd?` (−${Math.round(c.descQtd*100)}%)`:''}</span><span></span></div>
   <div class="ln"><span>Prazo</span><span>${c.prazoNome}${un}</span></div>

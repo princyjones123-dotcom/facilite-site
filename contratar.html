@@ -128,6 +128,9 @@ if(!S.sel.pacote&&!(S.sel.servicos||[]).length)S.sel.pacote='reservas';
 if([1,6,12].includes(+q.get('prazo')))S.sel.prazo=+q.get('prazo');
 if(+q.get('imoveis')>=1)S.sel.imoveis=Math.min(5,+q.get('imoveis'));
 S.sel.mesmoLugar=q.get('mesmo')==='1'&&S.sel.imoveis>1;
+if(P.tipos[q.get('tipo')]&&q.get('tipo')!=='casa'){S.sel.tipo=q.get('tipo');S.sel.hospedes=Math.min(101,+q.get('hospedes')||15);S.sel.imoveis=1;S.sel.mesmoLugar=false}
+const FX=()=>{if(!S.sel.tipo||S.sel.tipo==='casa')return 1;const f=P.faixas.find(x=>(S.sel.hospedes||0)<=x.ate);return f?f.fator:1};
+const HSP={15:'até 15',30:'16 a 30',60:'31 a 60',100:'61 a 100',101:'mais de 100'};
 if(q.get('extras'))S.sel.extras=q.get('extras').split(',').filter(k=>P.extras[k]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cl:S.cl}))}catch(e){}};
 const calc=()=>facCalc(S.sel);
@@ -135,10 +138,10 @@ const calc=()=>facCalc(S.sel);
 /* ---------- resumo ao lado ---------- */
 function renderSum(){
  const c=calc();const pac=c.pacote&&P.pacotes[c.pacote];
- const un=c.imoveis>1?`${c.imoveis} ${c.mesmoLugar?'acomodações no mesmo lugar':'imóveis'}`:'1 imóvel';
+ const un=c.tipo&&c.tipo!=='casa'?`${c.tipoNome} · ${HSP[c.hospedes]||c.hospedes} hóspedes/dia`:c.imoveis>1?`${c.imoveis} ${c.mesmoLugar?'acomodações no mesmo lugar':'imóveis'}`:'1 imóvel';
  let h=`<h3>Resumo</h3><div class="ln"><span><b>${esc(c.nome)}</b></span><span></span></div>`;
  h+=`<div class="ln sm"><span>${c.servicos.map(k=>esc(P.servicos[k].nome)).join(' · ')}</span><span></span></div>`;
- h+=`<div class="ln"><span>Prazo</span><span>${c.prazoNome}</span></div><div class="ln"><span>Imóveis</span><span>${un}</span></div>`;
+ h+=`<div class="ln"><span>Prazo</span><span>${c.prazoNome}</span></div><div class="ln"><span>${c.tipo&&c.tipo!=='casa'?'Hospedagem':'Imóveis'}</span><span>${un}</span></div>`;
  h+=`<div class="ln rec"><span>Mensalidade</span><span>${R(c.mensal)}/mês</span></div>`;
  h+=`<div class="ln"><span>Implantação</span><span>${c.implantacao?R(c.implantacao):c.implCheia?'grátis':'—'}</span></div>`;
  for(const e of c.extras)h+=`<div class="ln sm"><span>${esc(e.nome)}${e.qtd>1?' ×'+e.qtd:''}</span><span>${e.incluso?'incluso':R(e.valor)}</span></div>`;
@@ -153,15 +156,17 @@ function setStep(n){S.step=n;$$('#bar div').forEach((d,i)=>d.classList.toggle('o
 function stepPlano(){
  const c=calc();
  const pacs=Object.entries(P.pacotes).map(([k,p])=>`<button type="button" data-pac="${k}" class="${S.sel.pacote===k?'on':''}">${p.nome}<small>${R(facCalc({...S.sel,pacote:k}).mensal)}/mês</small></button>`).join('')+`<button type="button" data-pac="" class="${!S.sel.pacote?'on':''}">Montar<small>serviço por serviço</small></button>`;
- const custom=!S.sel.pacote?`<h3>Serviços mensais</h3>${Object.entries(P.servicos).map(([k,s])=>`<label class="chk"><input type="checkbox" data-sv="${k}"${(S.sel.servicos||[]).includes(k)?' checked':''}><span>${s.nome}</span><em>${R(s.mensal)}/mês</em></label>`).join('')}${c.erros.length?`<p class="note" style="color:var(--bad)">${esc(c.erros[0])}</p>`:''}`:'';
+ const custom=!S.sel.pacote?`<h3>Serviços mensais</h3>${Object.entries(P.servicos).map(([k,s])=>`<label class="chk"><input type="checkbox" data-sv="${k}"${(S.sel.servicos||[]).includes(k)?' checked':''}><span>${s.nome}</span><em>${R(s.mensal)}/mês${FX()>1?` <small>×${String(FX()).replace('.',',')}</small>`:''}</em></label>`).join('')}${c.erros.length?`<p class="note" style="color:var(--bad)">${esc(c.erros[0])}</p>`:''}`:'';
  const inc=S.sel.pacote?P.pacotes[S.sel.pacote].extras:[];
- const ex=['fotos','video','fotovideo','otimizacao','anuncio','identidade','consultoria_online','consultoria','kit','estudo'].filter(k=>!inc.includes(k)).map(k=>{const e=P.extras[k];return `<label class="chk"><input type="checkbox" data-ex="${k}"${S.sel.extras.includes(k)?' checked':''}><span>${e.nome}${e.porImovel?'<small>por imóvel</small>':''}</span><em>${R(e.valor)}</em></label>`}).join('');
- return `<section class="card"><h2>Confira o seu plano</h2><p class="sub">Você pode trocar o pacote, o prazo e a quantidade de imóveis aqui mesmo. O resumo ao lado muda na hora.</p>
+ const ex=['fotos','video','fotovideo','otimizacao','anuncio','identidade','consultoria_online','consultoria','kit','estudo'].filter(k=>!inc.includes(k)).map(k=>{const e=P.extras[k];return `<label class="chk"><input type="checkbox" data-ex="${k}"${S.sel.extras.includes(k)?' checked':''}><span>${e.nome}${e.porImovel&&FX()===1?'<small>por imóvel</small>':''}</span><em>${R(Math.round(e.valor*FX()/100)*100)}</em></label>`}).join('');
+ return `<section class="card"><h2>Confira o seu plano</h2><p class="sub">Você pode trocar o pacote, o prazo e o tamanho da hospedagem aqui mesmo. O resumo ao lado muda na hora.</p>
+  <h3>Hospedagem</h3><div class="seg" id="tp">${Object.entries(P.tipos).map(([k,n])=>`<button type="button" data-t="${k}" class="${(S.sel.tipo||'casa')===k?'on':''}">${n.replace('Casa, chalé ou apartamento','Casa, chalé ou apê')}</button>`).join('')}</div>
+  ${S.sel.tipo&&S.sel.tipo!=='casa'?`<h3>Hóspedes por dia, no máximo</h3><div class="seg" id="hs">${[15,30,60,100,101].map(h=>`<button type="button" data-h="${h}" class="${S.sel.hospedes===h?'on':''}">${HSP[h][0].toUpperCase()+HSP[h].slice(1)}</button>`).join('')}</div>${S.sel.hospedes>100?`<p class="note">Para mais de 100 hóspedes por dia, a gente monta uma proposta: <a href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Tenho uma hospedagem com mais de 100 hóspedes por dia e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>`:''}`:''}
   <h3>Pacote</h3><div class="seg" id="pac">${pacs}</div>${custom}
   <h3>Prazo</h3><div class="seg" id="prz"><button type="button" data-p="1" class="${S.sel.prazo===1?'on':''}">Mensal<small>sem fidelidade</small></button><button type="button" data-p="6" class="${S.sel.prazo===6?'on':''}">6 meses<small>10% off</small></button><button type="button" data-p="12" class="${S.sel.prazo===12?'on':''}">12 meses<small>20% off · sem implantação</small></button></div>
-  <h3>Quantos imóveis</h3><div class="seg" id="qtd">${[1,2,3,4,5].map(n=>`<button type="button" data-q="${n}" class="${S.sel.imoveis===n?'on':''}">${n}</button>`).join('')}</div>
+  ${S.sel.tipo&&S.sel.tipo!=='casa'?'':`<h3>Quantos imóveis</h3><div class="seg" id="qtd">${[1,2,3,4,5].map(n=>`<button type="button" data-q="${n}" class="${S.sel.imoveis===n?'on':''}">${n}</button>`).join('')}</div>
   ${S.sel.imoveis>1?`<label class="chk" style="margin-top:8px"><input type="checkbox" id="mesmo"${S.sel.mesmoLugar?' checked':''}><span>Ficam no mesmo lugar e usam um site só<small>Lofts, chalés ou suítes no mesmo terreno: cada acomodação a mais soma 15%. Em endereços diferentes, o 2º e o 3º imóvel têm 20% de desconto e o 4º e o 5º, 30%.</small></span></label>`:''}
-  <p class="note">Tem 6 imóveis ou mais? <a href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Tenho 6 ou mais imóveis e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">Fale com a gente</a>.</p>
+  <p class="note">Tem 6 imóveis ou mais? <a href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Tenho 6 ou mais imóveis e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">Fale com a gente</a>.</p>`}
   ${S.sel.pacote&&inc.length?`<h3>Já vem no pacote</h3><p class="note" style="margin-top:0">${inc.map(k=>esc(P.extras[k].nome)).join(' · ')}</p>`:''}
   <h3>Quer somar algum serviço de uma vez só?</h3>${ex}
   <div class="nav2"><button class="btn" id="go1">Continuar para os seus dados</button></div></section>`;
@@ -169,11 +174,13 @@ function stepPlano(){
 function bindPlano(){
  $('#pac').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pac){S.sel.pacote=b.dataset.pac;delete S.sel.servicos}else{S.sel.servicos=S.sel.pacote?P.pacotes[S.sel.pacote].servicos.slice():['site','robo'];delete S.sel.pacote}render()};
  $('#prz').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.prazo=+b.dataset.p;if(S.sel.prazo===1&&S.sel.forma==='pix_avista')S.sel.forma='pix_mensal';render()};
- $('#qtd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.imoveis=+b.dataset.q;if(S.sel.imoveis<2)S.sel.mesmoLugar=false;render()};
+ $('#tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='casa'){delete S.sel.tipo;delete S.sel.hospedes}else{S.sel.tipo=t;S.sel.hospedes=S.sel.hospedes||15;S.sel.imoveis=1;S.sel.mesmoLugar=false}render()};
+ if($('#hs'))$('#hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.hospedes=+b.dataset.h;render()};
+ if($('#qtd'))$('#qtd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.imoveis=+b.dataset.q;if(S.sel.imoveis<2)S.sel.mesmoLugar=false;render()};
  if($('#mesmo'))$('#mesmo').onchange=e=>{S.sel.mesmoLugar=e.target.checked;render()};
  $$('[data-sv]').forEach(i=>i.onchange=()=>{const k=i.dataset.sv,s=new Set(S.sel.servicos||[]);i.checked?s.add(k):s.delete(k);if(i.checked&&k==='insta')s.delete('instapro');if(i.checked&&k==='instapro')s.delete('insta');S.sel.servicos=[...s];render()});
  $$('[data-ex]').forEach(i=>i.onchange=()=>{const k=i.dataset.ex,s=new Set(S.sel.extras);i.checked?s.add(k):s.delete(k);const par={fotos:['fotovideo'],video:['fotovideo'],fotovideo:['fotos','video'],consultoria:['consultoria_online'],consultoria_online:['consultoria']};if(i.checked&&par[k])par[k].forEach(x=>s.delete(x));if(s.has('fotos')&&s.has('video')){s.delete('fotos');s.delete('video');s.add('fotovideo')}S.sel.extras=[...s];render()});
- $('#go1').onclick=()=>{const c=calc();if(!c.ok)return toast(c.erros[0]);setStep(1)};
+ $('#go1').onclick=()=>{const c=calc();if(!c.ok)return toast(c.erros[0]);if(c.tipo!=='casa'&&!S.cl.tipo_imovel)S.cl.tipo_imovel=c.tipo==='hostel'?'Hostel':'Pousada';setStep(1)};
 }
 
 /* ---------- passo 2: dados ---------- */
@@ -191,7 +198,7 @@ const FIELDS=[
  ['bairro','Bairro','text',0,''],
  ['cidade','Cidade','text',1,''],
  ['uf','Estado','uf',1,'']];
-const IMV=[['tipo_imovel','Tipo de imóvel','sel',0,'',['Chalé','Casa','Apartamento','Pousada','Lofts ou suítes','Glamping / cabana','Sítio / fazenda','Outro']],['cidade_imovel','Cidade do imóvel','text',1,''],['uf_imovel','Estado do imóvel','uf',1,''],['como_conheceu','Como conheceu a Facilite','sel',0,'full',['Instagram','Indicação de alguém','Google','Anúncio','Já conhecia a Facilite','Outro']],['obs','Quer contar algo antes da reunião?','area',0,'full']];
+const IMV=[['tipo_imovel','Tipo de imóvel','sel',0,'',['Chalé','Casa','Apartamento','Pousada','Hotel','Hostel','Lofts ou suítes','Glamping / cabana','Sítio / fazenda','Outro']],['quartos','Quantos quartos ou acomodações','text',0,'','Ex.: 12'],['cidade_imovel','Cidade do imóvel','text',1,''],['uf_imovel','Estado do imóvel','uf',1,''],['como_conheceu','Como conheceu a Facilite','sel',0,'full',['Instagram','Indicação de alguém','Google','Anúncio','Já conhecia a Facilite','Outro']],['obs','Quer contar algo antes da reunião?','area',0,'full']];
 function fld([k,l,t,r,cls,ph,mask,only]){
  if(only==='pj'&&S.cl.tipo!=='pj')return '';
  const v=S.cl[k]||'',lab=`<label class="l" for="c_${k}">${esc(l)}${r?' <em>*</em>':''}</label>`;
@@ -229,7 +236,7 @@ function termosHTML(){
  const serv=c.servicos.map(k=>P.servicos[k].nome).join('; ')+(c.extras.length?'; e, uma única vez: '+c.extras.map(e=>e.nome+(e.qtd>1?' ('+e.qtd+' imóveis)':'')).join('; '):'');
  const forma=c.forma==='cartao'?'cartão de crédito, em assinatura com cobrança mensal automática':c.forma==='pix_mensal'?'Pix, com uma cobrança por mês enviada pela FACILITE':'Pix, pagando o período inteiro de uma vez';
  return `<h4>1. Partes</h4><p><b>CONTRATANTE:</b> ${quem}, com endereço em ${end}, e-mail ${esc(cl.email)}, WhatsApp ${esc(cl.whatsapp)}.</p><p><b>CONTRATADA:</b> FACILITE ADM, prestadora de serviços digitais para imóveis de temporada, com base em Itacaré/BA, WhatsApp (31) 99541-7508 ("FACILITE").</p>
- <h4>2. Objeto</h4><p>Prestação, pela FACILITE, dos serviços digitais do ${esc(c.nome)}${pac?'':' (plano personalizado)'} para ${c.imoveis} ${c.imoveis>1?(c.mesmoLugar?'acomodações no mesmo lugar':'imóveis'):'imóvel'} da CONTRATANTE: ${esc(serv)}, conforme descrito na página de serviços da FACILITE na data deste aceite. Não fazem parte deste contrato o atendimento presencial de hóspedes, check-in, faxina, manutenção e a administração completa do imóvel.</p>
+ <h4>2. Objeto</h4><p>Prestação, pela FACILITE, dos serviços digitais do ${esc(c.nome)}${pac?'':' (plano personalizado)'} para ${c.tipo&&c.tipo!=='casa'?`a hospedagem da CONTRATANTE (${esc(c.tipoNome).toLowerCase()}, com até ${c.faixaAte} hóspedes por dia)`:`${c.imoveis} ${c.imoveis>1?(c.mesmoLugar?'acomodações no mesmo lugar':'imóveis'):'imóvel'} da CONTRATANTE`}: ${esc(serv)}, conforme descrito na página de serviços da FACILITE na data deste aceite. Não fazem parte deste contrato o atendimento presencial de hóspedes, check-in, faxina, manutenção e a administração completa do imóvel.</p>
  <h4>3. Prazo e implantação</h4><p>Prazo: ${c.prazo===1?'mensal, renovado automaticamente a cada mês, sem fidelidade':c.meses+' meses a partir do pagamento, renovado automaticamente por igual período se nenhuma das partes avisar o contrário com 30 dias de antecedência'}. A FACILITE entrega site, sistema, robô e redes prontos em até 7 dias depois de receber o briefing completo e os acessos pedidos. Atrasos causados pela falta de informações ou acessos da CONTRATANTE não contam nesse prazo.</p>
  <h4>4. Valores e pagamento</h4><p>Mensalidade de ${R(c.mensal)}${c.implantacao?`, implantação de ${R(c.implantacao)} (paga uma vez)`:', sem taxa de implantação'}${c.extrasTotal?` e serviços únicos de ${R(c.extrasTotal)}`:''}${c.forma==='pix_avista'?`; período de ${c.meses} meses pago de uma vez no Pix por ${R(c.periodo)}, já com 5% de desconto`:''}. Forma de pagamento: ${forma}. Os serviços começam depois da confirmação do pagamento. Os valores são reajustados uma vez por ano pelo IPCA. Mensalidade em atraso por mais de 10 dias permite à FACILITE suspender os serviços até a regularização.</p>
  <h4>5. Custos de terceiros</h4><p>A verba dos anúncios (Meta, Google e outras plataformas) é paga pela CONTRATANTE diretamente às plataformas e não está incluída na mensalidade. As tarifas por mensagem cobradas pelo WhatsApp são repassadas pelo custo. Taxas das plataformas de reserva e de meios de pagamento continuam sendo da CONTRATANTE.</p>
