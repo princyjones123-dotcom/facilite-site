@@ -523,15 +523,79 @@ function done(){
  $('#main').innerHTML=`<section class="done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Briefing recebido</h2><p>Obrigado${D.nome?', '+esc(String(D.nome).split(' ')[0]):''}! ${PED?`A Facilite já recebeu tudo. Agora é marcar a reunião de início, onde a gente alinha cada detalhe e começa a implantação.</p><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5531995417508?text=${encodeURIComponent('Olá! Enviei o briefing da Facilite (pedido '+PED.id+'). Quero marcar a reunião de início.')}">Marcar a reunião no WhatsApp</a></p>`:'A Facilite já recebeu tudo e vai te chamar no WhatsApp com o contrato e os próximos passos.</p>'}${(sent.unidades||[]).length>1?`<p>O seu painel já tem as ${sent.unidades.length} acomodações: <b>${sent.unidades.map(esc).join(', ')}</b>. Com um login só, você escolhe qual quer ver ou vê todas juntas na visão geral.</p>`:''}<p>Seu acesso ao painel já está criado com o e-mail <b>${esc(sent.login||'')}</b> e a senha que você escolheu. Assim que a Facilite configurar o seu imóvel, é só entrar em <b>painel.facilitetemporada.com.br</b>.</p><p>Protocolo: <code>${esc(sent.id||'')}</code></p><p style="margin-top:22px"><button class="btn" id="novo" type="button">Preencher para outro imóvel</button></p></section>`;
  try{localStorage.removeItem(KEY)}catch(e){}
 }
+/* ---------- pousada, hotel ou hostel ----------
+   Vem do pedido (tipo escolhido na contratação) ou do link (&t=pousada / &t=hostel).
+   Troca a estrutura de casa por quartos e serviços, e a etapa de equipe por atendimento: para esses negócios a Facilite vende só os produtos digitais. */
+function adaptHotel(tp){
+ const H=tp==='hostel',nm=H?'hostel':'pousada ou hotel',step=id=>STEPS.find(s=>s.id===id),card=(s,t)=>s.cards.find(c=>c.t===t);
+ const im=step('imovel');
+ im.n=H?'O hostel':'A hospedagem';im.h=H?'Conte como é o seu hostel':'Conte como é a sua pousada ou hotel';im.p='Com estas respostas montamos o site, o robô de atendimento, os anúncios e as regras para os hóspedes.';
+ const idf=card(im,'Identificação');
+ idf.f=idf.f.map(f=>f.k==='empreendimento'?{...f,l:H?'Nome do hostel':'Nome da pousada ou do hotel',ph:H?'Ex.: Hostel Maré Alta':'Ex.: Pousada Vista do Mar'}:f.k==='tipo_imovel'?{...f,o:['Pousada','Hotel','Hostel','Hotel-fazenda','Resort','Outro']}:f.k==='end_imovel'?{...f,l:'Endereço'}:f);
+ const ei=im.cards.indexOf(card(im,'Estrutura'));
+ im.cards[ei]={t:'Quartos e capacidade',f:[
+  {k:'total_quartos',l:H?'Quantos quartos (privativos e compartilhados)':'Quantos quartos ou acomodações',t:'number',r:1},
+  {k:'capacidade',l:'Capacidade máxima de hóspedes por dia',t:'number',r:1},
+  ...(H?[{k:'camas_total',l:'Total de camas',t:'number'}]:[]),
+  {k:'tipos_quarto',l:'Tipos de quarto',t:'textarea',r:1,full:1,h:'Um por linha: nome, quantos existem, para quantas pessoas e as camas',ph:H?'Dormitório misto 8 camas · 2 quartos · beliches\nDormitório feminino 6 camas · 1 quarto\nQuarto privativo casal · 3 quartos · 1 cama de casal':'Suíte standard casal · 6 quartos · 2 pessoas · 1 queen\nSuíte família · 3 quartos · 4 pessoas · 1 queen + 2 solteiro\nChalé com vista · 2 unidades · 2 pessoas · 1 king'},
+  {k:'cafe',l:'Café da manhã',t:'select',o:['Incluso na diária','Cobrado à parte','Não servimos']},
+  {k:'refeicoes',l:'Outras refeições',t:'select',o:['Restaurante aberto ao público','Só para hóspedes','Não temos']},
+  {k:'estacionamento',l:'Vagas de carro',t:'number'},
+  {k:'comodidades',l:'O que a hospedagem oferece',t:'checks',full:1,o:H?['Wi-fi','Recepção 24 horas','Cozinha compartilhada','Lockers','Roupa de cama inclusa','Toalha inclusa','Lavanderia','Bar','Área de convivência','Coworking','Passeios e eventos','Ar-condicionado','Piscina','Terraço / rooftop','Translado','Aceita pets','Acessível']:['Wi-fi','Recepção 24 horas','Café da manhã','Restaurante','Bar','Piscina','Spa / sauna','Academia','Ar-condicionado','Frigobar','Smart TV','Hidromassagem','Vista para o mar','Praia perto','Salão de eventos','Translado','Passeios','Lavanderia','Aceita pets','Acessível','Estacionamento']},
+  {k:'diferenciais',l:H?'O que faz o seu hostel especial':'O que faz a sua hospedagem especial',t:'textarea',full:1,ph:'O que os hóspedes mais elogiam, o que não existe em outro lugar da região'},
+  {k:'arredores',l:'O que tem por perto',t:'textarea',full:1,ph:'Praias, centro, rodoviária, restaurantes, passeios'}]};
+ const rg=card(im,'Regras e rotina do hóspede');
+ rg.f=rg.f.map(f=>f.k==='publico'?{...f,l:H?'Para quem o hostel é ideal':'Para quem a hospedagem é ideal',o:H?['Mochileiros','Viajantes sozinhos','Grupos de amigos','Nômades digitais','Casais','Excursões e grupos grandes','Surfistas e esportistas']:['Casais','Famílias','Grupos de amigos','Viagens de trabalho','Eventos e casamentos','Grupos e excursões','Lua de mel','Melhor idade']}:f.k==='entrada'?{...f,l:'Como é o check-in',o:['Recepção 24 horas','Recepção em horário fixo','Autoatendimento / senha','Outro']}:f.k==='regras'?{...f,l:'Regras da hospedagem',ph:'Silêncio, visitas, idade mínima, festas, fumar, crianças, documentos no check-in…'}:f.k==='regularidade'?{...f,l:'Cadastur e alvará de funcionamento',o:['Tudo em dia','Em andamento','Não tenho','Não sei']}:f);
+ rg.f.splice(rg.f.findIndex(f=>f.k==='entrada')+1,0,{k:'recepcao_horario',l:'Horário da recepção',t:'text',ph:'24 horas · ou das 8h às 22h'});
+ const hj=step('hoje');hj.h=H?'Como o hostel vende hoje':'Como a hospedagem vende hoje';
+ const an=card(hj,'Anúncios atuais');
+ an.f=an.f.map(f=>f.k==='ja_anuncia'?{...f,l:'Já vende em plataformas ou site?'}:f.k==='canais'?{...f,o:H?['Hostelworld','Booking.com','Airbnb','Expedia / Decolar','Site próprio','Instagram','WhatsApp / indicação','Agências','Outro']:['Booking.com','Airbnb','Expedia / Decolar','Site com motor de reservas','Instagram','WhatsApp / telefone','Agências e operadoras','Outro']}:f);
+ an.f.push({k:'sistema_atual',l:'Usa algum sistema de gestão (PMS) ou channel manager hoje?',t:'text',full:1,ph:'Ex.: Omnibees, HQBeds, Cloudbeds, Hospedin, Desbravador, planilha, nenhum'});
+ const nu=card(hj,'Números');
+ nu.f=nu.f.map(f=>f.k==='diaria_media'?{...f,l:H?'Diária média por cama':'Diária média por quarto'}:f.k==='reservas_futuras'?{...f,l:'Grupos ou reservas grandes já confirmados',ph:'Datas e quantas pessoas'}:f);
+ nu.f.splice(1,0,{k:'reservas_mes',l:'Reservas por mês, em média',t:'number'},{k:'msgs_dia',l:'Mensagens de WhatsApp por dia, em média',t:'number',h:'Ajuda a treinar o robô para o volume certo'});
+ const pr=step('precos');
+ pr.h='Suas diárias';pr.p=H?'Preencha a tabela com a cama em dormitório, que é a mais vendida. Os outros tipos de quarto vão no campo logo abaixo.':'Preencha a tabela com o quarto mais vendido. Os outros tipos de quarto vão no campo logo abaixo.';
+ const vn=card(pr,'Valor por noite');vn.t=H?'Valor por noite da cama em dormitório':'Valor por noite do quarto mais vendido';
+ pr.cards.splice(pr.cards.indexOf(vn)+1,0,{t:'Os outros tipos de quarto',f:[{k:'tarifas_quartos',l:'Diária de cada tipo, na baixa e na alta',t:'textarea',full:1,ph:H?'Quarto privativo casal: R$ 180 baixa · R$ 280 alta\nDormitório feminino: R$ 75 baixa · R$ 110 alta':'Suíte família: R$ 420 baixa · R$ 650 alta\nChalé com vista: R$ 520 baixa · R$ 790 alta'},{k:'tarifa_grupos',l:'Condição para grupos e excursões',t:'text',full:1,ph:'Ex.: 10% acima de 10 pessoas'}]});
+ const tx=card(pr,'Taxas e regras de preço');
+ tx.f=tx.f.filter(f=>f.k!=='taxa_limpeza').map(f=>f.k==='hospede_base'?{...f,l:'Diária do quarto inclui até quantos hóspedes'}:f);
+ const op=step('operacao');
+ op.n='Atendimento';op.h='Quem atende os hóspedes hoje';op.p='O robô de IA atende primeiro e passa para a sua equipe quando precisa de uma pessoa. Aqui combinamos para quem ele passa e em que horário.';
+ op.cards=[{t:'Equipe de atendimento',f:[
+  {k:'resp_nome',l:'Quem fala com a Facilite no dia a dia',t:'text',r:1,ph:'Nome e cargo'},
+  {k:'resp_zap',l:'WhatsApp dessa pessoa',t:'tel',mask:'tel',r:1},
+  {k:'recepcao',l:'Quem recebe as conversas que o robô passa para uma pessoa',t:'textarea',full:1,ph:'Recepção: (73) 99999-9999 · gerente: nome e WhatsApp'},
+  {k:'horario_humano',l:'Horário em que há alguém para atender',t:'text',ph:'Das 8h às 22h'},
+  {k:'idiomas',l:'Idiomas dos hóspedes',t:'checks',full:1,o:['Português','Inglês','Espanhol','Francês','Alemão','Outro']},
+  {k:'duvidas_frequentes',l:'Perguntas que os hóspedes mais fazem',t:'textarea',full:1,ph:'Como chegar, horários, café, estacionamento, passeios… e como vocês respondem'},
+  {k:'pagamento_reserva',l:'Como a reserva é garantida hoje',t:'select',o:['Sinal por Pix','Pagamento total antecipado','Cartão como garantia','Paga no check-in','Outro']}]}];
+ const ac=step('acessos');
+ const sy={t:'Sistema de gestão e motor de reservas',f:[
+  {k:'pms_nome',l:'Nome do sistema',t:'text',s:1,ph:'Omnibees, HQBeds, Cloudbeds…'},
+  {k:'pms_login',l:'Login',t:'text',s:1},
+  {k:'pms_senha',l:'Senha',t:'password',s:1},
+  {k:'hostelworld',l:'Hostelworld ou outra plataforma: login',t:'text',s:1,full:1,show:()=>H}]};
+ ac.cards.splice(ac.cards.indexOf(card(ac,'WhatsApp, site e pagamentos')),0,sy);
+ const di=card(ac,'Dentro do imóvel');if(di){di.t='Wi-fi e equipamentos';di.f=di.f.filter(f=>!f.k.startsWith('fechadura'))}
+ const ab=card(ac,'Airbnb');if(ab)ab.note='Se a hospedagem tem vários anúncios no Airbnb, convide a Facilite como coanfitriã em todos.';
+ const mc=step('marca');mc.p='Com isso criamos o site e preparamos a visita de fotos e vídeos.';
+ const ht=card(mc,'Identidade');if(ht)ht.f=ht.f.map(f=>f.k==='tem_logo'?{...f,l:H?'O hostel já tem logomarca?':'A hospedagem já tem logomarca?'}:f.k==='historia'?{...f,l:H?'A história do hostel':'A história da hospedagem'}:f);
+ const ft=card(mc,'Fotos e vídeos');if(ft)ft.f=ft.f.map(f=>f.k==='visita'?{...f,h:'Os quartos fotografados precisam estar livres e arrumados'}:f);
+ const fim=step('aceite'),au=card(fim,'Autorização');
+ if(au)au.f=au.f.map(f=>f.k==='aceite_dados'?{...f,o:['Declaro que as informações são verdadeiras e que tenho direito de responder por esta hospedagem e por estas contas.']}:f.k==='aceite_lgpd'?{...f,o:['Autorizo a Facilite a usar estes dados e acessos somente para prestar os serviços contratados e preparar o contrato, conforme a Lei Geral de Proteção de Dados.']}:f);
+ const pa=card(fim,'Seu acesso ao painel');if(pa)pa.note='Com este e-mail e esta senha você entra no painel da Facilite e acompanha as reservas, a agenda e as conversas da sua hospedagem.';
+}
 function blocked(t,m){$('.bar').style.display='none';$('.foot').style.display='none';$('#main').innerHTML=`<section class="done"><div class="ok" style="background:var(--sand)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>${esc(t)}</h2><p>${esc(m)}</p></section>`}
 async function start(){
  if(!TOKEN)return blocked('Este briefing é exclusivo','Use o link que a Facilite enviou para você no WhatsApp.');
  $('#main').innerHTML='<p style="color:var(--mute)">Abrindo o seu briefing…</p>';$('.foot').style.display='none';
  try{const r=await apiFetch('/api/public/briefing?c='+encodeURIComponent(TOKEN),{cache:'no-store'});const j=await r.json().catch(()=>({}));
   if(!r.ok)return blocked(j.titulo||'Link indisponível',j.error||'Fale com a Facilite pelo WhatsApp para receber um novo link.');
-  REF=j.cliente||'';UN=Math.min(10,Math.max(1,+j.unidades||1));if(UN>1)adaptMulti(UN);KEY=KEY0+':'+TOKEN;loadDraft();
+  REF=j.cliente||'';UN=Math.min(10,Math.max(1,+j.unidades||1));if(UN>1)adaptMulti(UN);
+  const TP=j.tipo||new URLSearchParams(location.search).get('t');if(UN===1&&['pousada','hostel'].includes(TP)){adaptHotel(TP);const h1=document.querySelector('h1');if(h1)h1.textContent=TP==='hostel'?'Vamos começar a cuidar do seu hostel':'Vamos começar a cuidar da sua hospedagem'}KEY=KEY0+':'+TOKEN;loadDraft();
   PED=j.pedido||null;if(j.prefill&&!sent){for(const[k,v]of Object.entries(j.prefill))if(v&&!has(D[k]))D[k]=v}
-  if(PED){STEPS[0].h='Confira os seus dados';STEPS[0].p='Já trouxemos o que você informou na contratação. Complete o que faltar.';const ip=document.querySelector('header p, .hero p, h1+p');if(ip)ip.textContent='Este briefing reúne tudo que precisamos para colocar o seu plano ('+PED.plano+') para rodar: como é o imóvel, seus preços e os acessos às plataformas. Os seus dados da contratação já vêm preenchidos. Ao final você cria a senha do seu painel.'}
+  if(PED){STEPS[0].h='Confira os seus dados';STEPS[0].p='Já trouxemos o que você informou na contratação. Complete o que faltar.';const ip=document.querySelector('header p, .hero p, h1+p');if(ip)ip.textContent='Este briefing reúne tudo que precisamos para colocar o seu plano ('+PED.plano+') para rodar: como é '+(TP==='hostel'?'o hostel':TP==='pousada'?'a hospedagem':'o imóvel')+', seus preços e os acessos às plataformas. Os seus dados da contratação já vêm preenchidos. Ao final você cria a senha do seu painel.'}
  }catch(e){return blocked('Sem conexão','Confira a internet e abra o link de novo. O que você já preencheu continua salvo neste aparelho.')}
  render();
  if(Object.keys(D).length&&!sent)$('#saved').textContent=PED?'Já preenchemos o que você informou na contratação':'Continuando de onde você parou';
