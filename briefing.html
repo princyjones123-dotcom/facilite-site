@@ -586,6 +586,38 @@ function adaptHotel(tp){
  if(au)au.f=au.f.map(f=>f.k==='aceite_dados'?{...f,o:['Declaro que as informações são verdadeiras e que tenho direito de responder por esta hospedagem e por estas contas.']}:f.k==='aceite_lgpd'?{...f,o:['Autorizo a Facilite a usar estes dados e acessos somente para prestar os serviços contratados e preparar o contrato, conforme a Lei Geral de Proteção de Dados.']}:f);
  const pa=card(fim,'Seu acesso ao painel');if(pa)pa.note='Com este e-mail e esta senha você entra no painel da Facilite e acompanha as reservas, a agenda e as conversas da sua hospedagem.';
 }
+/* ---------- só o sistema ----------
+   Link gerado no painel como "Só o sistema": a pessoa contrata o sistema da Facilite e opera a própria hospedagem.
+   Nada de senhas de plataformas: só o necessário para montar o sistema, o site e o robô. O login entra como Admin. */
+function adaptSistema(tp){
+ const step=id=>STEPS.find(s=>s.id===id),card=(s,t)=>s.cards.find(c=>c.t===t),fora=id=>{const i=STEPS.findIndex(s=>s.id===id);if(i>=0)STEPS.splice(i,1)};
+ fora('acessos');fora('objetivos');fora('hoje');
+ const vc=step('voce');vc.h='Quem contrata o sistema';vc.p='Usamos estes dados só para o contrato do sistema e para criar o seu acesso. Se a hospedagem estiver no nome de uma empresa, marque pessoa jurídica.';
+ const er=card(vc,'Endereço residencial');if(er)er.t='Endereço para o contrato';
+ const H=tp==='hostel',canais=H?['Hostelworld','Booking.com','Airbnb','Expedia / Decolar','Site próprio','Instagram','WhatsApp / indicação','Agências','Outro']:['Airbnb','Booking.com','Expedia / Decolar','Site próprio','Instagram','WhatsApp / indicação','Outro'];
+ STEPS.splice(STEPS.indexOf(step('imovel'))+1,0,{id:'canais',n:'Onde vende',h:'Onde você vende hoje',p:'O sistema puxa as reservas das plataformas pelos links de calendário (iCal), sem nenhuma senha. Se não souber onde achar os links, deixe em branco: fazemos juntos na reunião de início.',cards:[
+  {t:'Plataformas',f:[
+   {k:'canais',l:'Onde a hospedagem vende hoje',t:'checks',full:1,o:canais},
+   {k:'ical_airbnb',l:'Link do calendário do Airbnb (exportar calendário)',t:'url',full:1,ph:'https://www.airbnb.com.br/calendar/ical/…'},
+   {k:'ical_booking',l:'Link do calendário do Booking (sincronizar calendários)',t:'url',full:1,ph:'https://ical.booking.com/…'},
+   {k:'ical_outros',l:H?'Hostelworld e outras plataformas: links de calendário ou observações':'Outras plataformas: links de calendário ou observações',t:'textarea',full:1},
+   {k:'sistema_atual',l:'Usa algum sistema de gestão ou planilha hoje?',t:'text',full:1,ph:H?'Ex.: HQBeds, Cloudbeds, planilha, caderno, nenhum':'Ex.: planilha, caderno, nenhum'},
+   {k:'reservas_futuras',l:'Reservas já confirmadas para colocar no sistema',t:'textarea',full:1,ph:'Datas, hóspede, '+(H?'quarto ou cama, ':'')+'valor e por onde reservou. Pode também mandar uma planilha no WhatsApp.'},
+   {k:'dores',l:'O que mais dá trabalho hoje na gestão',t:'textarea',full:1}]}]});
+ const pr=step('precos');pr.p=(H?'Preencha a tabela com a cama em dormitório, que é a mais vendida. ':'')+'Estes valores entram no sistema e no site. Depois você muda quando quiser, direto no painel.';
+ const tx=card(pr,'Taxas e regras de preço');if(tx)tx.f=tx.f.filter(f=>f.k!=='autonomia');
+ const op=step('operacao');
+ if(!H&&tp!=='pousada'){op.n='Equipe';op.h='Sua equipe no sistema';op.p='Cadastramos a sua equipe no painel: quem faz a faxina recebe aviso a cada saída de hóspede, e as despesas ficam organizadas no financeiro.';
+  op.cards=op.cards.filter(c=>c.t!=='Compras e contas').map(c=>c.t==='Limpeza e enxoval'?{...c,f:c.f.filter(f=>f.k!=='faxina_pag')}:c)}
+ const mc=step('marca');mc.p='Com isso montamos o seu site com reservas e a aparência do seu painel.';
+ const ft=card(mc,'Fotos e vídeos');if(ft)ft.f=ft.f.filter(f=>f.k==='link_fotos');
+ const fim=step('aceite');fim.p='Depois do envio, a Facilite monta o seu sistema e te chama no WhatsApp para a reunião de início.';
+ const au=card(fim,'Autorização');if(au)au.f=au.f.map(f=>f.k==='aceite_dados'?{...f,o:['Declaro que as informações são verdadeiras e que respondo por esta hospedagem.']}:f.k==='aceite_lgpd'?{...f,o:['Autorizo a Facilite a usar estes dados somente para montar e operar o meu sistema e preparar o contrato, conforme a Lei Geral de Proteção de Dados.']}:f);
+ const pa=card(fim,'Seu acesso ao painel');if(pa)pa.note='Com este e-mail e esta senha você entra no seu sistema e controla reservas, agenda, financeiro, preços e equipe da sua hospedagem.';
+ const h1=document.querySelector('h1');if(h1)h1.textContent=H?'Vamos montar o sistema do seu hostel':tp==='pousada'?'Vamos montar o sistema da sua hospedagem':'Vamos montar o seu sistema';
+ document.querySelectorAll('.meta span').forEach(e=>{if(/20 minutos/.test(e.textContent))e.textContent='Cerca de 10 minutos';if(/criptografia/.test(e.textContent))e.textContent='Nenhuma senha de plataforma'});
+ const ip=document.querySelector('header p, .hero p, h1+p');if(ip)ip.textContent='Este briefing reúne só o que precisamos para montar o seu sistema da Facilite: seus dados para o contrato, como é a hospedagem, onde você vende, seus preços e sua equipe. Não pedimos nenhuma senha de plataforma. Ao final você cria o seu login do painel.';
+}
 function blocked(t,m){$('.bar').style.display='none';$('.foot').style.display='none';$('#main').innerHTML=`<section class="done"><div class="ok" style="background:var(--sand)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>${esc(t)}</h2><p>${esc(m)}</p></section>`}
 async function start(){
  if(!TOKEN)return blocked('Este briefing é exclusivo','Use o link que a Facilite enviou para você no WhatsApp.');
@@ -593,7 +625,7 @@ async function start(){
  try{const r=await apiFetch('/api/public/briefing?c='+encodeURIComponent(TOKEN),{cache:'no-store'});const j=await r.json().catch(()=>({}));
   if(!r.ok)return blocked(j.titulo||'Link indisponível',j.error||'Fale com a Facilite pelo WhatsApp para receber um novo link.');
   REF=j.cliente||'';UN=Math.min(10,Math.max(1,+j.unidades||1));if(UN>1)adaptMulti(UN);
-  const TP=j.tipo||new URLSearchParams(location.search).get('t');if(UN===1&&['pousada','hostel'].includes(TP)){adaptHotel(TP);const h1=document.querySelector('h1');if(h1)h1.textContent=TP==='hostel'?'Vamos começar a cuidar do seu hostel':'Vamos começar a cuidar da sua hospedagem'}KEY=KEY0+':'+TOKEN;loadDraft();
+  const TP=j.tipo||new URLSearchParams(location.search).get('t');if(UN===1&&['pousada','hostel'].includes(TP)){adaptHotel(TP);const h1=document.querySelector('h1');if(h1)h1.textContent=TP==='hostel'?'Vamos começar a cuidar do seu hostel':'Vamos começar a cuidar da sua hospedagem'}if(j.modo==='sistema')adaptSistema(TP);KEY=KEY0+':'+TOKEN;loadDraft();
   PED=j.pedido||null;if(j.prefill&&!sent){for(const[k,v]of Object.entries(j.prefill))if(v&&!has(D[k]))D[k]=v}
   if(PED){STEPS[0].h='Confira os seus dados';STEPS[0].p='Já trouxemos o que você informou na contratação. Complete o que faltar.';const ip=document.querySelector('header p, .hero p, h1+p');if(ip)ip.textContent='Este briefing reúne tudo que precisamos para colocar o seu plano ('+PED.plano+') para rodar: como é '+(TP==='hostel'?'o hostel':TP==='pousada'?'a hospedagem':'o imóvel')+', seus preços e os acessos às plataformas. Os seus dados da contratação já vêm preenchidos. Ao final você cria a senha do seu painel.'}
  }catch(e){return blocked('Sem conexão','Confira a internet e abra o link de novo. O que você já preencheu continua salvo neste aparelho.')}
