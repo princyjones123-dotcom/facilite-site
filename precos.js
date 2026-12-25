@@ -1,6 +1,9 @@
 /* Tabela de preços dos produtos digitais da Facilite (valores em centavos).
    A MESMA tabela e a MESMA conta ficam no sistema (painel, worker.js): o sistema refaz a conta
    e é ele que vale na cobrança. Mudou um preço aqui? Mude lá também. */
+/* Dados de quem vende, para o contrato e o rodapé (Decreto 7.962/2013). Enquanto estiver vazio, nada aparece.
+   Ex.: { razao: 'Nome ou razão social', doc: 'CNPJ 00.000.000/0001-00', endereco: 'Rua, número, bairro, Itacaré/BA', email: 'contato@…' } */
+const FAC_EMPRESA = { razao: '', doc: '', endereco: '', email: '' };
 const FAC_PRECOS = {
   versao: '2026-12-22',
   prazos: {

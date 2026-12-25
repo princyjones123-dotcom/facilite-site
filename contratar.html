@@ -86,8 +86,30 @@ select.inp option{background:#0f2d36}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0f2d36;border:1px solid var(--line);padding:12px 18px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .hide{display:none!important}
-@media(max-width:880px){.grid{grid-template-columns:1fr}.sum{position:static;order:-1}.bar div{font-size:0}.bar div.on{font-size:12px}}
-@media(max-width:560px){.f{grid-template-columns:1fr}.step2{flex-wrap:wrap}.step2 .t{flex:1 1 calc(100% - 52px)}.step2 .btn{width:100%}}
+.pe{max-width:1080px;margin:-40px auto 0;padding:0 max(5vw,18px) 36px;color:var(--mute);font-size:13px;text-align:center}.pe:empty{display:none}
+.px{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pxc{position:relative;display:block;text-align:left;padding:22px 18px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .2s,background .2s}
+.pxc:hover{border-color:rgba(185,155,112,.6)}.pxc.on{border-color:var(--sand);background:rgba(185,155,112,.12);box-shadow:0 0 0 1px var(--sand) inset}
+.pxc .tg{position:absolute;top:-11px;left:16px;font-size:11.5px;font-weight:800;color:#0b2129;background:var(--turq);padding:3px 10px;border-radius:99px}
+.pxc b{display:block;font:700 15px Montserrat,sans-serif;color:var(--sandl)}
+.pxc strong{display:block;font:800 27px/1.15 Montserrat,sans-serif;letter-spacing:-.02em;margin:4px 0 10px;color:#fff}.pxc strong small{font:600 13.5px Manrope,system-ui,sans-serif;letter-spacing:0;color:var(--mute)}
+.pxc i{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:#d0dedc;padding:3px 0 3px 20px;position:relative}
+.pxc i::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:5px;border-left:2px solid var(--turq);border-bottom:2px solid var(--turq);transform:rotate(-45deg)}
+.lk{border:0;background:none;padding:4px 0;color:var(--sandl);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:600 14px Manrope,system-ui,sans-serif}
+.cfw{padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.16)}
+.cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cf .full{grid-column:1/-1}
+.mpf{height:50px;min-height:50px;padding:0 14px;overflow:hidden}.mpf,.mpf iframe{color-scheme:light}.mpf iframe{width:100%!important;height:100%!important;border:0;background:transparent}.mpf.foco{border-color:var(--sand)}
+.erro{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,157,138,.12);border:1px solid rgba(255,157,138,.5);color:#ffd2c8;font-size:14.5px}
+.aviso{margin-top:14px;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.18)}.aviso p{margin:6px 0 12px;color:var(--mute);font-size:14px}.aviso .btn{width:auto}
+.seg2{display:flex;gap:8px;align-items:flex-start}.seg2 svg{flex:none;margin-top:2px;color:var(--turq)}
+.volta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;border-radius:18px;border:1px solid var(--sand);background:rgba(185,155,112,.12);font-size:15px}.volta span{flex:1 1 260px}.volta .btn{width:auto;min-height:44px;font-size:15px;padding:0 20px}
+.sh{display:none}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:14px}.sum{position:static;order:-1;padding:0}.sum>h3{display:none}
+ .sh{display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;border:0;background:none;text-align:left;cursor:pointer}.sh span:first-child{flex:1}.sh b{display:block;font:700 15px Montserrat,sans-serif}.sh small{display:block;font-size:12.5px;color:var(--mute)}.sh .v{text-align:right}.sh .v b{font-size:18px}
+ .sh i{width:9px;height:9px;border-right:2px solid var(--sand);border-bottom:2px solid var(--sand);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.sum.ab .sh i{transform:rotate(-135deg) translate(-2px,-2px)}
+ .sd{display:none;padding:4px 18px 16px;border-top:1px solid var(--line)}.sum.ab .sd{display:block}.sd .ln:first-child{display:none}
+ .bar{margin-bottom:18px}.bar div{font-size:0}.bar div.at{font-size:12.5px;white-space:nowrap}}
+@media(max-width:560px){#pac{display:grid;grid-template-columns:1fr 1fr}#hs{display:grid;grid-template-columns:repeat(3,1fr)}#tp button{padding:10px 6px;font-size:13.5px}.px{grid-template-columns:1fr}.cfw{padding:16px 14px}.cf{gap:12px}#cfNome,#cfDoc{min-width:0}.cf>div:nth-child(4),.cf>div:nth-child(5){grid-column:1/-1}.f{grid-template-columns:1fr}.step2{flex-wrap:wrap}.step2 .t{flex:1 1 calc(100% - 52px)}.step2 .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -99,12 +121,15 @@ select.inp option{background:#0f2d36}
   <aside class="card sum" id="sum"></aside>
  </div>
 </div>
+<footer class="pe" id="vende"></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="precos.js"></script>
+<script src="precos.js?v=25"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const P=FAC_PRECOS,ZAP='5531995417508',TERMOS_V='2026-12-20';
+const P=FAC_PRECOS,ZAP='5531995417508',TERMOS_V='2026-12-25';
+const EMP=typeof FAC_EMPRESA==='object'&&FAC_EMPRESA.razao?FAC_EMPRESA:null; // dados de quem vende (precos.js)
+if(EMP)document.getElementById('vende').textContent=['Facilite ADM',EMP.razao,EMP.doc,EMP.endereco,EMP.email].filter(Boolean).join(' · ');
 const R=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dig=v=>String(v||'').replace(/\D/g,'');
@@ -119,7 +144,7 @@ const MASK={cpf:v=>{v=dig(v).slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2')
 
 /* ---------- estado ---------- */
 const q=new URLSearchParams(location.search);
-const S={step:0,sel:{prazo:12,imoveis:1,mesmoLugar:false,forma:'cartao',extras:[]},cl:{tipo:'pf',uf:'',uf_imovel:''},aceite:{ok:false,nome:''},ped:null,online:true};
+const S={step:0,sel:{prazo:12,imoveis:1,mesmoLugar:false,forma:'cartao',extras:[]},cl:{tipo:'pf',uf:'',uf_imovel:''},aceite:{ok:false,nome:''},ped:null,mp:'',trocar:false}; // mp: chave pública do Mercado Pago (abre o formulário do cartão)
 const KEY='fac-contratar-v1';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.cl)Object.assign(S.cl,s.cl)}catch(e){}
 if(q.get('pacote')&&P.pacotes[q.get('pacote')])S.sel.pacote=q.get('pacote');
@@ -135,22 +160,25 @@ if(q.get('extras'))S.sel.extras=q.get('extras').split(',').filter(k=>P.extras[k]
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cl:S.cl}))}catch(e){}};
 const calc=()=>facCalc(S.sel);
 
+const NP={1:'Mensal, sem fidelidade',6:'6 meses',12:'Anual (12 meses)'};
+
 /* ---------- resumo ao lado ---------- */
 function renderSum(){
- const c=calc();const pac=c.pacote&&P.pacotes[c.pacote];
+ const c=S.ped&&S.ped.calc?S.ped.calc:calc();const pac=c.pacote&&P.pacotes[c.pacote];
  const un=c.tipo&&c.tipo!=='casa'?`${c.tipoNome} · ${HSP[c.hospedes]||c.hospedes} hóspedes/dia`:c.imoveis>1?`${c.imoveis} ${c.mesmoLugar?'acomodações no mesmo lugar':'imóveis'}`:'1 imóvel';
- let h=`<h3>Resumo</h3><div class="ln"><span><b>${esc(c.nome)}</b></span><span></span></div>`;
+ let h=`<h3>Resumo</h3><button type="button" class="sh" id="sh" aria-expanded="${$('#sum').classList.contains('ab')}"><span><b>${esc(c.nome)}</b><small>${NP[c.prazo]}</small><small>${R(c.mensal)}/mês</small></span><span class="v"><small>Hoje</small><b>${R(c.hoje)}</b></span><i></i></button><div class="sd"><div class="ln"><span><b>${esc(c.nome)}</b></span><span></span></div>`;
  h+=`<div class="ln sm"><span>${c.servicos.map(k=>esc(P.servicos[k].nome)).join(' · ')}</span><span></span></div>`;
- h+=`<div class="ln"><span>Prazo</span><span>${c.prazoNome}</span></div><div class="ln"><span>${c.tipo&&c.tipo!=='casa'?'Hospedagem':'Imóveis'}</span><span>${un}</span></div>`;
+ h+=`<div class="ln"><span>Plano</span><span>${NP[c.prazo]}</span></div><div class="ln"><span>${c.tipo&&c.tipo!=='casa'?'Hospedagem':'Imóveis'}</span><span>${un}</span></div>`;
  h+=`<div class="ln rec"><span>Mensalidade</span><span>${R(c.mensal)}/mês</span></div>`;
  h+=`<div class="ln"><span>Implantação</span><span>${c.implantacao?R(c.implantacao):c.implCheia?'grátis':'—'}</span></div>`;
  for(const e of c.extras)h+=`<div class="ln sm"><span>${esc(e.nome)}${e.qtd>1?' ×'+e.qtd:''}</span><span>${e.incluso?'incluso':R(e.valor)}</span></div>`;
  if(c.forma==='pix_avista')h+=`<div class="ln"><span>${c.meses} mensalidades no Pix (−5%)</span><span>${R(c.periodo)}</span></div>`;
  h+=`<div class="ln tot"><span>Hoje</span><span>${R(c.hoje)}</span></div>`;
- h+=`<p class="note">${c.forma==='pix_avista'?`Período de ${c.meses} meses pago de uma vez.`:c.prazo===1?`Depois, ${R(c.mensal)} por mês. Sem fidelidade.`:`Depois, ${R(c.mensal)} por mês até completar ${c.meses} meses.`} A verba dos anúncios é paga por você direto ao Instagram e ao Google.</p>`;
- $('#sum').innerHTML=h;
+ h+=`<p class="note">${c.forma==='pix_avista'?`Período de ${c.meses} meses pago de uma vez.`:c.prazo===1?`Depois, ${R(c.mensal)} por mês. Sem fidelidade.`:`Depois, mais ${c.meses-1} de ${R(c.mensal)}, uma por mês.`} A verba dos anúncios é paga por você direto ao Instagram e ao Google.</p>`;
+ $('#sum').innerHTML=h+'</div>';
+ $('#sh').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#sum').classList.toggle('ab'));
 }
-function setStep(n){S.step=n;$$('#bar div').forEach((d,i)=>d.classList.toggle('on',i<=n));render();scrollTo({top:0,behavior:'smooth'})}
+function setStep(n){S.step=n;if(n>0&&$('.volta'))$('.volta').remove();$$('#bar div').forEach((d,i)=>{d.classList.toggle('on',i<=n);d.classList.toggle('at',i===n)});render();scrollTo({top:0,behavior:'smooth'})}
 
 /* ---------- passo 1: plano ---------- */
 function stepPlano(){
@@ -159,11 +187,11 @@ function stepPlano(){
  const custom=!S.sel.pacote?`<h3>Serviços mensais</h3>${Object.entries(P.servicos).map(([k,s])=>`<label class="chk"><input type="checkbox" data-sv="${k}"${(S.sel.servicos||[]).includes(k)?' checked':''}><span>${s.nome}</span><em>${R(s.mensal)}/mês${FX()>1?` <small>×${String(FX()).replace('.',',')}</small>`:''}</em></label>`).join('')}${c.erros.length?`<p class="note" style="color:var(--bad)">${esc(c.erros[0])}</p>`:''}`:'';
  const inc=S.sel.pacote?P.pacotes[S.sel.pacote].extras:[];
  const ex=['fotos','video','fotovideo','otimizacao','anuncio','identidade','consultoria_online','consultoria','kit','estudo'].filter(k=>!inc.includes(k)).map(k=>{const e=P.extras[k];return `<label class="chk"><input type="checkbox" data-ex="${k}"${S.sel.extras.includes(k)?' checked':''}><span>${e.nome}${e.porImovel&&FX()===1?'<small>por imóvel</small>':''}</span><em>${R(Math.round(e.valor*FX()/100)*100)}</em></label>`}).join('');
- return `<section class="card"><h2>Confira o seu plano</h2><p class="sub">Você pode trocar o pacote, o prazo e o tamanho da hospedagem aqui mesmo. O resumo ao lado muda na hora.</p>
+ return `<section class="card"><h2>Confira o seu plano</h2><p class="sub">Escolha o pacote e como quer pagar: por ano ou por mês. O resumo muda na hora.</p>
   <h3>Hospedagem</h3><div class="seg" id="tp">${Object.entries(P.tipos).map(([k,n])=>`<button type="button" data-t="${k}" class="${(S.sel.tipo||'casa')===k?'on':''}">${n.replace('Casa, chalé ou apartamento','Casa, chalé ou apê')}</button>`).join('')}</div>
   ${S.sel.tipo&&S.sel.tipo!=='casa'?`<h3>Hóspedes por dia, no máximo</h3><div class="seg" id="hs">${[15,30,60,100,101].map(h=>`<button type="button" data-h="${h}" class="${S.sel.hospedes===h?'on':''}">${HSP[h][0].toUpperCase()+HSP[h].slice(1)}</button>`).join('')}</div>${S.sel.hospedes>100?`<p class="note">Para mais de 100 hóspedes por dia, a gente monta uma proposta: <a href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Tenho uma hospedagem com mais de 100 hóspedes por dia e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>`:''}`:''}
   <h3>Pacote</h3><div class="seg" id="pac">${pacs}</div>${custom}
-  <h3>Prazo</h3><div class="seg" id="prz"><button type="button" data-p="1" class="${S.sel.prazo===1?'on':''}">Mensal<small>sem fidelidade</small></button><button type="button" data-p="6" class="${S.sel.prazo===6?'on':''}">6 meses<small>10% off</small></button><button type="button" data-p="12" class="${S.sel.prazo===12?'on':''}">12 meses<small>20% off · sem implantação</small></button></div>
+  ${c.erros.length?'':precoHTML()}
   ${S.sel.tipo&&S.sel.tipo!=='casa'?'':`<h3>Quantos imóveis</h3><div class="seg" id="qtd">${[1,2,3,4,5].map(n=>`<button type="button" data-q="${n}" class="${S.sel.imoveis===n?'on':''}">${n}</button>`).join('')}</div>
   ${S.sel.imoveis>1?`<label class="chk" style="margin-top:8px"><input type="checkbox" id="mesmo"${S.sel.mesmoLugar?' checked':''}><span>Ficam no mesmo lugar e usam um site só<small>Lofts, chalés ou suítes no mesmo terreno: cada acomodação a mais soma 15%. Em endereços diferentes, o 2º e o 3º imóvel têm 20% de desconto e o 4º e o 5º, 30%.</small></span></label>`:''}
   <p class="note">Tem 6 imóveis ou mais? <a href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Tenho 6 ou mais imóveis e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">Fale com a gente</a>.</p>`}
@@ -171,9 +199,22 @@ function stepPlano(){
   <h3>Quer somar algum serviço de uma vez só?</h3>${ex}
   <div class="nav2"><button class="btn" id="go1">Continuar para os seus dados</button></div></section>`;
 }
+// anual ou mensal: as duas escolhas principais, com o preço do pacote escolhido; 6 meses fica como terceira opção
+function precoHTML(){
+ const de=p=>facCalc({...S.sel,prazo:p,forma:'cartao'}),a=de(12),m=de(1),s=de(6),av=facCalc({...S.sel,prazo:12,forma:'pix_avista'}),z=S.sel.prazo;
+ const eco=(m.mensal-a.mensal)*12+m.implantacao-a.implantacao,nc=c=>c.implantacao+c.extrasTotal;
+ const cd=(p,tg,t,c,L)=>`<button type="button" class="pxc${z===p?' on':''}" data-p="${p}" role="radio" aria-checked="${z===p}">${tg?`<span class="tg">${tg}</span>`:''}<b>${t}</b><strong>${R(c.mensal)} <small>por mês</small></strong>${L.filter(Boolean).map(x=>`<i>${x}</i>`).join('')}</button>`;
+ return `<h3>Anual ou mensal?</h3><div class="px" id="prz" role="radiogroup" aria-label="Anual ou mensal">
+  ${cd(12,eco>0?`${R(eco).replace(',00','')} a menos no 1º ano`:'','Plano anual',a,['12 cobranças no cartão, uma por mês, sem prender o limite do valor total',a.implCheia?`Implantação grátis (no mensal, ${R(m.implantacao).replace(',00','')})`:'',`Ou tudo de uma vez no Pix, com mais 5% off: ${R(av.periodo).replace(',00','')}`,'Contrato de 12 meses'])}
+  ${cd(1,'','Plano mensal',m,['Cobrado todo mês no cartão ou no Pix',m.implantacao?`Implantação de ${R(m.implantacao).replace(',00','')}, uma vez só, em até 12x no cartão`:'','Sem fidelidade: cancele quando quiser, avisando 30 dias antes'])}
+  ${z===6?cd(6,'','6 meses',s,['6 cobranças no cartão, uma por mês',s.implantacao?`Implantação pela metade: ${R(s.implantacao).replace(',00','')}`:'','Contrato de 6 meses']):''}</div>
+  ${z===6?'':`<p class="note"><button type="button" class="lk" id="p6">Prefiro 6 meses</button> · ${R(s.mensal)} por mês${s.implantacao?', com a implantação pela metade':''}</p>`}`;
+}
 function bindPlano(){
  $('#pac').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pac){S.sel.pacote=b.dataset.pac;delete S.sel.servicos}else{S.sel.servicos=S.sel.pacote?P.pacotes[S.sel.pacote].servicos.slice():['site','robo'];delete S.sel.pacote}render()};
- $('#prz').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.prazo=+b.dataset.p;if(S.sel.prazo===1&&S.sel.forma==='pix_avista')S.sel.forma='pix_mensal';render()};
+ const przo=p=>{S.sel.prazo=p;if(p===1&&S.sel.forma==='pix_avista')S.sel.forma='pix_mensal';render()};
+ if($('#prz'))$('#prz').onclick=e=>{const b=e.target.closest('[data-p]');if(b)przo(+b.dataset.p)};
+ if($('#p6'))$('#p6').onclick=()=>przo(6);
  $('#tp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='casa'){delete S.sel.tipo;delete S.sel.hospedes}else{S.sel.tipo=t;S.sel.hospedes=S.sel.hospedes||15;S.sel.imoveis=1;S.sel.mesmoLugar=false}render()};
  if($('#hs'))$('#hs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.hospedes=+b.dataset.h;render()};
  if($('#qtd'))$('#qtd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sel.imoveis=+b.dataset.q;if(S.sel.imoveis<2)S.sel.mesmoLugar=false;render()};
@@ -234,11 +275,12 @@ function termosHTML(){
  const quem=cl.tipo==='pj'?`${esc(cl.razao)}, CNPJ ${esc(cl.cnpj)}, neste ato representada por ${esc(cl.nome)}, CPF ${esc(cl.cpf)}`:`${esc(cl.nome)}, CPF ${esc(cl.cpf)}`;
  const end=esc([cl.rua,cl.numero,cl.complemento,cl.bairro,[cl.cidade,cl.uf].filter(Boolean).join('/')].filter(Boolean).join(', '));
  const serv=c.servicos.map(k=>P.servicos[k].nome).join('; ')+(c.extras.length?'; e, uma única vez: '+c.extras.map(e=>e.nome+(e.qtd>1?' ('+e.qtd+' imóveis)':'')).join('; '):'');
- const forma=c.forma==='cartao'?'cartão de crédito, em assinatura com cobrança mensal automática':c.forma==='pix_mensal'?'Pix, com uma cobrança por mês enviada pela FACILITE':'Pix, pagando o período inteiro de uma vez';
- return `<h4>1. Partes</h4><p><b>CONTRATANTE:</b> ${quem}, com endereço em ${end}, e-mail ${esc(cl.email)}, WhatsApp ${esc(cl.whatsapp)}.</p><p><b>CONTRATADA:</b> FACILITE ADM, prestadora de serviços digitais para imóveis de temporada, com base em Itacaré/BA, WhatsApp (31) 99541-7508 ("FACILITE").</p>
+ // o texto vale para as três formas de pagamento, porque a escolha é feita na etapa seguinte
+ const av=c.prazo>1?facCalc({...S.sel,forma:'pix_avista'}).periodo:0;
+ return `<h4>1. Partes</h4><p><b>CONTRATANTE:</b> ${quem}, com endereço em ${end}, e-mail ${esc(cl.email)}, WhatsApp ${esc(cl.whatsapp)}.</p><p><b>CONTRATADA:</b> FACILITE ADM${EMP?` (${esc(EMP.razao)}, ${esc(EMP.doc)}, ${esc(EMP.endereco)})`:''}, prestadora de serviços digitais para imóveis de temporada, com base em Itacaré/BA, WhatsApp (31) 99541-7508 ("FACILITE").</p>
  <h4>2. Objeto</h4><p>Prestação, pela FACILITE, dos serviços digitais do ${esc(c.nome)}${pac?'':' (plano personalizado)'} para ${c.tipo&&c.tipo!=='casa'?`a hospedagem da CONTRATANTE (${esc(c.tipoNome).toLowerCase()}, com até ${c.faixaAte} hóspedes por dia)`:`${c.imoveis} ${c.imoveis>1?(c.mesmoLugar?'acomodações no mesmo lugar':'imóveis'):'imóvel'} da CONTRATANTE`}: ${esc(serv)}, conforme descrito na página de serviços da FACILITE na data deste aceite. Não fazem parte deste contrato o atendimento presencial de hóspedes, check-in, faxina, manutenção e a administração completa do imóvel.</p>
  <h4>3. Prazo e implantação</h4><p>Prazo: ${c.prazo===1?'mensal, renovado automaticamente a cada mês, sem fidelidade':c.meses+' meses a partir do pagamento, renovado automaticamente por igual período se nenhuma das partes avisar o contrário com 30 dias de antecedência'}. A FACILITE entrega site, sistema, robô e redes prontos em até 7 dias depois de receber o briefing completo e os acessos pedidos. Atrasos causados pela falta de informações ou acessos da CONTRATANTE não contam nesse prazo.</p>
- <h4>4. Valores e pagamento</h4><p>Mensalidade de ${R(c.mensal)}${c.implantacao?`, implantação de ${R(c.implantacao)} (paga uma vez)`:', sem taxa de implantação'}${c.extrasTotal?` e serviços únicos de ${R(c.extrasTotal)}`:''}${c.forma==='pix_avista'?`; período de ${c.meses} meses pago de uma vez no Pix por ${R(c.periodo)}, já com 5% de desconto`:''}. Forma de pagamento: ${forma}. Os serviços começam depois da confirmação do pagamento. Os valores são reajustados uma vez por ano pelo IPCA. Mensalidade em atraso por mais de 10 dias permite à FACILITE suspender os serviços até a regularização.</p>
+ <h4>4. Valores e pagamento</h4><p>Mensalidade de ${R(c.mensal)}${c.implantacao?`, implantação de ${R(c.implantacao)} (paga uma vez)`:', sem taxa de implantação'}${c.extrasTotal?` e serviços únicos de ${R(c.extrasTotal)}`:''}. A 1ª mensalidade${c.implantacao||c.extrasTotal?', junto com os valores pagos uma vez,':''} vence hoje, e as seguintes, no mesmo dia de cada mês. A CONTRATANTE escolhe como pagar na próxima etapa: (a) no cartão de crédito, autorizando a FACILITE a cobrar a mensalidade todo mês no mesmo cartão, de forma automática; (b) no Pix todo mês, com o código disponível no painel e na página do pedido${av?`; ou (c) no Pix à vista, com as ${c.meses} mensalidades de uma vez por ${R(av)}, já com 5% de desconto`:''}. A CONTRATANTE pode trocar o cartão, ou passar do Pix mensal para o cartão, quando quiser e sem mudar os valores. Se o cartão for recusado, a mensalidade do mês pode ser paga no Pix. Os serviços começam depois da confirmação do pagamento. Os valores são reajustados uma vez por ano pelo IPCA. Mensalidade em atraso por mais de 10 dias permite à FACILITE suspender os serviços até a regularização.</p>
  <h4>5. Custos de terceiros</h4><p>A verba dos anúncios (Meta, Google e outras plataformas) é paga pela CONTRATANTE diretamente às plataformas e não está incluída na mensalidade. As tarifas por mensagem cobradas pelo WhatsApp são repassadas pelo custo. Taxas das plataformas de reserva e de meios de pagamento continuam sendo da CONTRATANTE.</p>
  <h4>6. Cancelamento</h4><p>${c.prazo===1?'Depois do teste de 7 dias, a CONTRATANTE pode cancelar a qualquer momento, avisando com 30 dias de antecedência, sem multa.':`Depois do teste de 7 dias, se a CONTRATANTE encerrar antes do fim do prazo, paga multa de 20% das mensalidades que faltam, mais ${c.implantacao?'a parte da implantação que foi descontada':'o valor da implantação que foi isentado'} (${R(c.implCheia-c.implantacao)}).`} <b>Teste de 7 dias:</b> em até 7 dias depois da confirmação do pagamento, a CONTRATANTE pode cancelar sem multa, pelo painel (Meu plano) ou pela página do pedido, e a FACILITE devolve todo o valor pago em até 7 dias úteis, no Pix ou pelo estorno no cartão. Nesse caso a assinatura é cancelada e os serviços, o site e o acesso ao painel são encerrados.</p>
  <h4>7. Site, sistema e conteúdo</h4><p>O site, o painel, o robô e as automações são da FACILITE e funcionam enquanto este contrato estiver ativo; quando ele termina, saem do ar. O domínio registrado em nome da CONTRATANTE, as fotos e os vídeos dos ensaios contratados e o conteúdo publicado nas redes da CONTRATANTE continuam sendo dela.</p>
@@ -261,92 +303,214 @@ function bindContrato(){
 }
 
 /* ---------- passo 4: pagamento ---------- */
-function stepPagar(){
- const c=calc();
- if(S.ped)return stepPedido();
- const op=(f,t,d,tag)=>`<label class="pm${S.sel.forma===f?' on':''}"><input type="radio" name="fm" value="${f}"${S.sel.forma===f?' checked':''}><span><b>${t}${tag?`<span class="tag">${tag}</span>`:''}</b><small>${d}</small></span></label>`;
- const cHoje=facCalc({...S.sel,forma:'cartao'}),pHoje=facCalc({...S.sel,forma:'pix_avista'});
- return `<section class="card"><h2>Como você quer pagar?</h2><p class="sub">O pagamento é feito no ambiente seguro do Mercado Pago. Assim que ele for confirmado, o briefing do seu imóvel abre aqui mesmo. <b style="color:var(--turq)">Você tem 7 dias para testar:</b> se não gostar, cancela pelo painel e recebe tudo de volta.</p>
-  <div class="pay">${op('cartao','Cartão de crédito',`Assinatura mensal de ${R(c.mensal)}: cobrada todo mês no mesmo cartão, sem ocupar o limite do valor total.${cHoje.implantacao+cHoje.extrasTotal?` ${cHoje.implantacao&&cHoje.extrasTotal?'A implantação e os serviços únicos':cHoje.implantacao?'A implantação':'Os serviços únicos'} (${R(cHoje.implantacao+cHoje.extrasTotal)}) ${cHoje.implantacao&&!cHoje.extrasTotal?'é paga':'são pagos'} uma vez, em até 12x no cartão ou no Pix.`:''}`,'mais prático')}
-  ${op('pix_mensal','Pix todo mês',`Hoje você paga ${R(facCalc({...S.sel,forma:'pix_mensal'}).hoje)}. Nos meses seguintes, mandamos o Pix de ${R(c.mensal)} perto do vencimento.`)}
-  ${S.sel.prazo>1?op('pix_avista',`Pix à vista dos ${c.meses} meses`,`Você paga ${R(pHoje.hoje)} hoje e fica livre das mensalidades até o fim do período.`,'mais 5% off'):''}</div>
-  <div class="nav2"><button class="btn ghost" id="b3">Voltar</button><button class="btn" id="go4">Ir para o pagamento</button></div>
-  <p class="note">Ao continuar, o seu pedido é registrado com o contrato aceito por ${esc(S.aceite.nome)}.</p></section>`;
-}
+// Cartão digitado aqui mesmo, em campos do Mercado Pago (o número não passa pela Facilite). O pedido só é criado quando a pessoa toca em pagar.
+const post=(path,body)=>api(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+const dia=s=>s?String(s).slice(0,10).split('-').reverse().join('/'):'';
+const soTexto=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<\/(h4|p)>/g,'\n</$1>');return d.textContent.replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{2,}/g,'\n').trim()};
 async function sha(t){try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+const CAMPOS=['status','pagamento','calc','briefings','teste','teste_ate','reembolso','origem','prox_venc','mensal_no_cartao','mensalidades','contrato'];
+function guardaPed(j){S.ped=S.ped||{id:j.id,k:j.k,briefings:[]};for(const c of CAMPOS)if(c in j)S.ped[c]=j[c];if('mpPublico' in j)S.mp=j.mpPublico;if(j.cliente&&!S.cl.nome)S.cl.nome=j.cliente.nome;if(j.calc)S.sel.forma=j.calc.forma}
+async function criarPedido(){
+ if(S.ped)return;
+ const texto=soTexto(termosHTML());
+ const r=await post('/api/public/pedido',{sel:S.sel,cliente:S.cl,aceite:{ok:true,nome:S.aceite.nome,versao:TERMOS_V,hash:await sha(texto),texto},origem:window.facOrigem?facOrigem():null});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Não foi possível registrar o pedido.');
+ guardaPed(j);try{localStorage.setItem('fac-pedido',JSON.stringify({id:j.id,k:j.k}))}catch(e){}
+ trk('cadastro',{...trkV(j.calc),id:j.id,forma_pagamento:j.calc.forma,como_conheceu:S.cl.como_conheceu||''});
+ history.replaceState(null,'','?pedido='+j.id+'&k='+j.k);
+}
+
+/* formulário do cartão */
+const CF={mp:null,f:{},pm:null,bin:'',emi:'',n:0};
+const sdk=()=>CF.sdk||(CF.sdk=new Promise((ok,no)=>{if(window.MercadoPago)return ok();const s=document.createElement('script');s.src='https://sdk.mercadopago.com/js/v2';s.onload=()=>window.MercadoPago?ok():no(new Error('sdk'));s.onerror=()=>no(new Error('sdk'));setTimeout(()=>no(new Error('sdk')),15000);document.head.appendChild(s)}));
+const cfHTML=(valor,parc)=>`<div class="cf" id="cf">
+  <div class="full"><label class="l" id="lNum">Número do cartão</label><div class="inp mpf" id="cfNum" aria-labelledby="lNum"></div><span class="em">Confira o número do cartão</span></div>
+  <div><label class="l" id="lVal">Validade</label><div class="inp mpf" id="cfVal" aria-labelledby="lVal"></div><span class="em">Confira a validade</span></div>
+  <div><label class="l" id="lCvv">Código (CVV)</label><div class="inp mpf" id="cfCvv" aria-labelledby="lCvv"></div><span class="em">Confira o código</span></div>
+  <div><label class="l" for="cfNome">Nome impresso no cartão</label><input class="inp" id="cfNome" autocomplete="cc-name" autocapitalize="characters"><span class="em">Escreva como está no cartão</span></div>
+  <div><label class="l" for="cfDoc">CPF ou CNPJ do dono do cartão</label><input class="inp" id="cfDoc" inputmode="numeric" value="${esc(S.cl.tipo==='pj'&&S.cl.cnpj?S.cl.cnpj:S.cl.cpf||'')}"><span class="em">Confira o CPF ou CNPJ</span></div>
+  ${parc?`<div class="full"><label class="l" for="cfPar">Parcelas do valor de hoje</label><select class="inp" id="cfPar" data-valor="${valor}"><option value="1">1x de ${R(valor)}</option></select><p class="note" style="margin-top:6px" id="cfTot">As opções de parcelamento aparecem depois do número do cartão.</p></div>`:''}
+ </div>`;
+function cfFechar(){Object.values(CF.f).forEach(f=>{try{f.unmount()}catch(e){}});CF.f={};CF.pm=null;CF.bin='';CF.emi=''}
+async function cfAbrir(){
+ cfFechar();const vez=++CF.n;
+ try{await sdk();if(vez!==CF.n||!$('#cfNum'))return; // a tela mudou enquanto o formulário carregava
+  CF.mp=CF.mp||new MercadoPago(S.mp,{locale:'pt-BR'});
+  const st={color:'#eef4f2',placeholderColor:'#7f9d9c',fontSize:'16px',fontFamily:'Manrope, system-ui, sans-serif'},cria=(t,id,o)=>{const f=CF.mp.fields.create(t,{style:st,...o}).mount(id),el=$('#'+id);f.on('focus',()=>{el.classList.add('foco');el.classList.remove('bad')});f.on('blur',()=>el.classList.remove('foco'));return f};
+  CF.f={num:cria('cardNumber','cfNum',{placeholder:'0000 0000 0000 0000'}),val:cria('expirationDate','cfVal',{placeholder:'MM/AA'}),cvv:cria('securityCode','cfCvv',{placeholder:'3 ou 4 números'})};
+  CF.f.num.on('binChange',e=>cfBin(e&&e.bin));
+  const doc=$('#cfDoc'),m=()=>{doc.value=dig(doc.value).length>11?MASK.cnpj(doc.value):MASK.cpf(doc.value);doc.classList.remove('bad')};m();doc.addEventListener('input',m);
+  $('#cfNome').addEventListener('input',e=>e.target.classList.remove('bad'));
+ }catch(e){CF.sdk=null;cfFechar();const el=$('#cf');if(el)el.outerHTML=`<div class="aviso" id="cf"><b>O formulário do cartão não abriu neste navegador.</b><p>Você pode digitar o cartão na página do Mercado Pago, ou escolher o Pix.</p><button class="btn ghost" type="button" id="cfHosp">Pagar na página do Mercado Pago</button></div>`;const b=$('#cfHosp');if(b)b.onclick=()=>hospedado(b);const g=$('#go4');if(g)g.classList.add('hide')}
+}
+async function cfBin(bin){
+ if(!bin){CF.pm=null;CF.bin='';return}if(bin===CF.bin)return;CF.bin=bin;
+ try{const r=await CF.mp.getPaymentMethods({bin}),L=r.results||[],m=L.find(x=>x.payment_type_id==='credit_card');
+  if(bin!==CF.bin)return;$('#cfNum').classList.toggle('bad',!m&&L.length>0);
+  CF.deb=!m&&L.length>0;
+  if(!m){CF.pm=null;if(CF.deb)toast('Este cartão é de débito. Use um cartão de crédito ou pague no Pix.');return}
+  CF.pm=m;CF.emi=m.issuer&&m.issuer.id?String(m.issuer.id):'';const s=(m.settings||[])[0]||{};
+  try{if(s.card_number)CF.f.num.update({settings:s.card_number});if(s.security_code)CF.f.cvv.update({settings:s.security_code})}catch(e){}
+  const el=$('#cfPar');if(el){const g=await CF.mp.getInstallments({amount:(+el.dataset.valor/100).toFixed(2),bin,paymentTypeId:'credit_card'}),pc=((g||[])[0]||{}).payer_costs||[],v=el.value;if(pc.length&&$('#cfPar')){el.innerHTML=pc.filter(x=>x.installments<=12).map(x=>`<option value="${+x.installments}" data-t="${+x.total_amount||0}">${x.installment_amount?`${+x.installments}x de ${R(Math.round(x.installment_amount*100))}`:esc(x.recommended_message)}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v;
+   const tot=()=>{const o=el.selectedOptions[0],t=Math.round((+o.dataset.t||0)*100),b=+el.dataset.valor;$('#cfTot').textContent=t>b?`Total parcelado: ${R(t)} (${R(t-b)} de acréscimo do cartão).`:'Sem acréscimo.'};el.onchange=tot;tot()}}
+ }catch(e){}
+}
+async function cfTokens(dois){
+ const n=$('#cfNome'),d=$('#cfDoc'),doc=dig(d.value),ruim=[];
+ if(n.value.trim().length<3)ruim.push(n);if(!(doc.length>11?cnpjOk(doc):cpfOk(doc)))ruim.push(d);
+ ruim.forEach(x=>x.classList.add('bad'));
+ const q={cardholderName:n.value.trim(),identificationType:doc.length>11?'CNPJ':'CPF',identificationNumber:doc},gera=()=>CF.mp.fields.createCardToken(q);
+ let a;try{a=await gera()}catch(e){const L=Array.isArray(e)?e:(e&&e.cause)||[],M={cardNumber:'cfNum',expirationDate:'cfVal',expirationMonth:'cfVal',expirationYear:'cfVal',securityCode:'cfCvv',cardholderName:'cfNome',identificationNumber:'cfDoc'};
+  let achou=false;(Array.isArray(L)?L:[]).forEach(x=>{const el=M[x&&x.field]&&$('#'+M[x.field]);if(el){el.classList.add('bad');achou=true}});
+  throw new Error(achou||ruim.length?'Confira os campos marcados do cartão':'Confira os dados do cartão e tente de novo')}
+ if(ruim.length){ruim[0].focus();throw new Error('Confira os campos marcados do cartão')}
+ if(!a||!a.id)throw new Error('Confira os dados do cartão e tente de novo');
+ if(!CF.pm&&a.first_six_digits)await cfBin(a.first_six_digits);
+ if(!CF.pm)throw new Error(CF.deb?'Este cartão é de débito. Use um cartão de crédito ou pague no Pix.':'Não reconhecemos a bandeira. Confira o número do cartão');
+ let b=null;if(dois)try{b=await gera()}catch(e){}
+ return {token:a.id,token2:b&&b.id!==a.id?b.id:'',metodo:CF.pm.id,emissor:CF.emi,parcelas:+(($('#cfPar')||{}).value||1),final:a.last_four_digits||'',dev:window.MP_DEVICE_SESSION_ID||''};
+}
+async function pagarCartao(b){ // pedido novo, pedido em aberto ou cartão das mensalidades
+ const txt=b.textContent;b.disabled=true;b.textContent='Conferindo o cartão…';
+ try{const novo=!S.ped||S.ped.status!=='pago',t=await cfTokens(novo);b.textContent=novo?'Pagando…':'Salvando o cartão…';
+  await criarPedido();if($('#b3'))$('#b3').classList.add('hide');if($('#mpBox'))$('#mpBox').classList.remove('hide');
+  const r=await post('/api/public/pedido/cartao',{id:S.ped.id,k:S.ped.k,...t}),j=await r.json().catch(()=>({}));
+  if(!r.ok){if(j.recusado)trk('cartao_recusado',{});throw new Error(j.error||'Não foi possível pagar agora. Tente de novo.')}
+  guardaPed(j);S.trocar=false;if(j.trocado)toast('Cartão salvo para as próximas mensalidades');poll();setStep(S.ped.status==='pago'?4:3);refresh();
+ }catch(err){erroPag(err.message==='Failed to fetch'?'Sem conexão com o sistema. Confira a internet e tente de novo.':err.message);b.disabled=false;b.textContent=txt;if(S.ped)poll()}
+}
+function erroPag(t){const e=$('#pgErro');if(!e)return toast(t);e.textContent=t;e.classList.remove('hide');e.scrollIntoView({block:'nearest',behavior:'smooth'})}
+async function hospedado(b){b.disabled=true;b.textContent='Abrindo o Mercado Pago…';try{await criarPedido();const r=await post('/api/public/pedido/forma',{id:S.ped.id,k:S.ped.k,forma:'cartao',hospedado:true}),j=await r.json();if(!r.ok)throw new Error(j.error);guardaPed(j);render();poll()}catch(e){toast(e.message);b.disabled=false;b.textContent='Pagar na página do Mercado Pago'}}
+
+/* tela de pagamento */
+function stepPagar(){
+ const p=S.ped,g=p&&p.pagamento||{};
+ if(p&&p.status!=='aguardando_pagamento')return stepPedido();
+ if(p&&g.cartao&&g.cartao.status==='em_analise')return stepAnalise();
+ if(p&&p.calc.forma==='cartao'&&!g.na_pagina)return stepHospedado();
+ if(p&&p.calc.forma!=='cartao'&&S.sel.forma===p.calc.forma)return stepPix();
+ const f=S.sel.forma,cc=x=>p?p.calc:facCalc({...S.sel,forma:x}),c=cc(f),uni=c.implantacao+c.extrasTotal,n=c.meses;
+ const op=(k,t,d,tag)=>`<label class="pm${f===k?' on':''}"><input type="radio" name="fm" value="${k}"${f===k?' checked':''}><span><b>${t}${tag?`<span class="tag">${tag}</span>`:''}</b><small>${d}</small></span></label>`;
+ const av=!p&&S.sel.prazo>1?cc('pix_avista'):null;
+ const cartao=op('cartao','Cartão de crédito',n>1?`${R(c.mensal)} por mês, cobrados sozinhos no mesmo cartão. A 1ª de ${n} cobranças é hoje, e o limite do cartão só é usado mês a mês.`:`${R(c.mensal)} por mês, cobrados sozinhos no mesmo cartão. Sem fidelidade.`,'mais prático');
+ const form=f==='cartao'&&S.mp?`<div class="cfw">${cfHTML(c.hoje,uni>0)}<p class="note">Hoje: <b>${R(c.hoje)}</b>${uni?` (1ª mensalidade${c.implantacao?' + implantação':''}${c.extrasTotal?' + serviços escolhidos':''})`:''}. Depois: ${R(c.mensal)} por mês neste cartão${n>1?`. Ao fim dos ${n} meses o plano renova, e você recebe um aviso antes`:', até você cancelar'}. Ao pagar, você autoriza essas cobranças. Dá para trocar o cartão quando quiser.</p></div>`:'';
+ const bt=f==='cartao'?(S.mp?`Pagar ${R(c.hoje)}`:'Ir para o pagamento'):`Gerar o Pix de ${R(c.hoje)}`;
+ const rec=g.cartao&&g.cartao.status==='recusado'?g.cartao.msg:'';
+ return `<section class="card"><h2>${p?'Falta só o pagamento':'Como você quer pagar?'}</h2><p class="sub">${p?`Pedido <b>${esc(p.id)}</b> · ${esc(c.nome)}. `:''}Assim que o pagamento entrar, ${p&&p.origem==='painel'?'o seu plano fica ativo no painel':'o briefing do seu imóvel abre aqui mesmo'}. <b style="color:var(--turq)">Você tem 7 dias para testar:</b> se não gostar, cancela e recebe tudo de volta.</p>
+  <div class="pay">${cartao}${form}
+  ${op('pix_mensal','Pix todo mês',`Hoje você paga ${R(p?p.calc.hoje:cc('pix_mensal').hoje)}. Nos meses seguintes, o Pix de ${R(c.mensal)} aparece no seu painel 3 dias antes do vencimento.`)}
+  ${av?op('pix_avista',`Pix à vista dos ${n} meses`,`Você paga ${R(av.hoje)} hoje e não tem mais mensalidade até o fim do período.`,'mais 5% off'):''}</div>
+  <p class="erro${rec?'':' hide'}" id="pgErro" role="alert">${esc(rec)}</p>
+  <div class="nav2">${p?'':'<button class="btn ghost" id="b3">Voltar</button>'}<button class="btn" id="go4">${bt}</button></div>
+  ${p&&p.origem==='painel'?'<p class="note" style="text-align:center"><a class="lk" href="https://painel.facilitetemporada.com.br/#plano">Voltar para o painel</a></p>':`<p class="note${p?'':' hide'}" style="text-align:center" id="mpBox"><button class="lk" type="button" id="mudaPlano">Mudar o plano ou os meus dados</button></p>`}
+  <p class="note seg2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Pagamento processado pelo Mercado Pago. Os dados do cartão vão direto para ele: a Facilite não vê nem guarda o número.${p?'':` Ao continuar, o seu pedido é registrado com o contrato aceito por ${esc(S.aceite.nome)}.`}</span></p></section>`;
+}
 function bindPagar(){
- if(S.ped)return bindPedido();
+ if(S.ped&&S.ped.status==='pago')return bindBriefing();
+ if($('#cpPix')||$('#novoPix')||$('#outraForma'))bindPix();
  $$('[name=fm]').forEach(r=>r.onchange=()=>{S.sel.forma=r.value;render()});
- $('#b3').onclick=()=>setStep(2);
- $('#go4').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Registrando o pedido…';
-  try{const txt=document.createElement('div');txt.innerHTML=termosHTML();const hash=await sha(txt.textContent);
-   const r=await api('/api/public/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sel:S.sel,cliente:S.cl,aceite:{ok:true,nome:S.aceite.nome,versao:TERMOS_V,hash},origem:window.facOrigem?facOrigem():null})});
-   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Não foi possível registrar o pedido.');
-   S.ped={id:j.id,k:j.k,status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:[]};
-   try{localStorage.setItem('fac-pedido',JSON.stringify({id:j.id,k:j.k}))}catch(e){}
-   {const cc=j.calc||calc();trk('cadastro',{...trkV(cc),id:j.id,forma_pagamento:S.sel.forma,como_conheceu:S.cl.como_conheceu||''})}
-   history.replaceState(null,'','?pedido='+j.id+'&k='+j.k);render();poll();
-  }catch(err){toast(err.message==='Failed to fetch'?'Sem conexão com o sistema. Tente de novo ou chame a Facilite no WhatsApp.':err.message);b.disabled=false;b.textContent='Ir para o pagamento'}};
+ if($('#b3'))$('#b3').onclick=()=>setStep(2);
+ if($('#mudaPlano'))$('#mudaPlano').onclick=async()=>{if(await soltaPedido())setStep(0)};
+ if($('#cfNum'))cfAbrir();
+ if($('#irPix'))$('#irPix').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const r=await post('/api/public/pedido/forma',{id:S.ped.id,k:S.ped.k,forma:'pix_mensal'}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Tente de novo em alguns minutos.');guardaPed(j);setStep(S.ped.status==='pago'?4:3)}catch(err){erroPag(err.message);b.disabled=false}};
+ const go=$('#go4');if(!go)return;
+ go.onclick=async()=>{
+  if(S.sel.forma==='cartao'&&S.mp)return pagarCartao(go);
+  const txt=go.textContent;go.disabled=true;go.textContent=S.sel.forma==='cartao'?'Registrando o pedido…':'Gerando o Pix…';
+  try{if(!S.ped)await criarPedido();else{const r=await post('/api/public/pedido/forma',{id:S.ped.id,k:S.ped.k,forma:S.sel.forma}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Tente de novo em alguns minutos.');guardaPed(j)}
+   setStep(S.ped.status==='pago'?4:3);poll();
+  }catch(err){erroPag(err.message==='Failed to fetch'?'Sem conexão com o sistema. Tente de novo ou chame a Facilite no WhatsApp.':err.message);go.disabled=false;go.textContent=txt}};
 }
-function stepPedido(){
- const p=S.ped,pg=p.pagamento||{},c=p.calc;
- if(p.status==='pago')return stepBriefing();
- if(p.status==='cancelado_teste')return `<section class="card done"><h2>Cancelamento recebido</h2><p>${p.reembolso&&p.reembolso.status==='feito'?'A Facilite já devolveu '+R(p.reembolso.valor)+'.':'A Facilite vai devolver '+R(p.reembolso?p.reembolso.valor:c.hoje)+' em até 7 dias úteis.'} Obrigado por testar.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Cancelei o pedido '+p.id+' no teste de 7 dias.')}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;
- if(p.status==='cancelado')return `<section class="card done"><h2>Pedido cancelado</h2><p>Se foi um engano, fale com a Facilite no WhatsApp.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;
- if(p.status==='aguardando_link')return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Pedido recebido</h2><p>Seu pedido <b>${esc(p.id)}</b> foi registrado com o contrato aceito. A Facilite vai te mandar o link de pagamento no WhatsApp ${esc(S.cl.whatsapp||'')} em breve, em horário comercial.</p><p>Quando o pagamento for confirmado, esta mesma página abre o briefing do seu imóvel.</p><p style="margin-top:22px"><a class="btn wa" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Acabei de fazer o pedido '+p.id+' na página da Facilite e quero pagar.')}" target="_blank" rel="noopener">Agilizar pelo WhatsApp</a></p><div class="wait"><i></i>Esta página atualiza sozinha</div></section>`;
- if(pg.forma==='cartao'){
-  const s1=`<div class="step2${pg.assinatura_ok?' ok':''}"><span class="n">${pg.assinatura_ok?'✓':'1'}</span><div class="t"><b>Assinatura no cartão · ${R(c.mensal)}/mês</b><small>${pg.assinatura_ok?'Cartão cadastrado e 1ª mensalidade paga':'Cadastre o cartão na página do Mercado Pago. A 1ª mensalidade é cobrada agora.'}</small></div>${pg.assinatura_ok?'':`<a class="btn" href="${esc(pg.plano_link)}" target="_blank" rel="noopener">Cadastrar cartão</a>`}</div>`;
-  const s2=pg.unico_cents>0?`<div class="step2${pg.unico_ok?' ok':''}"><span class="n">${pg.unico_ok?'✓':'2'}</span><div class="t"><b>${c.implantacao?'Implantação':''}${c.implantacao&&c.extrasTotal?' e ':''}${c.extrasTotal?'serviços únicos':''} · ${R(pg.unico_cents)}</b><small>${pg.unico_ok?'Pago':'Uma vez só: cartão em até 12x ou Pix'}</small></div>${pg.unico_ok?'':`<a class="btn" href="${esc(pg.pref_link)}" target="_blank" rel="noopener">Pagar</a>`}</div>`:'';
-  return `<section class="card"><h2>Pagamento</h2><p class="sub">Pedido <b>${esc(p.id)}</b>. ${pg.unico_cents>0?'São duas etapas no Mercado Pago. Faça as duas e volte para esta página.':'Cadastre o cartão no Mercado Pago e volte para esta página.'}</p>${s1}${s2}<div class="wait"><i></i>Assim que o Mercado Pago confirmar, o briefing abre aqui</div></section>`;
- }
- const px=pg.pix;
- return `<section class="card"><h2>Pague com Pix</h2><p class="sub">Pedido <b>${esc(p.id)}</b> · ${R(c.hoje)}</p>
-  ${px&&px.qr?`<div class="qr">${px.qr64?`<img alt="QR code do Pix" src="data:image/png;base64,${px.qr64}">`:''}<div class="cc"><input class="inp" readonly value="${esc(px.qr)}" id="pixc"><button class="btn" style="width:auto" id="cpPix">Copiar</button></div><p class="note">Abra o app do banco, escolha Pix copia e cola ou leia o QR code. Vale até ${new Date(px.expira).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</p></div>`:`<p>O Pix venceu. <button class="btn" style="width:auto;margin-top:10px" id="novoPix">Gerar um Pix novo</button></p>`}
-  <div class="wait"><i></i>Assim que o Pix entrar, o briefing abre aqui</div></section>`;
+const pixBox=(qr,q64,link)=>`<div class="qr">${q64?`<img alt="QR code do Pix" src="data:image/png;base64,${q64}">`:''}<div class="cc"><input class="inp" readonly value="${esc(qr)}" id="pixc" aria-label="Código Pix copia e cola"><button class="btn" style="width:auto" id="cpPix">Copiar</button></div>${!q64&&link?`<a class="lk" href="${esc(link)}" target="_blank" rel="noopener">Abrir o QR code</a>`:''}</div>`;
+function stepPix(){
+ const p=S.ped,c=p.calc,px=p.pagamento.pix;
+ return `<section class="card"><h2>Pague com Pix</h2><p class="sub">Pedido <b>${esc(p.id)}</b> · ${R(c.hoje)}${c.forma==='pix_avista'?` pelos ${c.meses} meses`:''}</p>
+  ${px&&px.qr&&px.expira>Date.now()?`${pixBox(px.qr,px.qr64)}<p class="note" style="text-align:center">Abra o app do banco, escolha Pix copia e cola ou leia o QR code. Vale até ${new Date(px.expira).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</p>`:`<p>Este Pix venceu.</p><button class="btn" style="width:auto;margin-top:10px" id="novoPix">Gerar um Pix novo</button>`}
+  <div class="wait"><i></i>Assim que o Pix entrar, ${p.origem==='painel'?'o seu plano fica ativo':'o briefing abre aqui'}</div>
+  <p class="note" style="text-align:center"><button class="lk" type="button" id="outraForma">Pagar de outro jeito</button></p></section>`;
 }
-function bindPedido(){
- if(S.ped.status==='pago')return bindBriefing();
+function bindPix(){
  if($('#cpPix'))$('#cpPix').onclick=()=>navigator.clipboard.writeText($('#pixc').value).then(()=>toast('Código Pix copiado'),()=>{$('#pixc').select();toast('Copie o código selecionado')});
  if($('#novoPix'))$('#novoPix').onclick=()=>refresh(true);
+ if($('#outraForma'))$('#outraForma').onclick=async()=>{const p=S.ped;
+  if(p.calc.forma==='pix_mensal'){S.sel.forma='cartao';if(!S.mp){const r=await post('/api/public/pedido/forma',{id:p.id,k:p.k,forma:'cartao'}).catch(()=>null),j=r&&await r.json().catch(()=>({}));if(!r||!r.ok)return toast((j&&j.error)||'Tente de novo em alguns minutos.');guardaPed(j)}return render()}
+  if(!await soltaPedido())return; // Pix à vista tem outro preço: volta para a escolha, com os dados já preenchidos
+  S.sel.forma='cartao';setStep(S.aceite.ok&&S.cl.cpf?3:S.cl.cpf?2:1)};
 }
-/* ---------- passo 5: briefing ---------- */
+// fecha o pedido que ainda não foi pago, para refazer com outro plano ou outra forma
+async function soltaPedido(){
+ const p=S.ped;if(!p)return true;
+ try{const r=await post('/api/public/pedido/cancelar',{id:p.id,k:p.k});if(!r.ok)throw 0}catch(e){toast('Não deu para mudar agora. Tente de novo.');return false}
+ clearInterval(tPoll);S.ped=null;try{localStorage.removeItem('fac-pedido')}catch(e){}history.replaceState(null,'',location.pathname);return true;
+}
+function stepAnalise(){const p=S.ped,k=p.pagamento.cartao;
+ return `<section class="card done"><div class="ok" style="background:var(--sand)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Pagamento em análise</h2><p>O banco está conferindo a compra de <b>${R(p.calc.hoje)}</b>${k.final?` no cartão final ${esc(k.final)}`:''}. Quase sempre leva poucos minutos, e no máximo 2 dias úteis.</p><p>Não precisa pagar de novo. Pode deixar esta página aberta ou voltar depois pelo mesmo link.</p><div class="wait"><i></i>Esta página atualiza sozinha</div><p class="erro hide" id="pgErro" role="alert"></p><p style="margin-top:18px"><button class="lk" type="button" id="irPix">Prefiro pagar no Pix agora</button></p></section>`}
+function stepHospedado(){
+ const p=S.ped,c=p.calc,pg=p.pagamento;
+ const s1=`<div class="step2${pg.assinatura_ok?' ok':''}"><span class="n">${pg.assinatura_ok?'✓':'1'}</span><div class="t"><b>Cartão das mensalidades · ${R(c.mensal)}/mês</b><small>${pg.assinatura_ok?'Cartão cadastrado e 1ª mensalidade paga':'Cadastre o cartão na página do Mercado Pago. A 1ª mensalidade é cobrada agora.'}</small></div>${pg.assinatura_ok?'':`<a class="btn" href="${esc(pg.plano_link)}" target="_blank" rel="noopener">Cadastrar cartão</a>`}</div>`;
+ const s2=pg.unico_cents>0?`<div class="step2${pg.unico_ok?' ok':''}"><span class="n">${pg.unico_ok?'✓':'2'}</span><div class="t"><b>${c.implantacao?'Implantação':''}${c.implantacao&&c.extrasTotal?' e ':''}${c.extrasTotal?'serviços escolhidos':''} · ${R(pg.unico_cents)}</b><small>${pg.unico_ok?'Pago':'Uma vez só: cartão em até 12x ou Pix'}</small></div>${pg.unico_ok?'':`<a class="btn" href="${esc(pg.pref_link)}" target="_blank" rel="noopener">Pagar</a>`}</div>`:'';
+ return `<section class="card"><h2>Pagamento</h2><p class="sub">Pedido <b>${esc(p.id)}</b>. ${pg.unico_cents>0?'São duas etapas no Mercado Pago. Faça as duas e volte para esta página.':'Cadastre o cartão no Mercado Pago e volte para esta página.'}</p>${s1}${s2}<div class="wait"><i></i>Assim que o Mercado Pago confirmar, esta página continua sozinha</div></section>`;
+}
+const zapBt=(t,m)=>`<p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}${m?'?text='+encodeURIComponent(m):''}" target="_blank" rel="noopener">${t}</a></p>`;
+function stepPedido(){
+ const p=S.ped,c=p.calc;
+ if(p.status==='pago')return stepBriefing();
+ if(p.status==='cancelado_teste')return `<section class="card done"><h2>Cancelamento recebido</h2><p>${p.reembolso&&p.reembolso.status==='feito'?'A Facilite já devolveu '+R(p.reembolso.valor)+'.':'A Facilite vai devolver '+R(p.reembolso?p.reembolso.valor:c.hoje)+' em até 7 dias úteis.'} Obrigado por testar.</p>${zapBt('Falar no WhatsApp','Olá! Cancelei o pedido '+p.id+' no teste de 7 dias.')}</section>`;
+ if(['cancelado','substituido'].includes(p.status))return `<section class="card done"><h2>${p.status==='cancelado'?'Pedido cancelado':'Este plano foi trocado por outro'}</h2><p>Se foi um engano, fale com a Facilite no WhatsApp.</p>${zapBt('Falar no WhatsApp')}</section>`;
+ return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Pedido recebido</h2><p>Seu pedido <b>${esc(p.id)}</b> foi registrado com o contrato aceito. A Facilite vai te mandar o link de pagamento no WhatsApp ${esc(S.cl.whatsapp||'')} em breve, em horário comercial.</p><p>Quando o pagamento for confirmado, esta mesma página abre o briefing do seu imóvel.</p>${zapBt('Agilizar pelo WhatsApp','Olá! Acabei de fazer o pedido '+p.id+' na página da Facilite e quero pagar.')}<div class="wait"><i></i>Esta página atualiza sozinha</div></section>`;
+}
+
+/* ---------- passo 5: briefing, cartão das mensalidades e contrato ---------- */
 function trkCompra(){const p=S.ped;if(!p||p.status!=='pago'||!p.calc)return;const kk='fac-trk-pago-'+p.id;try{if(localStorage.getItem(kk))return;localStorage.setItem(kk,'1')}catch(e){}trk('compra',{...trkV(p.calc),value:+(p.calc.hoje/100).toFixed(2),id:p.id,forma_pagamento:p.calc.forma})}
+function cardMensal(){ // como as próximas mensalidades são pagas
+ const p=S.ped,c=p.calc,k=p.pagamento.cartao,ab=(p.mensalidades||[])[0];if(c.forma==='pix_avista')return `<section class="card"><h3 style="margin-top:0">Período pago até ${dia(p.prox_venc)}</h3><p class="note" style="margin-top:0">Você não tem mensalidade até lá. Perto do fim, a Facilite fala com você sobre a renovação.</p></section>`;
+ const noCartao=c.forma==='cartao'&&p.mensal_no_cartao!==false,falta=c.forma==='cartao'&&p.mensal_no_cartao===false;
+ const pix=ab?`<div class="aviso"><b>Mensalidade de ${R(ab.valor)} · vencimento ${dia(ab.venc)}</b><p>Pague no Pix copia e cola. A baixa é automática.</p>${pixBox(ab.qr,'',ab.link)}</div>`:'';
+ const tit=falta?'Falta o cartão das próximas mensalidades':`Próxima mensalidade: ${R(c.mensal)} em ${dia(p.prox_venc)}`;
+ const tx=falta?`O pagamento de hoje entrou, mas o banco não deixou o cartão salvo para a cobrança de todo mês. Cadastre um cartão aqui (nada é cobrado agora). Sem cartão, a mensalidade de ${dia(p.prox_venc)} sai no Pix.`:noCartao?`Cobrada sozinha no cartão${k&&k.final?` final ${esc(k.final)}`:''}, todo mês.`:'O Pix aparece aqui e no seu painel 3 dias antes do vencimento. Se preferir não ter esse trabalho, coloque no cartão: o preço é o mesmo.';
+ const pode=!!S.mp;
+ return `<section class="card" id="mensal"${falta?' style="border-color:var(--sand)"':''}><h3 style="margin-top:0">${tit}</h3><p class="note" style="margin-top:0">${tx}</p>${pix}${pode&&!S.trocar&&!falta?`<button class="btn ghost" id="abreCartao" style="margin-top:12px">${noCartao?'Trocar o cartão':'Colocar no cartão'}</button>`:''}${pode&&(S.trocar||falta)?`<div class="cfw" style="margin-top:14px">${cfHTML(0,false)}<p class="erro hide" id="pgErro" role="alert"></p><div class="nav2"><button class="btn" id="salvaCartao">Salvar o cartão</button></div><p class="note">Nada é cobrado agora. ${R(c.mensal)} por mês a partir de ${dia(p.prox_venc)}.</p></div>`:''}</section>`;
+}
 function stepBriefing(){
- const p=S.ped,bs=p.briefings||[];trkCompra();
- return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-  <h2>Pagamento confirmado!</h2><p>Bem-vindo(a) à Facilite${S.cl.nome?', '+esc(String(S.cl.nome).split(' ')[0]):''}. Agora falta o último passo: o briefing do imóvel. Ele leva uns 15 minutos e já vem com os seus dados preenchidos.</p>
-  <p>No final do briefing você cria a sua senha e já ganha acesso ao seu painel. Depois, a equipe marca com você a reunião de início.</p>
+ const p=S.ped,bs=p.briefings||[],painel=p.origem==='painel';trkCompra();
+ const topo=painel?`<h2>Plano ativo</h2><p>${esc(p.calc.nome)} · ${esc(p.calc.prazoNome)}. O pagamento foi confirmado e o seu plano já aparece em Meu plano.</p><div class="blist"><a class="btn" href="https://painel.facilitetemporada.com.br/#plano">Voltar para o painel</a></div>`
+  :`<h2>Pagamento confirmado!</h2><p>Bem-vindo(a) à Facilite${S.cl.nome?', '+esc(String(S.cl.nome).split(' ')[0]):''}. ${bs.length&&bs.every(b=>b.enviado)?'O seu briefing já chegou. A equipe marca com você a reunião de início.':`Agora falta o último passo: o briefing do imóvel. Ele já vem com os seus dados preenchidos e, no final, você cria a senha do seu painel. Depois, a equipe marca com você a reunião de início.`}</p>
   <div class="blist">${bs.map((b,i)=>`<a class="btn${b.enviado?' ghost':''}" href="${esc(b.link)}">${b.enviado?'✓ Briefing enviado'+(bs.length>1?' · imóvel '+(i+1):''):(bs.length>1?'Briefing do imóvel '+(i+1):'Preencher o briefing agora')}</a>`).join('')||'<div class="wait"><i></i>Preparando o seu briefing…</div>'}</div>
-  ${bs.length>1?'<p class="note">Um briefing para cada imóvel. Use o mesmo e-mail de acesso em todos: os imóveis ficam juntos no mesmo painel.</p>':''}
-  <p class="note">Guarde esta página: o link dela é o comprovante do seu pedido ${esc(p.id)}.</p></section>
-  ${p.teste?`<section class="card"><h3 style="margin-top:0">Período de teste até ${new Date(p.teste_ate).toLocaleDateString('pt-BR')}</h3><p class="note" style="margin-top:0">Se não gostar, você pode cancelar até essa data e recebe de volta tudo o que pagou (${R(p.calc.hoje)}). Depois de enviar o briefing, o cancelamento também fica no seu painel, em Meu plano.</p><button class="btn ghost" id="abreCanc" style="margin-top:12px">Quero cancelar</button>
-   <div id="canc" class="hide" style="margin-top:14px">${p.calc.forma!=='cartao'?'<label class="l" for="cPix">Chave Pix para a devolução <em>*</em></label><input class="inp" id="cPix" placeholder="CPF, e-mail, telefone ou chave aleatória" maxlength="140">':''}<label class="l" for="cMot" style="margin-top:10px">O que não funcionou para você? (opcional)</label><textarea class="inp" id="cMot" rows="2" maxlength="600"></textarea><button class="btn" id="fazCanc" style="margin-top:12px">Cancelar e receber de volta</button></div></section>`:''}`;
+  ${bs.length>1?'<p class="note">Um briefing para cada imóvel. Use o mesmo e-mail de acesso em todos: os imóveis ficam juntos no mesmo painel.</p>':''}`;
+ return `<section class="card done"><div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b2129" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>${topo}
+  <p class="note">Guarde o link desta página: ele é o comprovante do pedido ${esc(p.id)}${p.contrato?` e leva ao <a href="${APIS[0]}/api/public/pedido/contrato?id=${encodeURIComponent(p.id)}&k=${encodeURIComponent(p.k)}" target="_blank" rel="noopener">contrato assinado</a>`:''}.</p></section>
+  ${cardMensal()}
+  ${p.teste?`<section class="card"><h3 style="margin-top:0">Período de teste até ${new Date(p.teste_ate).toLocaleDateString('pt-BR')}</h3><p class="note" style="margin-top:0">Se não gostar, você pode cancelar até essa data e recebe de volta tudo o que pagou (${R(p.calc.hoje)}). O cancelamento também fica no seu painel, em Meu plano.</p><button class="btn ghost" id="abreCanc" style="margin-top:12px">Quero cancelar</button>
+   <div id="canc" class="hide" style="margin-top:14px">${p.calc.forma!=='cartao'?'<label class="l" for="cPix">Chave Pix para a devolução <em>*</em></label><input class="inp" id="cPix" placeholder="CPF, e-mail, telefone ou chave aleatória" maxlength="140">':''}<label class="l" for="cMot" style="margin-top:10px">O que não funcionou para você? (opcional)</label><textarea class="inp" id="cMot" rows="2" maxlength="600"></textarea><p class="note">O cancelamento vale na hora: a cobrança mensal para e a Facilite devolve ${R(p.calc.hoje)} em até 7 dias úteis.</p><button class="btn" id="fazCanc" style="margin-top:12px">Cancelar e receber de volta</button></div></section>`:''}`;
 }
 function bindBriefing(){
+ bindPix();
+ if($('#abreCartao'))$('#abreCartao').onclick=()=>{S.trocar=true;render();const m=$('#mensal');if(m)m.scrollIntoView({block:'start',behavior:'smooth'})};
+ if($('#cfNum'))cfAbrir();
+ if($('#salvaCartao'))$('#salvaCartao').onclick=e=>pagarCartao(e.currentTarget);
  if(!$('#abreCanc'))return;
  $('#abreCanc').onclick=()=>$('#canc').classList.toggle('hide');
- $('#fazCanc').onclick=async e=>{const pix=$('#cPix')?$('#cPix').value.trim():'';if($('#cPix')&&!pix)return toast('Informe a chave Pix para a devolução');if(!confirm('Cancelar o plano e receber o valor de volta?'))return;
-  e.currentTarget.disabled=true;try{const r=await api('/api/public/pedido/cancelar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.ped.id,k:S.ped.k,chave_pix:pix,motivo:$('#cMot').value})});const j=await r.json();if(!r.ok)throw new Error(j.error);await refresh()}catch(err){toast(err.message);e.currentTarget.disabled=false}};
+ $('#fazCanc').onclick=async e=>{const b=e.currentTarget,pix=$('#cPix')?$('#cPix').value.trim():'';if($('#cPix')&&!pix)return toast('Informe a chave Pix para a devolução');
+  b.disabled=true;try{const r=await post('/api/public/pedido/cancelar',{id:S.ped.id,k:S.ped.k,chave_pix:pix,motivo:$('#cMot').value}),j=await r.json();if(!r.ok)throw new Error(j.error);await refresh()}catch(err){toast(err.message);b.disabled=false}};
 }
 
 /* ---------- acompanhamento do pedido ---------- */
 let tPoll=null;
+const cara=p=>{const g=p.pagamento||{};return JSON.stringify([p.status,g.forma,g.na_pagina,g.cartao,g.assinatura_ok,g.unico_ok,g.pix&&g.pix.qr,p.briefings,p.teste,p.mensal_no_cartao,p.mensalidades,p.prox_venc])};
 async function refresh(novoPix){
  if(!S.ped)return;
  try{const r=await api(`/api/public/pedido?id=${encodeURIComponent(S.ped.id)}&k=${encodeURIComponent(S.ped.k)}${novoPix?'&novoPix=1':''}`,{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error);
-  const mudou=JSON.stringify([j.status,j.pagamento,j.briefings,j.teste])!==JSON.stringify([S.ped.status,S.ped.pagamento,S.ped.briefings,S.ped.teste]);
-  Object.assign(S.ped,{status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:j.briefings,teste:j.teste,teste_ate:j.teste_ate,reembolso:j.reembolso});
-  if(j.cliente&&!S.cl.nome)S.cl.nome=j.cliente.nome;
+  if(!S.ped)return;const antes=cara(S.ped),f=S.sel.forma;guardaPed(j);if(!novoPix&&S.ped.status==='aguardando_pagamento')S.sel.forma=f; // a pessoa pode estar escolhendo outra forma na tela
   if(['pago','cancelado_teste'].includes(S.ped.status)&&S.step!==4)return setStep(4);
-  if(mudou)render();
+  if(cara(S.ped)!==antes)render();
  }catch(e){}
 }
-function poll(){clearInterval(tPoll);tPoll=setInterval(()=>{if(document.visibilityState==='visible'&&S.ped&&!['pago','cancelado','cancelado_teste'].includes(S.ped.status))refresh();else if(S.ped&&S.ped.status==='pago'&&!(S.ped.briefings||[]).length)refresh()},5000)}
-addEventListener('focus',()=>{if(S.ped)refresh()});
+function poll(){clearInterval(tPoll);tPoll=setInterval(()=>{const p=S.ped;if(document.visibilityState!=='visible'||!p||$('#go4[disabled]'))return;if(['aguardando_pagamento','aguardando_link'].includes(p.status)||(p.status==='pago'&&p.origem!=='painel'&&!(p.briefings||[]).length))refresh()},5000)}
+addEventListener('focus',()=>{if(S.ped&&!$('#go4[disabled]'))refresh()});
 
 /* ---------- desenhar ---------- */
 function render(){
- renderSum();
+ cfFechar();renderSum();
  const V=[[stepPlano,bindPlano],[stepDados,bindDados],[stepContrato,bindContrato],[stepPagar,bindPagar],[stepPagar,bindPagar]][S.step];
  $('#main').innerHTML=V[0]();V[1]();
 }
@@ -354,14 +518,24 @@ const trkV=c=>({value:+(c.mensal/100).toFixed(2),currency:'BRL',content_name:c.n
 const trk=(n,d)=>{try{window.facTrack&&facTrack(n,d)}catch(e){}};
 async function init(){
  const id=q.get('pedido'),k=q.get('k');
- if(id&&k){S.ped={id,k,status:'carregando',pagamento:{},calc:calc(),briefings:[]};S.step=3;$$('#bar div').forEach((d,i)=>d.classList.toggle('on',i<=3));$('#main').innerHTML='<section class="card"><p>Abrindo o seu pedido…</p></section>';
+ if(id&&k){S.ped={id,k,status:'carregando',pagamento:{},calc:null,briefings:[]};S.step=3;$$('#bar div').forEach((d,i)=>d.classList.toggle('on',i<=3));$('#main').innerHTML='<section class="card"><p>Abrindo o seu pedido…</p></section>';
   try{const r=await api(`/api/public/pedido?id=${encodeURIComponent(id)}&k=${encodeURIComponent(k)}`,{cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Pedido não encontrado');
-   Object.assign(S.ped,{status:j.status,pagamento:j.pagamento,calc:j.calc,briefings:j.briefings,teste:j.teste,teste_ate:j.teste_ate,reembolso:j.reembolso});S.sel={pacote:j.calc.pacote||undefined,servicos:j.calc.pacote?undefined:j.calc.servicos,extras:j.calc.extras.filter(e=>!e.incluso).map(e=>e.k),prazo:j.calc.prazo,imoveis:j.calc.imoveis,mesmoLugar:j.calc.mesmoLugar,forma:j.calc.forma};S.cl.nome=S.cl.nome||j.cliente.nome;
+   guardaPed(j);const c=j.calc;S.sel={pacote:c.pacote||undefined,servicos:c.pacote?undefined:c.servicos,extras:c.extras.filter(e=>!e.incluso).map(e=>e.k),prazo:c.prazo,imoveis:c.imoveis,mesmoLugar:c.mesmoLugar,forma:c.forma,...(c.tipo&&c.tipo!=='casa'?{tipo:c.tipo,hospedes:c.hospedes}:{})};
    setStep(['pago','cancelado_teste'].includes(j.status)?4:3);poll();
-  }catch(e){S.ped=null;$('#main').innerHTML=`<section class="card done"><h2>Pedido não encontrado</h2><p>Confira se o link está completo ou fale com a Facilite no WhatsApp.</p><p style="margin-top:20px"><a class="btn wa" href="https://wa.me/${ZAP}" target="_blank" rel="noopener">Falar no WhatsApp</a></p></section>`;renderSum()}
+  }catch(e){S.ped=null;$('#main').innerHTML=`<section class="card done"><h2>Pedido não encontrado</h2><p>Confira se o link está completo ou fale com a Facilite no WhatsApp.</p>${zapBt('Falar no WhatsApp')}</section>`;renderSum()}
   return;
  }
  setStep(0);trk('iniciar_contrato',trkV(calc()));
+ api('/api/public/precos').then(r=>r.json()).then(j=>{S.mp=j.mpPublico||'';if(S.step===3&&!S.ped)render()}).catch(()=>{});
+ retomar();
+}
+// quem parou no meio volta de onde estava, neste mesmo aparelho
+async function retomar(){
+ let a;try{a=JSON.parse(localStorage.getItem('fac-pedido')||'null')}catch(e){}if(!a||!a.id||!a.k)return;
+ try{const r=await api(`/api/public/pedido?id=${encodeURIComponent(a.id)}&k=${encodeURIComponent(a.k)}`,{cache:'no-store'}),j=await r.json();if(!r.ok||S.ped)return;
+  const falta=['aguardando_pagamento','aguardando_link'].includes(j.status);if(!falta&&!(j.status==='pago'&&(j.briefings||[]).some(b=>!b.enviado)))return;
+  const d=document.createElement('div');d.className='volta';d.innerHTML=`<span>${falta?'Você tem um pedido esperando o pagamento':'O seu plano está pago e falta o briefing'}: <b>${esc(j.calc.nome)}</b>, ${R(j.calc.mensal)} por mês.</span><a class="btn" href="?pedido=${encodeURIComponent(a.id)}&k=${encodeURIComponent(a.k)}">Continuar</a>`;$('.wrap').insertBefore(d,$('.grid'));
+ }catch(e){}
 }
 init();
 })();
