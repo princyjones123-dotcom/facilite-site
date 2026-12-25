@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos e serviços · Facilite ADM</title>
-<script src="rastreio.js?v=5"></script>
+<script src="rastreio.js?v=6"></script>
 <meta name="description" content="Site próprio com reserva online, robô de IA no WhatsApp, tráfego pago e Instagram para imóveis de temporada. Sem comissão por reserva. Pronto em 7 dias.">
 <link rel="icon" href="img/simbolo-areia.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,8 +29,8 @@ button{font:inherit;color:inherit}
 .btn-book{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;color:#0b2129;text-decoration:none;border-radius:999px;padding:7px 7px 7px 24px;min-height:56px;font:800 16px Manrope,sans-serif;background:linear-gradient(135deg,#e9c88f,#c99a55 55%,#a9752f);box-shadow:0 12px 34px -8px rgba(201,154,85,.75),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden;border:0;cursor:pointer;transition:filter .25s,transform .25s}
 .btn-book:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn-book::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:bshine 3.2s ease-in-out infinite}
-.btn-book .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0b2129;color:#e9c88f}
-.btn-book .ic svg{width:18px;height:18px}
+.btn-book .ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0b2129;color:#e9c88f}
+.btn-book .ic svg{width:18px;height:18px}.btn-book .ic svg[fill="currentColor"]{width:22px;height:22px}
 @keyframes bshine{0%{left:-120px}55%,100%{left:120%}}
 .btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);cursor:pointer}
 .btn-line:hover{border-color:var(--sand)}
@@ -119,7 +119,7 @@ input[type=range]{width:100%;accent-color:var(--sand)}
 .plan li.plus{color:var(--sandl);font-weight:700}
 .plan li.gh{display:block;margin-top:8px;padding-top:14px;border-top:1px solid rgba(185,155,112,.3);font:800 11px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
 .plan li.gift svg{color:var(--sand)}
-.plan .btn-book{justify-content:space-between;width:100%}
+.plan .btn-book{justify-content:space-between;width:100%;white-space:normal;line-height:1.2;gap:10px}@media(max-width:1080px){.plan .btn-book{padding-left:20px;font-size:15px}}@media(max-width:400px){.plan .btn-book{padding-left:16px;gap:8px}.plan .btn-book .ic{width:38px;height:38px}}
 .plan .det{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--mute)}
 .plans-foot{text-align:center;margin-top:30px;color:var(--mute);font-size:15px}
 .plans-foot a{color:var(--sandl);font-weight:700}
@@ -163,7 +163,7 @@ input[type=range]{width:100%;accent-color:var(--sand)}
 .sum .ln.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font:800 20px Montserrat;color:#fff}
 .sum .warn{margin-top:12px;font-size:14px;color:#ffcf9a}
 .sum .tip{margin-top:12px;font-size:14px;color:var(--turq)}
-.sum .btn-book{width:100%;justify-content:space-between;margin-top:18px}
+.sum .btn-book{width:100%;justify-content:space-between;margin-top:18px;white-space:normal;line-height:1.2;gap:10px}
 @media(max-width:900px){.mont{grid-template-columns:1fr}.sum{position:sticky;top:auto;bottom:10px;z-index:5;padding:14px 16px;background:rgba(15,45,54,.96);backdrop-filter:blur(12px);box-shadow:0 -10px 40px -10px rgba(0,0,0,.6)}.sum h3,.sum .ln:not(.tot){display:none}.sum .ln.tot{border:0;margin:0;padding:0 0 4px;font-size:17px}.sum .btn-book{margin-top:10px;min-height:48px}.sum .tip,.sum .warn{margin-top:6px;font-size:13px}}
 /* painel */
 .pan{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center}
@@ -198,6 +198,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px;text-align:center;bo
 footer a{color:var(--sandl)}
 .fab{position:fixed;right:18px;bottom:18px;z-index:40;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .fab svg{width:28px;height:28px}
+@media(max-width:900px){.fab{transition:opacity .25s,transform .25s}.fab.sai{opacity:0;pointer-events:none;transform:translateY(16px)}}
 .wave{height:120px;background:linear-gradient(180deg,var(--night),var(--deep) 30%,var(--deep) 70%,var(--night));margin:-60px 0;position:relative;z-index:-1}
 .alt{background:linear-gradient(180deg,var(--night) 0%,#0d2832 12%,var(--deep) 30%,var(--deep) 70%,#0d2832 88%,var(--night) 100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
@@ -243,11 +244,11 @@ footer a{color:var(--sandl)}
 </div></section>
 
 <section class="band alt" id="como"><div class="wrap">
- <div class="head rv"><span class="kick">Como funciona</span><h2>Do clique ao site no ar em 7 dias</h2><p class="lead">Você contrata por aqui mesmo, sem precisar marcar reunião antes. A conversa com a equipe vem logo depois, já com tudo em andamento.</p></div>
+ <div class="head rv"><span class="kick">Como funciona</span><h2>Do clique ao site no ar em 7 dias</h2><p class="lead">Você escolhe o plano aqui e fecha os detalhes com a gente no WhatsApp, sem precisar marcar reunião antes.</p></div>
  <div class="steps">
   <div class="step rv"><h3>Escolha o plano</h3><p>Pacote pronto ou serviço por serviço, quantos imóveis você tem e o prazo: mensal, 6 ou 12 meses.</p></div>
-  <div class="step rv d1"><h3>Cadastro e pagamento</h3><p>Seus dados, o aceite do contrato e o pagamento no cartão (assinatura mensal) ou no Pix. Você tem 7 dias para testar.</p></div>
-  <div class="step rv d2"><h3>Briefing e painel</h3><p>Assim que o pagamento entra, abre o briefing do imóvel. Ao enviar, você já ganha login e senha do seu painel.</p></div>
+  <div class="step rv d1"><h3>Conversa no WhatsApp</h3><p>O botão abre a conversa com o seu plano já escrito. A gente tira as dúvidas e combina o contrato e o pagamento, no cartão ou no Pix. Você tem 7 dias para testar.</p></div>
+  <div class="step rv d2"><h3>Briefing e painel</h3><p>Com o plano fechado, você recebe o link do briefing do imóvel. Ao enviar, já ganha login e senha do seu painel.</p></div>
   <div class="step rv d3"><h3>Reunião e implantação</h3><p>A equipe marca a reunião de início com você e coloca site, robô, anúncios e redes para rodar em até 7 dias.</p></div>
  </div>
 </div></section>
@@ -328,9 +329,9 @@ footer a{color:var(--sandl)}
 <section class="band alt" id="duvidas"><div class="wrap">
  <div class="head rv"><span class="kick">Dúvidas</span><h2>Antes de contratar</h2></div>
  <div class="faq rv">
-  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, cancela pelo seu painel (em Meu plano) ou pela página do pedido e recebe de volta tudo o que pagou, em até 7 dias úteis, no Pix ou no estorno do cartão. Sem multa e sem precisar explicar.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, é só avisar a gente no WhatsApp e você recebe de volta tudo o que pagou, em até 7 dias úteis, no Pix ou no estorno do cartão. Sem multa e sem precisar explicar.</p></details>
   <details><summary>Tenho fidelidade?</summary><p>Nos primeiros 7 dias, não: é o período de teste. Depois, no plano mensal, você cancela quando quiser, avisando com 30 dias. No plano anual e no de 6 meses, você ganha desconto em troca do prazo. Se sair antes, paga uma multa de 20% das mensalidades que faltam e a parte da implantação que tinha sido descontada.</p></details>
-  <details><summary>Como funciona o pagamento?</summary><p>Você contrata e paga aqui mesmo no site. No cartão de crédito, a mensalidade é cobrada todo mês no mesmo cartão, sem prender o limite do valor total: no plano anual são 12 cobranças, uma por mês, e a primeira é no dia da compra. A implantação, que só existe nos planos mensal e de 6 meses, é paga uma vez, em até 12x no cartão. No Pix, você paga mês a mês (o código aparece no seu painel) ou o período todo de uma vez, com mais 5% de desconto. Dá para trocar o cartão quando quiser.</p></details>
+  <details><summary>Como funciona o pagamento?</summary><p>Você fecha o plano com a gente no WhatsApp e recebe o contrato e a forma de pagar. No cartão de crédito, a mensalidade é cobrada todo mês, sem prender o limite do valor total: no plano anual são 12 cobranças, uma por mês, e a primeira é no dia da contratação. A implantação, que só existe nos planos mensal e de 6 meses, é paga uma vez, em até 12x no cartão. No Pix, você paga mês a mês ou o período todo de uma vez, com mais 5% de desconto.</p></details>
   <details><summary>Preciso sair do Airbnb e do Booking?</summary><p>Não. Os anúncios continuam lá e a agenda fica ligada ao seu site, para não vender a mesma data duas vezes. A ideia é que, aos poucos, mais hóspedes reservem direto com você, sem a taxa das plataformas.</p></details>
   <details><summary>Quem paga os anúncios?</summary><p>A verba dos anúncios (o que o Instagram e o Google cobram para mostrar a sua propaganda) é paga por você, direto no seu cartão, dentro da sua conta de anúncios. A Facilite cobra só a gestão. Sugerimos começar com pelo menos R$ 600 por mês.</p></details>
   <details><summary>Tenho mais de um imóvel. Como fica o preço?</summary><p>Se ficam no mesmo lugar e usam um site só (lofts, chalés ou suítes), cada acomodação a mais soma 15% do valor do pacote. Se ficam em endereços diferentes, o segundo e o terceiro imóvel têm 20% de desconto e o quarto e o quinto, 30%. Tudo aparece num painel só, com um login.</p></details>
@@ -381,7 +382,18 @@ const ITENS={
  essencial:['Site próprio do imóvel, com reserva e pagamento online','Agenda ligada ao Airbnb e ao Booking','Robô de IA no WhatsApp, 24 horas','Mensagens automáticas antes, durante e depois da estadia','Painel com reservas, financeiro e conversas','Suporte da equipe pelo WhatsApp'],
  reservas:['+Tudo do Essencial','Anúncios no Instagram e Facebook levando ao site e ao WhatsApp','Remarketing para quem visitou e não reservou','Revisão mensal de preços por temporada e feriados','Otimização dos anúncios do Airbnb e do Booking','Relatório mensal de resultados'],
  marca:['+Tudo do Essencial','+Tudo do Profissional','Gestão completa das redes sociais','20 publicações por mês','Reels editados','Fotos para as redes','Artes e carrosséis','Stories quatro vezes por semana','Resposta a comentários e directs','Estratégia de viralização do perfil','Parcerias com influenciadores','Anúncios no Google para quem procura hospedagem na sua cidade','*Ensaio de fotos profissionais do imóvel','*Vídeos profissionais do imóvel','*Identidade visual: logo, cores e kit para as redes','*Consultoria completa inicial do imóvel']};
-function cta(sel){const q=new URLSearchParams();if(sel.pacote)q.set('pacote',sel.pacote);if(sel.servicos)q.set('servicos',sel.servicos.join(','));if(sel.extras&&sel.extras.length)q.set('extras',sel.extras.join(','));q.set('prazo',st.prazo);q.set('imoveis',st.imoveis);if(st.mesmo)q.set('mesmo','1');if(st.tipo!=='casa'){q.set('tipo',st.tipo);q.set('hospedes',st.hosp);q.delete('imoveis');q.delete('mesmo')}return 'contratar.html?'+q}
+// contratar = conversar no WhatsApp: a mensagem já leva o plano montado na tela e o valor que a pessoa viu
+const ZAP='5531995417508',NPZ={1:'mensal, sem fidelidade',6:'6 meses',12:'anual (12 meses)'},FXH={15:'até 15',30:'de 16 a 30',60:'de 31 a 60',100:'de 61 a 100'};
+const WIC='<span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>';
+function cta(sel){
+ const p=sel.pacote&&P.pacotes[sel.pacote],c=facCalc({...sel,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,...TS()}),ex=c.extras.filter(e=>!e.incluso);
+ const t=[`Olá! Vi no site e quero contratar ${p?`o pacote ${p.nome}`:'um plano'} da Facilite.`,''];
+ if(!p)t.push('Serviços: '+c.servicos.map(k=>P.servicos[k].nome).join(', '));
+ if(ex.length)t.push('De uma vez só: '+ex.map(e=>e.nome).join(', '));
+ t.push('Prazo: '+NPZ[st.prazo]);
+ t.push('Hospedagem: '+(st.tipo==='casa'?(st.imoveis>1?`${st.imoveis} ${st.mesmo?'acomodações no mesmo lugar':'imóveis'}`:'1 imóvel'):`${st.tipo==='hostel'?'hostel':'pousada ou hotel'}, ${FXH[st.hosp]} hóspedes por dia`));
+ t.push(`Valor no site: ${R(c.mensal)} por mês`+(c.implantacao?`, mais ${R(c.implantacao)} de implantação`:c.implCheia?', com implantação grátis':'')+(ex.length?`, mais ${R(c.extrasTotal)} dos serviços de uma vez só`:''));
+ return `href="https://wa.me/${ZAP}?text=${encodeURIComponent(t.join('\n'))}" target="_blank" rel="noopener" data-ct="${c.nome}" data-v="${c.mensal/100}"`}
 function renderPlans(){
  $$('#prazo button').forEach(b=>{const on=+b.dataset.p===st.prazo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
  $$('#qtd button').forEach(b=>{const on=+b.dataset.q===st.imoveis;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
@@ -390,7 +402,7 @@ function renderPlans(){
  const cs=st.tipo==='casa';$('#hspW').hidden=cs;$('#qtyW').hidden=!cs;$('#more6').hidden=!cs;
  $('#sameW').hidden=!cs||st.imoveis<2;$('#same').checked=st.mesmo;
  renderSvc();
- if(!fx()){$('#plans').innerHTML=`<div class="prop"><h3>Uma proposta do tamanho da sua operação</h3><p>Para mais de 100 hóspedes por dia, a equipe monta os pacotes junto com você: sistema, site, robô, anúncios e redes sociais.</p><a class="btn-book" href="https://wa.me/5531995417508?text=${encodeURIComponent('Olá! Tenho uma hospedagem com mais de 100 hóspedes por dia e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">Pedir proposta no WhatsApp${ARW}</a></div>`;renderMonte();return}
+ if(!fx()){$('#plans').innerHTML=`<div class="prop"><h3>Uma proposta do tamanho da sua operação</h3><p>Para mais de 100 hóspedes por dia, a equipe monta os pacotes junto com você: sistema, site, robô, anúncios e redes sociais.</p><a class="btn-book" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Olá! Tenho uma hospedagem com mais de 100 hóspedes por dia e quero uma proposta da Facilite.')}" target="_blank" rel="noopener">Pedir proposta no WhatsApp${ARW}</a></div>`;renderMonte();return}
  const un=st.tipo!=='casa'?(st.hosp<=15?'até 15 hóspedes por dia':`${({30:'16 a 30',60:'31 a 60',100:'61 a 100'})[st.hosp]} hóspedes por dia`):st.imoveis>1?(st.mesmo?` pelas ${st.imoveis} acomodações`:` pelos ${st.imoveis} imóveis`):'';
  $('#plans').innerHTML=Object.entries(P.pacotes).map(([k,p])=>{
   const c=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,...TS()});
@@ -401,7 +413,7 @@ function renderPlans(){
    <div class="price"><span class="old">${st.prazo>1?R(cheio)+' no mensal':''}</span><strong>${R(c.mensal)}</strong><span>/mês</span><small class="un">${un?un.trim():'&nbsp;'}</small></div>
    <p class="impl">${impl}${st.prazo>1?`<br>${st.prazo} cobranças no cartão, uma por mês`:'<br>Sem fidelidade'}</p>
    <ul>${ITENS[k].map(t=>{const c=t[0]==='+'?'plus':t[0]==='*'?'gift':'';const x=c?t.slice(1):t;return (c==='gift'&&t===ITENS[k].find(y=>y[0]==='*')?'<li class="gh">De presente</li>':'')+`<li class="${c}">${c==='gift'?GIFT:CHK}<span>${x}</span></li>`}).join('')}</ul>
-   <a class="btn-book" href="${cta({pacote:k})}">Contratar o ${p.nome}${ARW}</a>
+   <a class="btn-book" ${cta({pacote:k})} aria-label="Contratar o pacote ${p.nome} pelo WhatsApp">Contratar no WhatsApp${WIC}</a>
    <a class="det" href="#servicos">Ver o que vem em cada serviço</a></article>`}).join('');
  renderMonte();
 }
@@ -410,6 +422,8 @@ $('#qtd').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.imoveis
 $('#tipo').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.tipo=b.dataset.t;if(st.tipo!=='casa'){st.imoveis=1;st.mesmo=false}renderPlans();try{window.facTrack&&facTrack('tipo_hospedagem',{tipo:st.tipo})}catch(e){}};
 $('#hsp').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.hosp=+b.dataset.h;renderPlans()};
 $('#same').onchange=e=>{st.mesmo=e.target.checked;renderPlans()};
+// no celular, o "monte o seu" já tem o botão do WhatsApp fixo embaixo: o botão flutuante sai da frente
+new IntersectionObserver(e=>$('.fab').classList.toggle('sai',e[e.length-1].isIntersecting),{rootMargin:'0px 0px -90px 0px'}).observe($('.mont'));
 // pontinhos do carrossel no celular
 $('#plans').addEventListener('scroll',e=>{const el=e.target,i=Math.round(el.scrollLeft/(el.scrollWidth/3));$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
 
@@ -451,7 +465,7 @@ function renderMonte(){
  const c=facCalc(sel);
  // um pacote com tudo o que foi escolhido sai igual ou mais barato? mostra
  let tip='';
- if(c.ok)for(const [k,p] of Object.entries(P.pacotes)){if(!sel.servicos.every(x=>p.servicos.includes(x)))continue;const pc=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,extras:sel.extras,...TS()});if(pc.mensal+pc.implantacao+pc.extrasTotal<=c.mensal+c.implantacao+c.extrasTotal){tip=`O pacote ${p.nome} já tem tudo isso${p.servicos.length>sel.servicos.length||p.extras.length?' e mais':''} por ${R(pc.mensal)}/mês. <a href="${cta({pacote:k,extras:sel.extras})}" style="color:inherit;font-weight:700">Contratar o pacote</a>`;break}}
+ if(c.ok)for(const [k,p] of Object.entries(P.pacotes)){if(!sel.servicos.every(x=>p.servicos.includes(x)))continue;const pc=facCalc({pacote:k,prazo:st.prazo,imoveis:st.imoveis,mesmoLugar:st.mesmo,extras:sel.extras,...TS()});if(pc.mensal+pc.implantacao+pc.extrasTotal<=c.mensal+c.implantacao+c.extrasTotal){tip=`O pacote ${p.nome} já tem tudo isso${p.servicos.length>sel.servicos.length||p.extras.length?' e mais':''} por ${R(pc.mensal)}/mês. <a ${cta({pacote:k,extras:sel.extras})} style="color:inherit;font-weight:700">Contratar o pacote no WhatsApp</a>`;break}}
  const un=st.tipo!=='casa'?` · ${P.tipos[st.tipo]}`:st.imoveis>1?` · ${st.imoveis} ${st.mesmo?'acomodações':'imóveis'}`:'';
  $('#sum').innerHTML=`<h3>Seu plano</h3>
   <div class="ln"><span>${c.servicos.length} serviço${c.servicos.length===1?'':'s'} mensa${c.servicos.length===1?'l':'is'}${c.descQtd?` (−${Math.round(c.descQtd*100)}%)`:''}</span><span></span></div>
@@ -461,7 +475,7 @@ function renderMonte(){
   ${c.extrasTotal?`<div class="ln"><span>Serviços de uma vez só</span><span>${R(c.extrasTotal)}</span></div>`:''}
   <div class="ln tot"><span>No primeiro mês</span><span>${R(c.hoje)}</span></div>
   ${c.erros.length?`<p class="warn">${c.erros[0]}</p>`:''}${tip?`<p class="tip">${tip}</p>`:''}
-  <a class="btn-book" href="${c.ok?cta({servicos:c.servicos,extras:sel.extras}):'#monte'}" id="mGo">Contratar este plano${ARW}</a>`;
+  <a class="btn-book" ${c.ok?cta({servicos:c.servicos,extras:sel.extras}):'href="#monte"'} id="mGo" aria-label="Contratar este plano pelo WhatsApp">Contratar no WhatsApp${WIC}</a>`;
  $('#mGo').onclick=e=>{if(!c.ok){e.preventDefault();alert(c.erros[0])}};
  const mp=facCalc({pacote:'marca',prazo:st.prazo,imoveis:1});$('#cmpTot').textContent=`${R(mp.mensal)} por mês`;
 }

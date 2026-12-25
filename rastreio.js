@@ -109,6 +109,9 @@
   /* ---------- cliques no WhatsApp, em qualquer página ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]');
-    if (a) facTrack('whatsapp', { link_text: (a.textContent || '').trim().slice(0, 60) });
+    if (!a) return;
+    facTrack('whatsapp', { link_text: (a.textContent || '').trim().slice(0, 60) });
+    // botão de contratar: abre o WhatsApp com o plano escolhido e conta como começo de contratação (público "Começou a contratar")
+    if (a.dataset.ct) facTrack('iniciar_contrato', { value: +a.dataset.v || 0, currency: 'BRL', content_name: a.dataset.ct, meta: { content_category: 'produtos digitais' } });
   }, true);
 })();
